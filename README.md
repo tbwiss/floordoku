@@ -1,12 +1,12 @@
-# Burnt Floorplan
+# Floordoku: room for murder
 
-### Experiment with Burnt Floorplan game
+### Experiment with a Floordoku game (formerly Burnt Floorplan)
 
 A murder-mystery logic puzzle for the phone, inspired by Murdoku.
 
 A house has burned down overnight. The fire took every wall, but a photo shows where everyone was standing. Use the suspects' statements to draw the walls back in. Once the plan is complete, the killer is the only other person in the victim's room.
 
-**Play:** https://tbwiss.github.io/burnt-floorplan/ (needs GitHub Pages turned on for this repo), or open `index.html` in any browser.
+**Play:** https://tbwiss.github.io/floordoku/ (needs GitHub Pages turned on for this repo), or open `index.html` in any browser.
 
 ## Rules
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Burnt Floorplan</title>
-<meta name="claude:search" content="A phone-friendly logic puzzle game that opens with a three-step illustrated explainer, where a house has burned down and you redraw its walls on a floor-plan grid. Using suspects' statements, you split the floor into rectangular rooms with one piece of furniture each, and the person alone with the victim is revealed as the killer. Set in a clean, white, serif reading-column style; a murder-mystery deduction puzzle akin to Shikaku.">
+<title>Floordoku: room for murder</title>
+<meta name="claude:search" content="Floordoku is a phone-friendly logic puzzle game that opens with a three-step illustrated explainer, where a house has burned down and you redraw its walls on a floor-plan grid. Using suspects' statements, you split the floor into rectangular rooms with one piece of furniture each, and the person alone with the victim is revealed as the killer. Set in a clean, white, serif reading-column style; a murder-mystery deduction puzzle akin to Shikaku.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -24,7 +24,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outli
 <style>
 .top{border-bottom:1px solid var(--rule)}
 .top .col{display:flex;align-items:center;justify-content:space-between;height:57px;max-width:1192px}
-.brand{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-.02em}
+.brand{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-.02em;white-space:nowrap}
+.brand i{font-weight:400;font-size:17px;color:var(--ink2);letter-spacing:0;margin-left:8px}
+@media(max-width:420px){.brand{font-size:21px}.brand i{font-size:15px;margin-left:6px}}
 #progress{font-size:14px;color:var(--ink2)}
 .cases{display:flex;gap:28px;overflow-x:auto;border-bottom:1px solid var(--rule);margin-top:24px;scrollbar-width:none}
 .cases::-webkit-scrollbar{display:none}
@@ -32,7 +34,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outli
 .cases button[aria-current=true]{color:var(--ink);border-bottom-color:var(--ink)}
 .cases b{font-weight:500}
 </style>
-<header class="top"><div class="col"><span class="brand">Burnt Floorplan</span><span id="progress"></span></div></header>
+<header class="top"><div class="col"><span class="brand">Floordoku<i>room for murder</i></span><span id="progress"></span></div></header>
 <div class="col"><nav class="cases" id="cases" aria-label="Cases"></nav></div>
 
 <style>
@@ -172,7 +174,7 @@ footer{border-top:1px solid var(--rule);padding:24px 0 40px;font-size:14px;color
   </div>
 </article>
 </main>
-<footer><div class="col">Six cases, each with exactly one correct floor plan. Progress is saved in this browser.</div></footer>
+<footer><div class="col">Floordoku: room for murder. Six cases, each with exactly one correct floor plan. Progress is saved in this browser.</div></footer>
 
 <script>
 {
@@ -205,7 +207,7 @@ function load(i){
   undo = []; hot = -1; info = ''; solved = st.solved;
   $('ctitle').textContent = C.title;
   $('cdiff').textContent = `Case ${i+1} of ${D.length} · ${C.diff} · ${N}×${N} · ${C.people.length-1} suspects`;
-  $('progress').textContent = `${Object.values(S.c).filter(x=>x.solved).length} of ${D.length} solved`;
+  $('progress').textContent = `${Object.values(S.c).filter(x=>x.solved).length}/${D.length} solved`;
   $('cblurb').textContent = C.blurb;
   $('intro').hidden = i !== 0;
   $('win').hidden = true;
@@ -314,7 +316,7 @@ function render(flashKeys){
 
 function checkWin(){
   if(solved || !isSolved()) return;
-  solved = true; const st = cs(S.cur); st.solved = true; $('progress').textContent = `${Object.values(S.c).filter(x=>x.solved).length} of ${D.length} solved`;
+  solved = true; const st = cs(S.cur); st.solved = true; $('progress').textContent = `${Object.values(S.c).filter(x=>x.solved).length}/${D.length} solved`;
   const vic = C.people.find(p => p.v), k = C.people.find(p => p.k);
   const room = C.furn[C.sol[vic.cell]];
   $('wintext').innerHTML = `${esc(k.name)} was the only one in the ${icon(room.t)}${FN[room.t]} room with ${esc(vic.name)}.${st.hints?` Solved with ${st.hints} hint${st.hints>1?'s':''}.`:' No hints needed.'}`;
