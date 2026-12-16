@@ -1,0 +1,32 @@
+{
+  "id": "western",
+  "order": 2,
+  "title": { "en": "Wild West", "de": "Wilder Westen" },
+  "blurb": { "en": "Three cases in a dusty frontier town.", "de": "Drei Fälle in einer staubigen Grenzstadt." },
+  "cases": [
+    {
+      "id": "saloon",
+      "diff": "Easy",
+      "title": { "en": "The saloon", "de": "Der Saloon" },
+      "blurb": { "en": "The piano player stopped mid-song. By sunrise the saloon was ash.", "de": "Der Pianist verstummte mitten im Lied. Bei Sonnenaufgang war der Saloon nur noch Asche." },
+      "victim": { "en": "Sheriff Cole", "de": "Sheriff Cole", "deDat": "Sheriff Cole" },
+      "suspects": ["Annie", "Billy", "Clem", "Doc"]
+    },
+    {
+      "id": "bank",
+      "diff": "Medium",
+      "title": { "en": "The bank", "de": "Die Bank" },
+      "blurb": { "en": "The vault was open and the banker was dead.", "de": "Der Tresor stand offen, und der Bankier war tot." },
+      "victim": { "en": "Mr Pike", "de": "Herr Pike", "deDat": "Herrn Pike" },
+      "suspects": ["Ellie", "Frank", "Gus", "Hattie", "Ike", "Jesse"]
+    },
+    {
+      "id": "ranch",
+      "diff": "Hard",
+      "title": { "en": "The ranch", "de": "Die Ranch" },
+      "blurb": { "en": "Seven riders came for supper. One of them never left.", "de": "Sieben Reiter kamen zum Abendessen. Einer ging nie wieder." },
+      "victim": { "en": "Old Mae", "de": "Die alte Mae", "deDat": "der alten Mae" },
+      "suspects": ["Kit", "Lula", "Moe", "Nell", "Otis", "Pearl", "Quinn"]
+    }
+  ]
+}

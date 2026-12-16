@@ -25,7 +25,7 @@ English by default, with a German version (Deutsch). Switch with **EN / DE** in 
 
 ## Controls
 
-- The bar at the bottom switches between **Play** (the current case), **Cases** (all six, with your progress) and **Guide** (the illustrated intro and the rules). A first visit opens the Guide.
+- The bar at the bottom switches between **Play** (the current case), **Cases** (all seven, with your progress) and **Guide** (the illustrated intro, the rules, and then a practice case to try the controls). A first visit opens the Guide.
 - Swipe along the dotted lines to draw walls, or tap a line to add or remove a single wall.
 - **Mark open** tags lines you know have no wall.
 - **Undo**, **Redo**, **Check** (flashes wrong marks), **Hint** (draws one room for you) and **Clear**.
@@ -34,11 +34,47 @@ English by default, with a German version (Deutsch). Switch with **EN / DE** in 
 
 ## About the cases
 
-There are six cases, from Easy (5×5) to Hard (7×7). Each one was made by a generator and checked by a solver: every case has exactly one correct floor plan and can be solved by reasoning alone, without guessing.
+There are seven cases, from Easy (4×4) to Hard (7×7), plus a 3×3 practice case at the end of the Guide. Each one was made by a generator and checked by a solver: every case has exactly one correct floor plan and can be solved by reasoning alone, without guessing.
+
+## Adding cases
+
+Cases live in **packs**: themed groups of cases, each in its own file in `packs/`. The game loads every pack listed in `index.html` and shows each one as a group in the Cases tab. The original seven are `packs/classic.js`.
+
+### A new themed pack in four steps
+
+1. Copy `tools/example-spec.json` and describe your cases: pack id, title and blurb (English and German), and for each case an id, difficulty (`Easy`, `Medium`, `Hard`), title, story, victim name and suspect names (each starting with a different letter).
+2. Generate the pack (needs Node.js, nothing to install):
+   ```
+   node tools/make-pack.js my-spec.json packs/western.js
+   ```
+   Every generated case has exactly one correct floor plan and can be solved without guessing.
+3. Add it to `index.html`, after the classic pack:
+   ```html
+   <script src="packs/classic.js"></script>
+   <script src="packs/western.js"></script>
+   ```
+4. Check it: `node tools/check-pack.js packs/western.js`
+
+### Rule twists
+
+A pack can change the rules for its own cases, like the time-travel volumes of Murdoku. `packs/_template.js` shows all the options with comments:
+
+- `rules.note`: a short "Rule twist" line shown above the board in that pack's cases.
+- `rules.room`: what counts as a finished room (classic: a rectangle with exactly one piece of furniture).
+- `clues`: new kinds of statements, each with a `holds` check and English and German text.
+
+The generator and checker in `tools/` only know the classic rules. A pack with its own room rule or statement types needs the same logic added to `tools/engine.js` before cases using it can be generated or checked.
+
+### Good to know
+
+- Never change a pack's or a case's `id` after publishing: players' progress is saved under it.
+- New furniture types need a drawing in `SYM` in `index.html` first.
+- Packs without cases are ignored, so a half-finished pack can't break the game.
 
 ## Tech
 
-- One self-contained `index.html` (HTML, CSS and JavaScript, no build step).
+- `index.html` holds the game (HTML, CSS and JavaScript, no build step); the cases are in `packs/`.
+- `tools/` has the puzzle generator and solver used to make and check cases (Node.js).
 - Fonts come from Google Fonts: Source Serif 4 and Inter.
 - Progress is saved in the browser's `localStorage`.
 - On a phone, use "Add to Home Screen" for an app-like icon.

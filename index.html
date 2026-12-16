@@ -118,6 +118,8 @@ figcaption strong{color:var(--ink);font-weight:500}
   </ol>
   
 </section>
+
+
   <section class="howto" aria-labelledby="htp">
     <h2 id="htp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8.5 7.5h7"/></svg><span data-t="htp">How to play</span></h2>
     <ol class="rl">
@@ -128,6 +130,15 @@ figcaption strong{color:var(--ink);font-weight:500}
     </ol>
     <p class="note" data-h="note">Swipe along the dotted lines to draw walls, or tap one line to add or remove a wall. Switch to “Mark open” to tag lines you know have no wall. Statements tick themselves off once a finished room makes them true; you can also tap one to tick it off. Tap anything on the plan to see what it is. A <span class="burnt"></span> brown line is a wall that survived the fire.</p>
   </section>
+<section class="tut" aria-labelledby="tuth">
+  <h2 id="tuth" data-t="tutH">Try it yourself</h2>
+  <p class="sub" data-t="tutSub">A practice case before the real ones.</p>
+  <p class="coach" id="coach" aria-live="polite"></p>
+  <svg id="tboard" class="plan" viewBox="-.12 -.12 3.24 3.24" role="img" aria-label="Practice floor plan"></svg>
+  <ul class="clues" id="tclues"></ul>
+  <div class="tbtns"><button id="thint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.6V16h6v-.1c0-.6.3-1.2.8-1.6A6.5 6.5 0 0 0 12 2.5z"/></svg><span data-t="hint">Hint</span></button><button id="treset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4.5h4.5"/></svg><span data-t="tReset">Start over</span></button></div>
+  <button class="go" id="tgo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span data-t="tGo">Start case 1</span></button>
+</section>
   <button class="go" id="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span id="golbl">Start the first case</span></button>
 </section>
 <section class="view" id="v-cases" hidden aria-labelledby="clh">
@@ -152,6 +163,22 @@ figcaption strong{color:var(--ink);font-weight:500}
 .go{display:inline-flex;align-items:center;gap:8px;min-height:46px;margin:28px 0 28px;padding:0 22px;border-radius:24px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:500}
 .go svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .view[hidden]{display:none}
+.twist{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:var(--tint);font-size:15px;line-height:1.5}.twist[hidden]{display:none}.twist b{font-weight:600;margin-right:4px}
+.clist .ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:22px 0 8px;border-bottom:1px solid var(--rule)}.clist .ph:first-child{padding-top:6px}.clist .ph h2{margin:0;font-family:var(--sans);font-size:15px;font-weight:600}.clist .ph small{font-size:13px;color:var(--ink2)}.clist .pb{padding:10px 0 4px;font-size:15px;color:var(--ink2);border:0}
+.tut{margin-top:40px;padding-top:32px;border-top:1px solid var(--rule)}
+.tut h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,5vw,32px);line-height:1.15;margin:0}
+.coach{margin:20px 0 16px;border-left:3px solid var(--ink);padding:2px 0 2px 16px;font-size:16px;line-height:1.5;min-height:3em}
+.coach.win{border-color:var(--red)}
+.coach b{font-weight:600}
+#tboard{display:block;width:100%;max-width:300px;margin:0 auto;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+#tclues{margin-top:16px}
+#tclues li{cursor:default}
+.tbtns{display:flex;gap:8px;margin-top:16px}
+.tbtns button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;font-size:14px;font-weight:500}
+.tbtns svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tut .go{margin-top:20px}
+.go[hidden]{display:none}
+
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,150px));justify-content:center;background:var(--bg);border-top:1px solid var(--rule);padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px))}
 .tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;font-size:13px;font-weight:500;color:var(--ink2);border-radius:12px}
 .tabbar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -176,6 +203,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 <article aria-labelledby="ctitle">
   <h1 id="ctitle"></h1>
   <p class="sub" id="cblurb"></p>
+  <p class="twist" id="twist" hidden></p>
   <div class="meta"><span class="av" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="15" height="15"/><path d="M10 2.5V11M10 11H17.5M2.5 13H7"/></svg></span><span><b id="progress"></b><span id="cdiff"></span></span></div>
   <div class="bar" role="toolbar" aria-label="Drawing tools">
     <div class="pen" role="group" aria-label="Pen">
@@ -239,22 +267,22 @@ q.say{quotes:'“' '”'}
 </nav>
 
 
+<script src="packs/classic.js"></script>
 <script>
 {
-const D = [{"title":"The gatehouse","diff":"Easy","blurb":"Old Mr Albright was found dead in his gatehouse. Before dawn, a fire took every wall.","n":5,"furn":[{"t":"bed","c":0},{"t":"books","c":3},{"t":"desk","c":13},{"t":"plant","c":16},{"t":"stove","c":24}],"people":[{"name":"Nora","cell":11,"v":0,"k":0,"clue":{"k":"inF","f":0}},{"name":"Mr Albright","cell":15,"v":1,"k":0,"clue":null},{"name":"Ida","cell":22,"v":0,"k":1,"clue":{"k":"notF","f":4}},{"name":"Felix","cell":19,"v":0,"k":0,"clue":{"k":"square"}},{"name":"Bram","cell":2,"v":0,"k":0,"clue":{"k":"narrow"}}],"notes":[],"walls":[],"sol":[0,0,1,1,1,0,0,2,2,2,0,0,2,2,2,3,3,3,4,4,3,3,3,4,4]},{"title":"The ferryman’s house","diff":"Easy","blurb":"Captain Holm never made the morning crossing. His house by the pier burned to the floorboards.","n":5,"furn":[{"t":"piano","c":10},{"t":"table","c":6},{"t":"stove","c":7},{"t":"desk","c":14},{"t":"plant","c":22}],"people":[{"name":"Mira","cell":13,"v":0,"k":0,"clue":{"k":"alone"}},{"name":"Jonas","cell":5,"v":0,"k":1,"clue":{"k":"notWith","q":4}},{"name":"Captain Holm","cell":0,"v":1,"k":0,"clue":null},{"name":"Otto","cell":4,"v":0,"k":0,"clue":{"k":"notF","f":2}},{"name":"Ada","cell":21,"v":0,"k":0,"clue":{"k":"area","n":6}},{"name":"Lise","cell":17,"v":0,"k":0,"clue":{"k":"count","n":2}}],"notes":[],"walls":[],"sol":[0,1,2,2,3,0,1,2,2,3,0,1,2,2,3,0,4,4,4,3,0,4,4,4,3]},{"title":"Larkspur Farm","diff":"Medium","blurb":"The widow was found in her farmhouse after the harvest supper. Only the floor plan survived the blaze.","n":6,"furn":[{"t":"table","c":0},{"t":"stove","c":19},{"t":"plant","c":10},{"t":"books","c":23},{"t":"bath","c":31},{"t":"piano","c":35}],"people":[{"name":"Hugo","cell":5,"v":0,"k":0,"clue":{"k":"area","n":4}},{"name":"Widow Thorne","cell":15,"v":1,"k":0,"clue":null},{"name":"Elsa","cell":1,"v":0,"k":0,"clue":{"k":"area","n":8}},{"name":"Pia","cell":3,"v":0,"k":1,"clue":{"k":"notWith","q":2}},{"name":"Wren","cell":34,"v":0,"k":0,"clue":{"k":"inF","f":4}},{"name":"Tomas","cell":30,"v":0,"k":0,"clue":{"k":"notF","f":4}}],"notes":[],"walls":[],"sol":[0,1,1,2,2,3,0,1,1,2,2,3,0,1,1,2,2,3,0,1,1,2,2,3,0,4,4,4,4,5,0,4,4,4,4,5]},{"title":"The rectory","diff":"Medium","blurb":"The reverend had six visitors that evening. By midnight the rectory was ash.","n":6,"furn":[{"t":"desk","c":2},{"t":"table","c":3},{"t":"piano","c":34},{"t":"chair","c":11},{"t":"bath","c":25},{"t":"bed","c":27},{"t":"sofa","c":32}],"people":[{"name":"Anton","cell":29,"v":0,"k":0,"clue":{"k":"notWith","q":5}},{"name":"Sol","cell":30,"v":0,"k":0,"clue":{"k":"inF","f":6}},{"name":"Milo","cell":15,"v":0,"k":0,"clue":{"k":"narrow"}},{"name":"Greta","cell":21,"v":0,"k":0,"clue":{"k":"notF","f":5}},{"name":"Reverend Pike","cell":10,"v":1,"k":0,"clue":null},{"name":"Clara","cell":16,"v":0,"k":1,"clue":{"k":"notF","f":3}},{"name":"Vera","cell":6,"v":0,"k":0,"clue":{"k":"square"}}],"notes":[],"walls":[[32,33]],"sol":[0,0,0,1,2,3,0,0,0,1,2,3,0,0,0,1,2,3,4,4,4,1,2,3,4,4,4,5,2,3,6,6,6,5,2,3]},{"title":"The lakeside villa","diff":"Hard","blurb":"Madame Roux hosted a quiet weekend by the lake. The quiet ended with smoke over the water.","n":7,"furn":[{"t":"bath","c":3},{"t":"piano","c":26},{"t":"plant","c":27},{"t":"stove","c":14},{"t":"books","c":38},{"t":"table","c":18},{"t":"desk","c":47},{"t":"bed","c":43}],"people":[{"name":"Dmitri","cell":34,"v":0,"k":0,"clue":{"k":"square"}},{"name":"Lena","cell":42,"v":0,"k":0,"clue":{"k":"notF","f":6}},{"name":"Kofi","cell":12,"v":0,"k":1,"clue":{"k":"narrow"}},{"name":"Yara","cell":21,"v":0,"k":0,"clue":{"k":"area","n":8}},{"name":"Edgar","cell":17,"v":0,"k":0,"clue":{"k":"alone"}},{"name":"Madame Roux","cell":5,"v":1,"k":0,"clue":null},{"name":"Inès","cell":45,"v":0,"k":0,"clue":{"k":"inF","f":7}}],"notes":[{"k":"area","f":5,"n":2}],"walls":[],"sol":[0,0,0,0,0,1,2,0,0,0,0,0,1,2,3,3,4,4,5,1,2,3,3,4,4,5,1,2,3,3,4,4,6,6,6,3,3,4,4,6,6,6,7,7,7,7,6,6,6]},{"title":"Blackmoor Hall","diff":"Hard","blurb":"Seven guests, one dead host and a great hall that burned until morning.","n":7,"furn":[{"t":"piano","c":7},{"t":"bath","c":2},{"t":"desk","c":26},{"t":"chair","c":37},{"t":"stove","c":24},{"t":"books","c":36},{"t":"plant","c":38},{"t":"sofa","c":43},{"t":"bed","c":48}],"people":[{"name":"Agnes","cell":1,"v":0,"k":1,"clue":{"k":"area","n":10}},{"name":"Basil","cell":41,"v":0,"k":0,"clue":{"k":"narrow"}},{"name":"Esme","cell":39,"v":0,"k":0,"clue":{"k":"notWith","q":5}},{"name":"Sir Osric Vane","cell":22,"v":1,"k":0,"clue":null},{"name":"Cora","cell":44,"v":0,"k":0,"clue":{"k":"area","n":4}},{"name":"Rufus","cell":46,"v":0,"k":0,"clue":{"k":"area","n":4}},{"name":"Dorian","cell":18,"v":0,"k":0,"clue":{"k":"square"}},{"name":"Tilde","cell":31,"v":0,"k":0,"clue":{"k":"alone"}}],"notes":[],"walls":[],"sol":[0,0,1,1,1,2,2,0,0,1,1,1,2,2,0,0,1,1,1,2,2,0,0,3,4,4,2,2,0,0,3,4,4,2,2,5,5,3,6,6,6,6,7,7,3,8,8,8,8]}];
+/* ---------- Case packs ----------
+   Each file in packs/ registers one pack: window.FLOORDOKU_PACKS.push({...}).
+   A pack can change the rules for its own cases through `rules` and add new
+   statement types through `clues`. See packs/_template.js and the README. */
+const PACKS = (window.FLOORDOKU_PACKS || []).filter(p => p && p.cases && p.cases.length).sort((a,b) => (a.order||0) - (b.order||0));
+const D = PACKS.flatMap(p => p.cases.map(c => Object.assign({}, c, {pack: p})));
+if(!D.length) document.body.insertAdjacentHTML('afterbegin','<p style="padding:24px">No cases found. Check that packs/classic.js is next to index.html.</p>');
+const caseKey = i => D[i].pack.id + '/' + D[i].id;
 const SYM = {"piano": "<path class=\"a\" d=\"M.18 .26H.82V.42C.82 .53 .71 .56 .67 .65C.62 .77 .6 .88 .44 .88H.25C.21 .88 .18 .85 .18 .81Z\"/><path class=\"d\" d=\"M.24 .32H.76V.41C.76 .49 .67 .52 .62 .62C.58 .72 .56 .82 .44 .82H.27C.25 .82 .24 .81 .24 .79Z\"/><path d=\"M.28 .36L.58 .76\" stroke-width=\".018\"/><rect class=\"b\" x=\".18\" y=\".14\" width=\".64\" height=\".12\" rx=\".015\"/><path d=\"M.27 .14V.26M.36 .14V.26M.45 .14V.26M.54 .14V.26M.63 .14V.26M.72 .14V.26\"/><rect class=\"c\" x=\"0.25\" y=\".14\" width=\".04\" height=\".07\"/><rect class=\"c\" x=\"0.34\" y=\".14\" width=\".04\" height=\".07\"/><rect class=\"c\" x=\"0.52\" y=\".14\" width=\".04\" height=\".07\"/><rect class=\"c\" x=\"0.61\" y=\".14\" width=\".04\" height=\".07\"/><rect class=\"c\" x=\"0.7\" y=\".14\" width=\".04\" height=\".07\"/>", "bed": "<rect class=\"a\" x=\".24\" y=\".12\" width=\".52\" height=\".76\" rx=\".05\"/><rect class=\"b\" x=\".31\" y=\".18\" width=\".38\" height=\".13\" rx=\".045\"/><path class=\"d\" d=\"M.24 .4H.76V.83Q.76 .88 .71 .88H.29Q.24 .88 .24 .83Z\"/><path class=\"b\" d=\"M.58 .4L.76 .55V.4Z\"/>", "bath": "<rect class=\"a\" x=\".2\" y=\".12\" width=\".6\" height=\".76\" rx=\".1\"/><rect class=\"b\" x=\".27\" y=\".2\" width=\".46\" height=\".61\" rx=\".2\"/><circle class=\"c\" cx=\".5\" cy=\".29\" r=\".028\"/><rect class=\"d\" x=\".44\" y=\".1\" width=\".12\" height=\".06\" rx=\".02\"/>", "books": "<rect class=\"a\" x=\".1\" y=\".34\" width=\".8\" height=\".32\" rx=\".025\"/><rect class=\"d\" x=\"0.15\" y=\".39\" width=\"0.07\" height=\".22\" stroke=\"none\"/><rect class=\"c\" x=\"0.23\" y=\".39\" width=\"0.05\" height=\".22\" stroke=\"none\"/><rect class=\"d\" x=\"0.29\" y=\".39\" width=\"0.08\" height=\".22\" stroke=\"none\"/><rect class=\"b\" x=\"0.38\" y=\".39\" width=\"0.06\" height=\".22\" stroke=\"none\"/><rect class=\"d\" x=\"0.45\" y=\".39\" width=\"0.07\" height=\".22\" stroke=\"none\"/><rect class=\"c\" x=\"0.53\" y=\".39\" width=\"0.05\" height=\".22\" stroke=\"none\"/><rect class=\"d\" x=\"0.59\" y=\".39\" width=\"0.08\" height=\".22\" stroke=\"none\"/><rect class=\"b\" x=\"0.68\" y=\".39\" width=\"0.06\" height=\".22\" stroke=\"none\"/><rect class=\"d\" x=\"0.75\" y=\".39\" width=\"0.09\" height=\".22\" stroke=\"none\"/><rect x=\".1\" y=\".34\" width=\".8\" height=\".32\" rx=\".025\"/>", "plant": "<circle class=\"a\" cx=\".5\" cy=\".5\" r=\".25\"/><path class=\"l\" d=\"M.5 .5C.4 .42 .41 .28 .5 .19C.59 .28 .6 .42 .5 .5Z\" transform=\"rotate(30 .5 .5)\"/><path class=\"l\" d=\"M.5 .5C.4 .42 .41 .28 .5 .19C.59 .28 .6 .42 .5 .5Z\" transform=\"rotate(90 .5 .5)\"/><path class=\"l\" d=\"M.5 .5C.4 .42 .41 .28 .5 .19C.59 .28 .6 .42 .5 .5Z\" transform=\"rotate(150 .5 .5)\"/><path class=\"l\" d=\"M.5 .5C.4 .42 .41 .28 .5 .19C.59 .28 .6 .42 .5 .5Z\" transform=\"rotate(210 .5 .5)\"/><path class=\"l\" d=\"M.5 .5C.4 .42 .41 .28 .5 .19C.59 .28 .6 .42 .5 .5Z\" transform=\"rotate(270 .5 .5)\"/><path class=\"l\" d=\"M.5 .5C.4 .42 .41 .28 .5 .19C.59 .28 .6 .42 .5 .5Z\" transform=\"rotate(330 .5 .5)\"/><path class=\"l2\" d=\"M.5 .5C.36 .4 .38 .2 .5 .09C.62 .2 .64 .4 .5 .5Z\" transform=\"rotate(0 .5 .5)\"/><path d=\"M.5 .47V.16\" stroke-width=\".015\" transform=\"rotate(0 .5 .5)\"/><path class=\"l2\" d=\"M.5 .5C.36 .4 .38 .2 .5 .09C.62 .2 .64 .4 .5 .5Z\" transform=\"rotate(60 .5 .5)\"/><path d=\"M.5 .47V.16\" stroke-width=\".015\" transform=\"rotate(60 .5 .5)\"/><path class=\"l2\" d=\"M.5 .5C.36 .4 .38 .2 .5 .09C.62 .2 .64 .4 .5 .5Z\" transform=\"rotate(120 .5 .5)\"/><path d=\"M.5 .47V.16\" stroke-width=\".015\" transform=\"rotate(120 .5 .5)\"/><path class=\"l2\" d=\"M.5 .5C.36 .4 .38 .2 .5 .09C.62 .2 .64 .4 .5 .5Z\" transform=\"rotate(180 .5 .5)\"/><path d=\"M.5 .47V.16\" stroke-width=\".015\" transform=\"rotate(180 .5 .5)\"/><path class=\"l2\" d=\"M.5 .5C.36 .4 .38 .2 .5 .09C.62 .2 .64 .4 .5 .5Z\" transform=\"rotate(240 .5 .5)\"/><path d=\"M.5 .47V.16\" stroke-width=\".015\" transform=\"rotate(240 .5 .5)\"/><path class=\"l2\" d=\"M.5 .5C.36 .4 .38 .2 .5 .09C.62 .2 .64 .4 .5 .5Z\" transform=\"rotate(300 .5 .5)\"/><path d=\"M.5 .47V.16\" stroke-width=\".015\" transform=\"rotate(300 .5 .5)\"/>", "stove": "<rect class=\"a\" x=\".16\" y=\".14\" width=\".68\" height=\".72\" rx=\".05\"/><circle class=\"b\" cx=\".35\" cy=\".34\" r=\".11\"/><circle cx=\".35\" cy=\".34\" r=\".05\"/><circle class=\"b\" cx=\".65\" cy=\".34\" r=\".08\"/><circle cx=\".65\" cy=\".34\" r=\".035\"/><circle class=\"b\" cx=\".35\" cy=\".61\" r=\".08\"/><circle cx=\".35\" cy=\".61\" r=\".035\"/><circle class=\"b\" cx=\".65\" cy=\".61\" r=\".11\"/><circle cx=\".65\" cy=\".61\" r=\".05\"/><circle class=\"c\" cx=\"0.3\" cy=\".8\" r=\".022\"/><circle class=\"c\" cx=\"0.43\" cy=\".8\" r=\".022\"/><circle class=\"c\" cx=\"0.57\" cy=\".8\" r=\".022\"/><circle class=\"c\" cx=\"0.7\" cy=\".8\" r=\".022\"/>", "sofa": "<rect class=\"a\" x=\".1\" y=\".24\" width=\".8\" height=\".52\" rx=\".06\"/><rect class=\"d\" x=\".1\" y=\".24\" width=\".8\" height=\".13\" rx=\".06\"/><rect class=\"d\" x=\".1\" y=\".24\" width=\".12\" height=\".52\" rx=\".06\"/><rect class=\"d\" x=\".78\" y=\".24\" width=\".12\" height=\".52\" rx=\".06\"/><rect class=\"b\" x=\".23\" y=\".38\" width=\".265\" height=\".36\" rx=\".04\"/><rect class=\"b\" x=\".505\" y=\".38\" width=\".265\" height=\".36\" rx=\".04\"/>", "table": "<g transform=\"rotate(0 .5 .5)\"><rect class=\"a\" x=\".39\" y=\".08\" width=\".22\" height=\".15\" rx=\".045\"/><path d=\"M.42 .095H.58\" stroke-width=\".05\"/></g><g transform=\"rotate(90 .5 .5)\"><rect class=\"a\" x=\".39\" y=\".08\" width=\".22\" height=\".15\" rx=\".045\"/><path d=\"M.42 .095H.58\" stroke-width=\".05\"/></g><g transform=\"rotate(180 .5 .5)\"><rect class=\"a\" x=\".39\" y=\".08\" width=\".22\" height=\".15\" rx=\".045\"/><path d=\"M.42 .095H.58\" stroke-width=\".05\"/></g><g transform=\"rotate(270 .5 .5)\"><rect class=\"a\" x=\".39\" y=\".08\" width=\".22\" height=\".15\" rx=\".045\"/><path d=\"M.42 .095H.58\" stroke-width=\".05\"/></g><circle class=\"d\" cx=\".5\" cy=\".5\" r=\".22\"/><circle class=\"b\" cx=\".5\" cy=\".5\" r=\".15\"/><circle class=\"c\" cx=\".5\" cy=\".5\" r=\".035\"/>", "desk": "<rect class=\"a\" x=\".1\" y=\".16\" width=\".8\" height=\".36\" rx=\".03\"/><rect class=\"b\" x=\".38\" y=\".22\" width=\".26\" height=\".19\" rx=\".02\"/><path d=\"M.38 .34H.64\"/><circle class=\"d\" cx=\".2\" cy=\".28\" r=\".06\"/><circle class=\"c\" cx=\".2\" cy=\".28\" r=\".02\"/><rect class=\"b\" x=\".71\" y=\".23\" width=\".12\" height=\".16\" rx=\".01\" transform=\"rotate(8 .77 .31)\"/><circle class=\"d\" cx=\".5\" cy=\".7\" r=\".13\"/><path d=\"M.38 .79Q.5 .9 .62 .79\" stroke-width=\".05\"/>", "chair": "<rect class=\"d\" x=\".18\" y=\".16\" width=\".64\" height=\".7\" rx=\".13\"/><rect class=\"b\" x=\".31\" y=\".33\" width=\".38\" height=\".45\" rx=\".08\"/><path d=\"M.36 .24H.64\" stroke-width=\".05\"/>"};
 const icon = t => `<svg class="ic fu" viewBox="0 0 1 1" aria-hidden="true">${SYM[t]}</svg>`;
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const FN = {piano:'piano',bed:'bed',bath:'bathtub',books:'bookcase',plant:'potted plant',stove:'stove',sofa:'sofa',table:'dining table',desk:'desk',chair:'armchair'};
 const FDE = {piano:['der','dem','Flügel'],bed:['das','dem','Bett'],bath:['die','der','Badewanne'],books:['das','dem','Bücherregal'],plant:['die','der','Topfpflanze'],stove:['der','dem','Herd'],sofa:['das','dem','Sofa'],table:['der','dem','Esstisch'],desk:['der','dem','Schreibtisch'],chair:['der','dem','Sessel']};
-const CDE = [
-  {title:'Das Pförtnerhaus', v:'Herr Albright', vd:'Herrn Albright', blurb:'Der alte Herr Albright wurde tot in seinem Pförtnerhaus gefunden. Vor dem Morgengrauen nahm ein Feuer jede Wand.'},
-  {title:'Das Haus des Fährmanns', v:'Kapitän Holm', vd:'Kapitän Holm', blurb:'Kapitän Holm kam nie zur Morgenfähre. Sein Haus am Steg brannte bis auf die Dielen nieder.'},
-  {title:'Hof Rittersporn', v:'Witwe Thorne', vd:'Witwe Thorne', blurb:'Die Witwe wurde nach dem Erntedankessen in ihrem Bauernhaus gefunden. Nur der Grundriss überstand die Flammen.'},
-  {title:'Das Pfarrhaus', v:'Pfarrer Pike', vd:'Pfarrer Pike', blurb:'Der Pfarrer hatte an diesem Abend sechs Besucher. Um Mitternacht war das Pfarrhaus nur noch Asche.'},
-  {title:'Die Villa am See', v:'Madame Roux', vd:'Madame Roux', blurb:'Madame Roux lud zu einem ruhigen Wochenende am See. Die Ruhe endete mit Rauch über dem Wasser.'},
-  {title:'Blackmoor Hall', v:'Sir Osric Vane', vd:'Sir Osric Vane', blurb:'Sieben Gäste, ein toter Gastgeber und eine große Halle, die bis zum Morgen brannte.'}
-];
 const DIFF_DE = {Easy:'Leicht', Medium:'Mittel', Hard:'Schwer'};
 const ZU = {2:'zu zweit',3:'zu dritt',4:'zu viert',5:'zu fünft',6:'zu sechst'};
 const pl = (n, one, many) => n===1 ? one : many;
@@ -268,7 +296,7 @@ const T = {
   s2h:'Draw the rooms back', s2p:'Each room is a rectangle with exactly one piece of furniture. Use what suspects say, like Ada’s <q>I was alone.</q>',
   s3h:'Name the killer', s3p:'The only other person in the victim’s room did it. Here, that’s Ben.',
   m1a:'Example: the floor with no walls', m2a:'Example: three rooms drawn back', m3a:'Example: the victim’s room shared only with Ben',
-  go:'Start the first case', goCont:'Continue playing', nPlay:'Play', nCases:'Cases', nGuide:'Guide', casesH:'Cases', casesSub:'Six burned houses, one killer in each.', stNew:'New', stProg:'In progress', stDone:'Solved', playing:'Playing now', penW:'Draw wall', penX:'Mark open', undo:'Undo', redo:'Redo', check:'Check', hint:'Hint', clear:'Clear',
+  go:'Start the first case', tutH:'Try it yourself', tutSub:'A practice case before the real ones.', tReset:'Start over', tGo:'Start case 1', tVic:'Mr Gray', tVicD:'Mr Gray', c1:'Swipe along a dotted line to draw a wall. Tap a wall to remove it.', c2:'Every room is a rectangle with exactly one piece of furniture. Let the statements below tell you where the walls go.', c3:'Good, a room is done. A statement ticks itself off once your plan makes it true. Keep going.', c4:'Every room fits the rules, but a statement isn’t true yet. Look at the ones without a tick.', cWin:(k,v)=>`<b>Case closed!</b> ${k} was the only one in the room with ${v}. You’re ready for the real cases.`, cHint:'Hint: one room is drawn in for you.', goCont:'Continue playing', nPlay:'Play', nCases:'Cases', nGuide:'Guide', casesH:'Cases', twist:'Rule twist:', packCount:(d,n)=>`${d} of ${n} solved`, stNew:'New', stProg:'In progress', stDone:'Solved', playing:'Playing now', penW:'Draw wall', penX:'Mark open', undo:'Undo', redo:'Redo', check:'Check', hint:'Hint', clear:'Clear',
   win_h:'Case closed', next:'Next case', stay:'Close', st_h:'Statements', htp:'How to play',
   r1:'Every room is a rectangle, and together the rooms cover the whole house.', r2:'Every room holds exactly one piece of furniture.',
   r3:'Every statement is true. The victim counts as a person in a room.', r4:'When the plan is complete, the killer is the only other person in the victim’s room.',
@@ -301,7 +329,7 @@ const T = {
   s2h:'Zeichne die Zimmer neu', s2p:'Jedes Zimmer ist ein Rechteck mit genau einem Möbelstück. Nutze, was die Verdächtigen sagen, etwa Adas <q>Ich war allein.</q>',
   s3h:'Nenne den Täter', s3p:'Die einzige andere Person im Zimmer des Opfers war es. Hier ist das Ben.',
   m1a:'Beispiel: der Boden ohne Wände', m2a:'Beispiel: drei neu gezeichnete Zimmer', m3a:'Beispiel: das Zimmer des Opfers, nur mit Ben',
-  go:'Ersten Fall starten', goCont:'Weiterspielen', nPlay:'Spielen', nCases:'Fälle', nGuide:'Anleitung', casesH:'Fälle', casesSub:'Sechs abgebrannte Häuser, in jedem ein Täter.', stNew:'Neu', stProg:'Begonnen', stDone:'Gelöst', playing:'Aktueller Fall', penW:'Wand ziehen', penX:'Offen markieren', undo:'Zurück', redo:'Vor', check:'Prüfen', hint:'Tipp', clear:'Leeren',
+  go:'Ersten Fall starten', tutH:'Probier es selbst', tutSub:'Ein Übungsfall vor den echten.', tReset:'Neu beginnen', tGo:'Fall 1 starten', tVic:'Herr Grau', tVicD:'Herrn Grau', c1:'Wische entlang einer gepunkteten Linie, um eine Wand zu ziehen. Tippe auf eine Wand, um sie zu entfernen.', c2:'Jedes Zimmer ist ein Rechteck mit genau einem Möbelstück. Die Aussagen unten verraten dir, wo die Wände hingehören.', c3:'Gut, ein Zimmer steht. Eine Aussage hakt sich ab, sobald dein Plan sie erfüllt. Weiter so.', c4:'Alle Zimmer passen zu den Regeln, aber eine Aussage stimmt noch nicht. Schau dir die ohne Haken an.', cWin:(k,v)=>`<b>Fall gelöst!</b> Nur ${k} war mit ${v} im Zimmer. Du bist bereit für die echten Fälle.`, cHint:'Tipp: Ein Zimmer ist für dich eingezeichnet.', goCont:'Weiterspielen', nPlay:'Spielen', nCases:'Fälle', nGuide:'Anleitung', casesH:'Fälle', twist:'Besondere Regel:', packCount:(d,n)=>`${d} von ${n} gelöst`, stNew:'Neu', stProg:'Begonnen', stDone:'Gelöst', playing:'Aktueller Fall', penW:'Wand ziehen', penX:'Offen markieren', undo:'Zurück', redo:'Vor', check:'Prüfen', hint:'Tipp', clear:'Leeren',
   win_h:'Fall gelöst', next:'Nächster Fall', stay:'Schließen', st_h:'Aussagen', htp:'So wird gespielt',
   r1:'Jedes Zimmer ist ein Rechteck, und zusammen füllen die Zimmer das ganze Haus.', r2:'Jedes Zimmer enthält genau ein Möbelstück.',
   r3:'Jede Aussage ist wahr. Das Opfer zählt als Person im Zimmer.', r4:'Ist der Plan fertig, ist die einzige andere Person im Zimmer des Opfers der Täter.',
@@ -329,9 +357,16 @@ const T = {
  }
 };
 const t = k => T[L][k];
-const ctitle = i => L==='de' ? CDE[i].title : D[i].title;
-const cblurb = i => L==='de' ? CDE[i].blurb : D[i].blurb;
-const vname = (dat) => { const v = C.people.find(p => p.v); return L==='de' ? (dat ? CDE[S.cur].vd : CDE[S.cur].v) : v.name; };
+const tr = o => o == null ? '' : typeof o === 'string' ? o : (o[L] ?? o.en ?? '');
+const ctitle = i => tr(D[i].title);
+const cblurb = i => tr(D[i].blurb);
+const vname = (dat) => { const v = C.victim || {}; return (dat && v[L+'Dat']) || v[L] || v.en || C.people.find(p => p.v).name; };
+/* Rule hooks: a pack may override these. Defaults are the classic rules. */
+const RULES = {
+  room: g => g.rect && g.fs === 1,                       // what counts as a valid room
+};
+const rule = (k) => (C && C.pack.rules && C.pack.rules[k]) || RULES[k];
+const packClue = k => C && C.pack.clues && C.pack.clues[k];
 function applyStatic(){
   document.documentElement.lang = L;
   document.title = t('doc');
@@ -347,8 +382,8 @@ let C, N, E1, EN, edges, undo = [], redo = [], pen = 1, hot = -1, info = '', sol
 const $ = id => document.getElementById(id);
 const board = $('board');
 
-function cs(i){ return S.c[i] || (S.c[i] = {e:null, done:[], hints:0, solved:false}); }
-function save(){ try{ localStorage.setItem('burnt-floorplan', JSON.stringify(S)); }catch(e){} }
+function cs(i){ const k = caseKey(i); return S.c[k] || (S.c[k] = {e:null, done:[], hints:0, solved:false}); }
+function save(){ if(D[S.cur]) S.curKey = caseKey(S.cur); try{ localStorage.setItem('burnt-floorplan', JSON.stringify(S)); }catch(e){} }
 
 // edges: vertical segments (between left/right cells) idx r*(N-1)+c ; horizontal (between up/down) E1 + r*N + c
 function edgeCells(k){ if(k<E1){ const r=Math.floor(k/(N-1)), c=k%(N-1); return [r*N+c, r*N+c+1]; } const j=k-E1, r=Math.floor(j/N), c=j%N; return [r*N+c, (r+1)*N+c]; }
@@ -369,7 +404,9 @@ function progress(){ $('progress').textContent = T[L].prog(Object.values(S.c).fi
 function texts(){
   const i = S.cur;
   $('ctitle').textContent = ctitle(i);
-  $('cdiff').textContent = T[L].meta(i+1, D.length, C.diff, N, C.people.length-1);
+  const pk = D.filter(d => d.pack === C.pack);
+  $('cdiff').textContent = T[L].meta(pk.indexOf(D[i])+1, pk.length, C.diff, N, C.people.length-1);
+  const tw = C.pack.rules && C.pack.rules.note; $('twist').hidden = !tw; $('twist').innerHTML = tw ? `<b>${t('twist')}</b> ${esc(tr(tw))}` : '';
   $('cblurb').textContent = cblurb(i);
   progress();
   if(!$('win').hidden) winText();
@@ -381,10 +418,15 @@ function themeUI(){ const dk = isDark(); document.documentElement.classList.togg
 function setTheme(th){ if(th) document.documentElement.dataset.theme = th; S.theme = th; themeUI(); save(); }
 mq.addEventListener('change', themeUI);
 new MutationObserver(themeUI).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
-function caseState(i){ const st = S.c[i]; if(!st) return 'stNew'; if(st.solved) return 'stDone'; const fx = new Set(D[i].walls.map(([a,b]) => { const n=D[i].n; return (b===a+1 && Math.floor(a/n)===Math.floor(b/n)) ? Math.floor(a/n)*(n-1)+a%n : n*(n-1)+a; })); return (st.e && st.e.some((v,k) => v && !fx.has(k))) || (st.done && st.done.length) ? 'stProg' : 'stNew'; }
+function caseState(i){ const st = S.c[caseKey(i)]; if(!st) return 'stNew'; if(st.solved) return 'stDone'; const fx = new Set(D[i].walls.map(([a,b]) => { const n=D[i].n; return (b===a+1 && Math.floor(a/n)===Math.floor(b/n)) ? Math.floor(a/n)*(n-1)+a%n : n*(n-1)+a; })); return (st.e && st.e.some((v,k) => v && !fx.has(k))) || (st.done && st.done.length) ? 'stProg' : 'stNew'; }
 function renderCaseList(){
-  $('clsub').textContent = t('casesSub') + ' ' + T[L].prog(Object.values(S.c).filter(x=>x.solved).length, D.length) + '.';
-  $('clist').innerHTML = D.map((c,i) => { const k = caseState(i); return `<li><button data-i="${i}" class="${k==='stDone'?'ok':''}${i===S.cur?' cur':''}" ${i===S.cur?`aria-label="${esc(ctitle(i))}, ${t('playing')}"`:''}><span class="cn">${k==='stDone'?'✓':i+1}</span><span><b>${esc(ctitle(i))}</b><small>${T[L].meta(i+1, D.length, c.diff, c.n, c.people.length-1).split(' · ').slice(1).join(' · ')}</small></span><span class="st">${t(k)}</span></button></li>`; }).join('');
+  $('clsub').textContent = T[L].prog(Object.values(S.c).filter(x=>x.solved).length, D.length) + '.';
+  $('clist').innerHTML = PACKS.map(p => {
+    const rows = D.map((c,i) => ({c,i})).filter(x => x.c.pack === p);
+    const done = rows.filter(x => caseState(x.i)==='stDone').length;
+    return `<li class="ph"><h2>${esc(tr(p.title))}</h2><small>${T[L].packCount(done, rows.length)}</small></li>` + (p.blurb ? `<li class="pb">${esc(tr(p.blurb))}</li>` : '') +
+      rows.map(({c,i},j) => { const k = caseState(i); return `<li><button data-i="${i}" class="${k==='stDone'?'ok':''}${i===S.cur?' cur':''}" ${i===S.cur?`aria-label="${esc(ctitle(i))}, ${t('playing')}"`:''}><span class="cn">${k==='stDone'?'✓':j+1}</span><span><b>${esc(ctitle(i))}</b><small>${T[L].meta(j+1, rows.length, c.diff, c.n, c.people.length-1).split(' · ').slice(1).join(' · ')}</small></span><span class="st">${t(k)}</span></button></li>`; }).join('');
+  }).join('');
 }
 function goLabel(){ const any = Object.values(S.c).some(x => x.solved || (x.e && x.e.some(v=>v))); $('golbl').textContent = t(any ? 'goCont' : 'go'); }
 function show(v){
@@ -398,20 +440,21 @@ function show(v){
 }
 $('tabbar').addEventListener('click', ev => { const b = ev.target.closest('button'); if(b) show(b.dataset.v); });
 $('clist').addEventListener('click', ev => { const b = ev.target.closest('button'); if(!b) return; const i = +b.dataset.i; if(i!==S.cur) load(i); show('play'); });
-function setLang(l){ if(l!==L){ L = l; S.lang = l; applyStatic(); themeUI(); info = ''; texts(); if(S.view==='cases') renderCaseList(); if(S.view==='guide') goLabel(); save(); } }
+function setLang(l){ if(l!==L){ L = l; S.lang = l; applyStatic(); themeUI(); info = ''; texts(); tRender(); if(S.view==='cases') renderCaseList(); if(S.view==='guide') goLabel(); save(); } }
 $('theme').onclick = () => setTheme(isDark() ? 'light' : 'dark');
 
 function renderCases(){
-  $('cases').innerHTML = D.map((c,i) => `<button data-i="${i}" aria-current="${i===S.cur}">${esc(ctitle(i))}${S.c[i]&&S.c[i].solved?` <b aria-label="${t('solvedMark')}">✓</b>`:''}</button>`).join('');
+  $('cases').innerHTML = D.map((c,i) => c.pack !== D[S.cur].pack ? '' : `<button data-i="${i}" aria-current="${i===S.cur}">${esc(ctitle(i))}${S.c[caseKey(i)]&&S.c[caseKey(i)].solved?` <b aria-label="${t('solvedMark')}">✓</b>`:''}</button>`).join('');
   const cur = $('cases').querySelector('[aria-current=true]'); if(cur){ const nv=$('cases'); nv.scrollLeft = cur.offsetLeft - nv.offsetLeft - 64; }
 }
 
 function nm(q){ return esc(C.people[q].name); }
 function clueText(c){
-  const f = T[L].clue[c.k]; if(!f) return '';
+  const pc = packClue(c.k); const f = (pc && pc.text && (pc.text[L] || pc.text.en)) || T[L].clue[c.k]; if(!f) return '';
   return f({t: c.f!==undefined ? C.furn[c.f].t : null, q: c.q!==undefined ? nm(c.q) : '', n: c.n});
 }
 function holds(c, g, pi){
+  const pc = packClue(c.k); if(pc && pc.holds) return pc.holds(c, g, {C, people: C.people, furn: C.furn, n: N});
   const inR = cell => g.cells.includes(cell);
   const ppl = C.people.filter(p => inR(p.cell)).length;
   switch(c.k){
@@ -456,7 +499,7 @@ function regions(){
     const r0=Math.min(...rs), r1=Math.max(...rs), c0=Math.min(...cl), c1=Math.max(...cl);
     const rect = (r1-r0+1)*(c1-c0+1) === cells.length;
     const fs = C.furn.filter(x => cells.includes(x.c)).length;
-    return {cells, rect, fs, ok: rect && fs===1, r0, r1, c0, c1};
+    const g = {cells, rect, fs, r0, r1, c0, c1}; g.ok = rule('room')(g); return g;
   });
 }
 
@@ -637,9 +680,65 @@ function miniPlan(stage){
 [1,2,3].forEach(k => $('m'+k).innerHTML = miniPlan(k));
 $('go').onclick = () => show('play');
 
+
+const TU = {"n":3,"furn":[{"t":"piano","c":1},{"t":"stove","c":2},{"t":"bath","c":7}],"people":[{"name":"Mr Gray","cell":5,"v":1,"k":0,"clue":null},{"name":"Finn","cell":8,"v":0,"k":1,"clue":{"k":"inF","f":1}},{"name":"Ada","cell":4,"v":0,"k":0,"clue":{"k":"inF","f":2}}],"sol":[0,0,1,2,2,1,2,2,1],"notes":[]};
+const tn = TU.n, tE1 = tn*(tn-1), tEN = 2*tE1;
+let te = new Array(tEN).fill(0), tStroke = null, tHinted = false;
+const tCells = k => { if(k<tE1){ const r=Math.floor(k/(tn-1)), c=k%(tn-1); return [r*tn+c, r*tn+c+1]; } const j=k-tE1, r=Math.floor(j/tn), c=j%tn; return [r*tn+c, (r+1)*tn+c]; };
+function tRegions(){
+  const par = Array.from({length:tn*tn}, (_,i) => i), f = x => par[x]===x ? x : (par[x] = f(par[x]));
+  for(let k=0;k<tEN;k++) if(te[k]!==1){ const [a,b] = tCells(k); par[f(a)] = f(b); }
+  const g = new Map(); for(let i=0;i<tn*tn;i++){ const r=f(i); if(!g.has(r)) g.set(r,[]); g.get(r).push(i); }
+  return [...g.values()].map(cells => { const rs=cells.map(c=>Math.floor(c/tn)), cl=cells.map(c=>c%tn); const r0=Math.min(...rs),r1=Math.max(...rs),c0=Math.min(...cl),c1=Math.max(...cl); const fs=TU.furn.filter(x=>cells.includes(x.c)).length; return {cells, r0,r1,c0,c1, ok:(r1-r0+1)*(c1-c0+1)===cells.length && fs===1}; });
+}
+function tHolds(c, g){
+  const inR = x => g.cells.includes(x), ppl = TU.people.filter(p => inR(p.cell)).length;
+  switch(c.k){ case 'inF': return inR(TU.furn[c.f].c); case 'notF': return !inR(TU.furn[c.f].c); case 'alone': return ppl===1; case 'with': return inR(TU.people[c.q].cell); case 'notWith': return !inR(TU.people[c.q].cell); case 'count': return ppl===c.n; case 'area': return g.cells.length===c.n; case 'square': return g.r1-g.r0===g.c1-g.c0; case 'narrow': return g.r0===g.r1||g.c0===g.c1; }
+  return false;
+}
+const tSolved = () => { for(let k=0;k<tEN;k++){ const [a,b]=tCells(k); if((TU.sol[a]!==TU.sol[b]) !== (te[k]===1)) return false; } return true; };
+const tName = (p, dat) => p.v ? t(dat ? 'tVicD' : 'tVic') : p.name;
+function tRender(){
+  const R = tRegions(), win = tSolved(), vic = TU.people.find(p=>p.v), kil = TU.people.find(p=>p.k);
+  let s = '';
+  for(const g of R){ const cls = win && g.cells.includes(vic.cell) ? 'tv' : g.ok ? 'tk' : ''; if(cls) s += g.cells.map(c=>`<rect x="${c%tn}" y="${Math.floor(c/tn)}" width="1.01" height="1.01" class="${cls}"/>`).join(''); }
+  let dots='', walls='';
+  for(let k=0;k<tEN;k++){ let x1,y1,x2,y2; if(k<tE1){ const r=Math.floor(k/(tn-1)), c=k%(tn-1); x1=x2=c+1; y1=r; y2=r+1; } else { const j=k-tE1, r=Math.floor(j/tn), c=j%tn; y1=y2=r+1; x1=c; x2=c+1; } const l=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; if(te[k]===1) walls+=l; else dots+=l; }
+  s += `<g class="gd">${dots}</g><g class="gw">${walls}</g><rect x="0" y="0" width="${tn}" height="${tn}" class="go"/>`;
+  s += TU.furn.map(f=>`<g transform="translate(${f.c%tn} ${Math.floor(f.c/tn)})" class="gfu fu">${SYM[f.t]}</g>`).join('');
+  s += TU.people.map(p=>{ const x=p.cell%tn+.5, y=Math.floor(p.cell/tn)+.5; if(p.v) return `<g transform="translate(${p.cell%tn} ${Math.floor(p.cell/tn)})" class="gv"><circle cx=".5" cy=".2" r=".085"/><path d="M.44 .31L.27 .42L.3 .47L.44 .39L.42 .6L.31 .85L.37 .88L.5 .65L.63 .88L.69 .85L.58 .6L.56 .39L.7 .47L.73 .42L.56 .31Z"/></g>`; const k=win&&p.k; return `<circle cx="${x}" cy="${y}" r=".3" class="${k?'pk':'pd'}"/><text x="${x}" y="${y+.012}" text-anchor="middle" dominant-baseline="central" font-size=".32" class="td">${esc(p.name[0])}</text>`; }).join('');
+  $('tboard').innerHTML = s;
+  const at = cell => R.find(g => g.cells.includes(cell));
+  $('tclues').innerHTML = TU.people.map((p,i)=>({p,i})).filter(x=>!x.p.v).sort((a,b)=>a.p.name.localeCompare(b.p.name)).map(({p}) => { const g = at(p.cell); const ok = g && g.ok && tHolds(p.clue, g); const c = p.clue; const txt = T[L].clue[c.k]({t: c.f!==undefined ? TU.furn[c.f].t : null, q: c.q!==undefined ? esc(TU.people[c.q].name) : '', n: c.n}); return `<li class="${ok?'auto':''}"><span class="disc">${esc(p.name[0])}</span><span><b>${esc(p.name)}</b><q class="say">${txt}</q></span></li>`; }).join('') + (TU.notes||[]).map(nt => { const g = at(TU.furn[nt.f].c); const ok = g && g.ok && g.cells.length===nt.n; return `<li class="${ok?'auto':''}"><span class="disc note">!</span><span><b>${t('fire')}</b><span class="say">${T[L].fireT(TU.furn[nt.f].t, nt.n)}</span></span></li>`; }).join('');
+  const coach = $('coach');
+  coach.classList.toggle('win', win);
+  coach.innerHTML = win ? T[L].cWin(esc(kil.name), esc(tName(vic,true))) : tHinted ? t('cHint') : !te.some(v=>v===1) ? t('c1') : R.every(g=>g.ok) ? t('c4') : R.some(g=>g.ok) ? t('c3') : t('c2');
+  $('tgo').hidden = !win; $('go').hidden = win;
+  S.tut = {id:'p3', e: te.slice(), win}; save();
+}
+function tPoint(ev){ const p = $('tboard').createSVGPoint(); p.x=ev.clientX; p.y=ev.clientY; const q = p.matrixTransform($('tboard').getScreenCTM().inverse()); return [q.x,q.y]; }
+function tNear(x,y,th){ let best=null, bd=th; const xi=Math.round(x), yi=Math.round(y), fy=y-Math.floor(y), fx=x-Math.floor(x);
+  if(xi>0&&xi<tn&&y>=0&&y<tn&&fy>.12&&fy<.88){ const d=Math.abs(x-xi); if(d<bd){ bd=d; best=Math.floor(y)*(tn-1)+xi-1; } }
+  if(yi>0&&yi<tn&&x>=0&&x<tn&&fx>.12&&fx<.88){ const d=Math.abs(y-yi); if(d<bd){ bd=d; best=tE1+(yi-1)*tn+Math.floor(x); } }
+  return best; }
+$('tboard').addEventListener('pointerdown', ev => { if(tSolved()) return; const [x,y]=tPoint(ev); const k=tNear(x,y,.34); if(k===null) return; ev.preventDefault(); $('tboard').setPointerCapture(ev.pointerId); tStroke = te[k]===1 ? 0 : 1; tHinted=false; te[k]=tStroke; tRender(); });
+$('tboard').addEventListener('pointermove', ev => { if(tStroke===null) return; const [x,y]=tPoint(ev); const k=tNear(x,y,.3); if(k!==null && te[k]!==tStroke){ te[k]=tStroke; tRender(); } });
+const tEnd = () => { tStroke = null; }; $('tboard').addEventListener('pointerup', tEnd); $('tboard').addEventListener('pointercancel', tEnd);
+$('treset').onclick = () => { te = new Array(tEN).fill(0); tHinted=false; tRender(); };
+$('thint').onclick = () => { if(tSolved()) return; for(let j=0;j<TU.furn.length;j++){ let wrong=false; const ks=[]; for(let k=0;k<tEN;k++){ const [a,b]=tCells(k); const ia=TU.sol[a]===j, ib=TU.sol[b]===j; if(!ia&&!ib) continue; ks.push(k); if(((ia!==ib)?1:0)!==(te[k]===1?1:0)) wrong=true; } if(!wrong) continue; ks.forEach(k=>{ const [a,b]=tCells(k); te[k]=((TU.sol[a]===j)!==(TU.sol[b]===j))?1:0; }); tHinted=true; tRender(); return; } };
+$('tgo').onclick = () => { load(0); show('play'); };
+
 function start(data){
   try{ const ls = JSON.parse(localStorage.getItem('burnt-floorplan') || 'null'); if(ls && ls.c) S = ls; }catch(e){}
   if(data && data.c) S = data;
+  if(S.ver!==3){
+    // v1/v2 saves used array positions; v3 keys progress by pack/case id so new packs never shift it.
+    const old = S.c || {}, idx = S.ver===2 ? (k => +k) : (k => +k + 1);
+    S.c = {}; Object.keys(old).forEach(k => { const i = idx(k); if(D[i]) S.c[caseKey(i)] = old[k]; });
+    if(D[idx(S.cur||0)] && Object.keys(old).length) S.curKey = caseKey(idx(S.cur||0));
+    S.ver = 3;
+  }
+  if(S.curKey){ const i = D.findIndex((d,j) => caseKey(j)===S.curKey); if(i>=0) S.cur = i; }
   if(!(S.cur>=0 && S.cur<D.length)) S.cur = 0;
   const h = location.hash.slice(1).toLowerCase();
   L = (h==='de' || h==='en') ? h : (S.lang==='de' ? 'de' : 'en'); S.lang = L;
@@ -647,6 +746,8 @@ function start(data){
   applyStatic(); themeUI();
     const first = !S.seen && !Object.values(S.c).some(x => x.solved || (x.e && x.e.some(v=>v)));
   S.seen = true;
+  if(S.tut && S.tut.id==='p3' && Array.isArray(S.tut.e) && S.tut.e.length===tEN) te = S.tut.e.slice();
+  tRender();
   load(S.cur);
   show(first ? 'guide' : 'play');
 }
