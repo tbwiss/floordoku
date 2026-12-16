@@ -170,7 +170,6 @@ figcaption strong{color:var(--ink);font-weight:500}
   <ul class="clist" id="clist"></ul>
 </section>
 <div class="view" id="v-play">
-<p class="newbie" id="newbie" hidden><span data-t="newbie">New here? The Guide has a one-minute practice case.</span> <button id="nbgo" data-t="nbgo">Open the Guide</button></p>
 <nav class="cases" id="cases" aria-label="Cases"></nav>
 <style>
 .intro{padding:32px 0 0}
@@ -187,15 +186,7 @@ figcaption strong{color:var(--ink);font-weight:500}
 .go{display:inline-flex;align-items:center;gap:8px;min-height:46px;margin:28px 0 28px;padding:0 22px;border-radius:24px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:500}
 .go svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .view[hidden]{display:none}
-.postermode>:not(#poster){display:none!important}
-.postermode{width:1200px;height:630px;overflow:hidden;padding:0;margin:0;background:#fff}
-#poster{width:1200px;height:630px;display:flex;align-items:center;gap:64px;padding:0 90px;box-sizing:border-box;border-bottom:12px solid var(--red)}
-#poster .pl{flex:none;width:420px}#poster .pl svg{width:420px!important;max-width:none;height:auto;display:block;margin:0}
-#poster .pb{display:flex;align-items:center;gap:14px;font-family:var(--serif);font-weight:700;font-size:40px;margin:0}#poster .pb svg{width:44px;height:44px;display:block}#poster .pb i{font-weight:400;font-size:26px;color:var(--ink2);margin-left:4px}
-#poster h1{font-family:var(--serif);font-weight:700;font-size:64px;line-height:1.05;letter-spacing:-.02em;margin:28px 0 0}
-#poster .pk2{font-family:var(--sans);font-size:24px;color:var(--ink2);margin:34px 0 0}#poster .pk2+h1{margin-top:6px}
-#poster .ps{font-family:var(--sans);font-size:26px;color:var(--ink2);margin:20px 0 0}
-.newbie{margin:18px 0 0;padding:12px 16px;border-radius:12px;background:var(--tint);font-size:15px;line-height:1.5}.newbie[hidden]{display:none}.newbie button{font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+
 .hero{display:grid;gap:8px 40px;align-items:center;padding:28px 0 8px}
 @media(min-width:700px){.hero{grid-template-columns:minmax(0,300px) minmax(0,1fr);padding-top:44px}}
 .demo{width:min(240px,62vw);height:auto;display:block;margin:0 auto}
@@ -325,7 +316,6 @@ q.say{quotes:'“' '”'}
 </div>
 </main>
 
-<svg class="fmk" viewBox="0 0 32 32" aria-hidden="true" style="display:none"><rect x="1.2" y="1.2" width="29.6" height="29.6" rx="6" fill="#fff"/><rect x="17" y="6" width="9" height="12" fill="#f4c7c3"/><path d="M12 26H6V6H26V26H19M16 6V11M16 14.5V18H26M6 20.5H9.5" fill="none" stroke="#1f1f1f" stroke-width="2.6"/><circle cx="21.5" cy="12" r="3" fill="#e0443e"/><rect x="1.2" y="1.2" width="29.6" height="29.6" rx="6" fill="none" stroke="#1f1f1f" stroke-width="1.6" stroke-opacity=".25"/></svg>
 <nav class="tabbar" id="tabbar" aria-label="Sections">
   <button data-v="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M12 3.5V13M12 13H20.5M3.5 15H8"/></svg><span data-t="nPlay">Play</span></button>
   <button data-v="cases"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="13" rx="2"/><path d="M6.5 4.5h11"/><path d="M8.5 12h7"/></svg><span data-t="nCases">Cases</span></button>
@@ -357,7 +347,7 @@ let L = 'en';
 const T = {
  en:{
   doc:'Floordoku: room for murder', tag:'room for murder', toDark:'Switch to dark mode', toLight:'Switch to light mode',
-  i_h:'How it works', newbie:'New here? The Guide has a one-minute practice case.', nbgo:'Open the Guide', posterSub:'A murder-mystery logic puzzle', pitch:'Rebuild the burned house. Find the killer.', hplay:'Play the practice case', hhow:'How it works', i_sub:'A murder-mystery logic puzzle in three steps.',
+  i_h:'How it works', pitch:'Rebuild the burned house. Find the killer.', hplay:'Play the practice case', hhow:'How it works', i_sub:'A murder-mystery logic puzzle in three steps.',
   s1h:'The fire took the walls', s1p:'You can still see the furniture, where each suspect stood, and the victim’s outline.',
   s2h:'Draw the rooms back', s2p:'Each room is a rectangle with exactly one piece of furniture. Use what suspects say, like Ada’s <q>I was alone.</q>',
   s3h:'Name the killer', s3p:'The only other person in the victim’s room did it. Here, that’s Ben.',
@@ -390,7 +380,7 @@ const T = {
  },
  de:{
   doc:'Floordoku: Raum für Mord', tag:'Raum für Mord', toDark:'Zum dunklen Design wechseln', toLight:'Zum hellen Design wechseln',
-  i_h:'So funktioniert es', newbie:'Neu hier? In der Anleitung gibt es einen einminütigen Übungsfall.', nbgo:'Anleitung öffnen', posterSub:'Ein Mord-Logikrätsel', pitch:'Bau das abgebrannte Haus wieder auf. Finde den Täter.', hplay:'Übungsfall spielen', hhow:'So funktioniert es', i_sub:'Ein Mord-Logikrätsel in drei Schritten.',
+  i_h:'So funktioniert es', pitch:'Bau das abgebrannte Haus wieder auf. Finde den Täter.', hplay:'Übungsfall spielen', hhow:'So funktioniert es', i_sub:'Ein Mord-Logikrätsel in drei Schritten.',
   s1h:'Das Feuer hat die Wände geholt', s1p:'Du siehst noch die Möbel, wo jede verdächtige Person stand, und den Umriss des Opfers.',
   s2h:'Zeichne die Zimmer neu', s2p:'Jedes Zimmer ist ein Rechteck mit genau einem Möbelstück. Nutze, was die Verdächtigen sagen, etwa Adas <q>Ich war allein.</q>',
   s3h:'Nenne den Täter', s3p:'Die einzige andere Person im Zimmer des Opfers war es. Hier ist das Ben.',
@@ -449,7 +439,7 @@ const $ = id => document.getElementById(id);
 const board = $('board');
 
 function cs(i){ const k = caseKey(i); return S.c[k] || (S.c[k] = {e:null, done:[], hints:0, solved:false}); }
-function save(){ if(NOSAVE) return; if(D[S.cur]) S.curKey = caseKey(S.cur); try{ localStorage.setItem('burnt-floorplan', JSON.stringify(S)); }catch(e){} }
+function save(){ if(D[S.cur]) S.curKey = caseKey(S.cur); try{ localStorage.setItem('burnt-floorplan', JSON.stringify(S)); }catch(e){} }
 
 // edges: vertical segments (between left/right cells) idx r*(N-1)+c ; horizontal (between up/down) E1 + r*N + c
 function edgeCells(k){ if(k<E1){ const r=Math.floor(k/(N-1)), c=k%(N-1); return [r*N+c, r*N+c+1]; } const j=k-E1, r=Math.floor(j/N), c=j%N; return [r*N+c, (r+1)*N+c]; }
@@ -806,27 +796,9 @@ $('dmfurn').innerHTML = [['bed',0],['piano',2],['plant',8]].map(([t,c]) => `<g t
 const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 $('hplay').onclick = () => document.querySelector('.tut').scrollIntoView({behavior: smooth(), block:'start'});
 $('hhow').onclick = () => $('ititle').scrollIntoView({behavior: smooth(), block:'start'});
-$('nbgo').onclick = () => { $('newbie').hidden = true; show('guide'); };
-let NOSAVE = false;
-function poster(lang, id){
-  NOSAVE = true; L = lang; S = {cur:0, c:{}, view:'play'};
-  document.documentElement.dataset.theme = 'light'; applyStatic(); themeUI();
-  const i = id ? D.findIndex(d => d.id === id) : -1;
-  const wrap = document.createElement('div'); wrap.id = 'poster';
-  let pic, title, sub;
-  let kick = '';
-  if(i >= 0){ load(i); pic = $('board'); title = ctitle(i); kick = tr(D[i].pack.title); sub = T[L].meta(1,1,D[i].diff,D[i].n,D[i].people.length-1).split(' · ').slice(1).join(' · '); }
-  else { pic = document.querySelector('.demo'); title = t('pitch'); sub = t('posterSub'); }
-  wrap.innerHTML = `<div class="pl"></div><div class="pr"><p class="pb">${document.querySelector('.fmk').outerHTML.replace('style="display:none"','')}Floordoku<i>${esc(t('tag'))}</i></p>${kick?`<p class="pk2">${esc(kick)}</p>`:''}<h1>${esc(title)}</h1><p class="ps">${esc(sub)}</p></div>`;
-  wrap.querySelector('.pl').appendChild(pic);
-  document.body.appendChild(wrap); document.body.className = 'postermode';
-}
 function start(data){
-  // Address hash: #de / #en (language), #<case-id> or #de-<case-id> (open a case),
-  // #poster-<lang>[-<case-id>] (1200×630 preview image, used by tools/make-previews.js).
+  // Address hash: #de or #en picks the language (the German preview page links to #de).
   const h = location.hash.slice(1).toLowerCase();
-  const pm = h.match(/^poster-(en|de)(?:-(.+))?$/);
-  if(pm) return poster(pm[1], pm[2]);
   try{ const ls = JSON.parse(localStorage.getItem('burnt-floorplan') || 'null'); if(ls && ls.c) S = ls; }catch(e){}
   if(data && data.c) S = data;
   if(S.ver!==3){
@@ -838,24 +810,15 @@ function start(data){
   }
   if(S.curKey){ const i = D.findIndex((d,j) => caseKey(j)===S.curKey); if(i>=0) S.cur = i; }
   if(!(S.cur>=0 && S.cur<D.length)) S.cur = 0;
-  const hm = h.match(/^(?:(en|de)-?)?(.*)$/);
-  const hl = hm[1] || ((h==='de'||h==='en') ? h : null), hid = (h==='de'||h==='en') ? '' : hm[2];
-  const linked = hid ? D.findIndex(d => d.id === hid) : -1;
-  L = hl || (S.lang==='de' ? 'de' : 'en'); S.lang = L;
+  L = (h==='de' || h==='en') ? h : (S.lang==='de' ? 'de' : 'en'); S.lang = L;
   if(S.theme==='dark' || S.theme==='light') document.documentElement.dataset.theme = S.theme;
   applyStatic(); themeUI();
   const first = !S.seen && !Object.values(S.c).some(x => x.solved || (x.e && x.e.some(v=>v)));
   S.seen = true;
   if(S.tut && S.tut.id==='p3' && Array.isArray(S.tut.e) && S.tut.e.length===tEN) te = S.tut.e.slice();
   tRender();
-  if(linked >= 0){
-    load(linked); show('play');
-    if(first) $('newbie').hidden = false;
-    try{ history.replaceState(null, '', location.pathname); }catch(e){}
-  } else {
-    load(S.cur);
-    show(first ? 'guide' : 'play');
-  }
+  load(S.cur);
+  show(first ? 'guide' : 'play');
 }
 window.claude?.hot?.snapshot?.(() => S);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});

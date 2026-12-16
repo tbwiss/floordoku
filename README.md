@@ -14,20 +14,12 @@ English by default, with a German version (Deutsch). Switch with **EN / DE** in 
 
 ## Link previews
 
-Shared links show a title, a short description and a picture in WhatsApp, Messages and similar apps.
+Pasting a link into WhatsApp, Messages or a similar app shows a title, a short description and a picture.
 
-- `https://tbwiss.github.io/floordoku/` — the game (English preview, `og-image.png`).
-- `https://tbwiss.github.io/floordoku/de/` — the game with a German preview.
-- `https://tbwiss.github.io/floordoku/c/<case-id>/` and `…/de/c/<case-id>/` — one case, with its own title, story and unsolved floor plan in the picture, in English or German. They open the game straight on that case. Someone who has never played gets a small note pointing to the practice case.
+- `https://tbwiss.github.io/floordoku/` shows the English preview (`og-image.png`).
+- `https://tbwiss.github.io/floordoku/de/` shows the German preview (`og-image-de.png`) and opens the game in German.
 
-These pages and the pictures in `previews/` are generated. After adding or changing cases, run:
-
-```
-npm i -D playwright      # once, downloads a headless browser for the pictures
-node tools/make-previews.js
-```
-
-All images are 1200×630 and well under WhatsApp's 300 KB limit. If the site moves, run it with `BASE=https://new.address/ node tools/make-previews.js` and update the `og:` tags in `index.html`.
+The English tags are in the `<head>` of `index.html`, the German ones in `de/index.html`. Both pictures are 1200×630 and well under WhatsApp's 300 KB limit. If the site moves, update the addresses in both files.
 
 ## Rules
 
