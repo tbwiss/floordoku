@@ -72,7 +72,7 @@ article h1{font-family:var(--sans);font-weight:700;font-size:clamp(30px,6vw,42px
 .pen{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-radius:24px;padding:3px}
 .pen button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 14px;border-radius:21px;font-size:14px;font-weight:500;color:var(--ink2);white-space:nowrap}
 .pen button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.18)}
-.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.acts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .acts button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:0 4px;border:1px solid var(--line);border-radius:24px;background:var(--bg);font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:background .15s,border-color .15s}
 .acts button:hover:not(:disabled){background:var(--tint);border-color:var(--ink2)}
 .acts button:active:not(:disabled){transform:translateY(1px)}
@@ -126,7 +126,7 @@ figcaption strong{color:var(--ink);font-weight:500}
       <li><span class="n" aria-hidden="true">3</span><span data-t="r3">Every statement is true. The victim counts as a person in a room.</span></li>
       <li><span class="n" aria-hidden="true">4</span><span data-t="r4">When the plan is complete, the killer is the only other person in the victim’s room.</span></li>
     </ol>
-    <p class="note" data-h="note">Swipe along the dotted lines to draw walls, or tap one line to add or remove a wall. Switch to “Mark open” to tag lines you know have no wall. Tap a statement to tick it off, and tap anything on the plan to see what it is. A <span class="burnt"></span> brown line is a wall that survived the fire.</p>
+    <p class="note" data-h="note">Swipe along the dotted lines to draw walls, or tap one line to add or remove a wall. Switch to “Mark open” to tag lines you know have no wall. Statements tick themselves off once a finished room makes them true; you can also tap one to tick it off. Tap anything on the plan to see what it is. A <span class="burnt"></span> brown line is a wall that survived the fire.</p>
   </section>
   <button class="go" id="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span id="golbl">Start the first case</span></button>
 </section>
@@ -183,7 +183,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
       <button id="penX" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5" stroke-dasharray="1.5 3.5"/></svg><span data-t="penX">Mark open</span></button>
     </div>
     <div class="acts">
-      <button id="undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span data-t="undo">Undo</span></button>
+      <button id="undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span data-t="undo">Undo</span></button><button id="redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span data-t="redo">Redo</span></button>
       <button id="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-t="check">Check</span></button>
       <button id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.6V16h6v-.1c0-.6.3-1.2.8-1.6A6.5 6.5 0 0 0 12 2.5z"/></svg><span data-t="hint">Hint</span></button>
       <button id="clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17M9 6.5V4h6v2.5M6 6.5l1 13.5h10l1-13.5"/></svg><span data-t="clear">Clear</span></button>
@@ -203,7 +203,9 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .sec{font-family:var(--sans);font-size:24px;font-weight:700;letter-spacing:-.015em;margin:48px 0 8px}
 .clues{list-style:none;margin:0;padding:0}
 .clues li{display:flex;gap:14px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--rule);cursor:pointer}
-.clues li.done .say{color:var(--ink2);text-decoration:line-through;text-decoration-thickness:1px}
+.clues li.done .say,.clues li.auto .say{color:var(--ink2);text-decoration:line-through;text-decoration-thickness:1px}
+.clues li.auto .disc{background:var(--tint);color:var(--ink2)}
+.clues li.auto b::after{content:'✓';margin-left:6px;color:var(--ink2);font-weight:600}
 .clues li.hot .disc{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 .clues li.vic{cursor:default}
 .disc{flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:600;margin-top:2px}
@@ -266,7 +268,7 @@ const T = {
   s2h:'Draw the rooms back', s2p:'Each room is a rectangle with exactly one piece of furniture. Use what suspects say, like Ada’s <q>I was alone.</q>',
   s3h:'Name the killer', s3p:'The only other person in the victim’s room did it. Here, that’s Ben.',
   m1a:'Example: the floor with no walls', m2a:'Example: three rooms drawn back', m3a:'Example: the victim’s room shared only with Ben',
-  go:'Start the first case', goCont:'Continue playing', nPlay:'Play', nCases:'Cases', nGuide:'Guide', casesH:'Cases', casesSub:'Six burned houses, one killer in each.', stNew:'New', stProg:'In progress', stDone:'Solved', playing:'Playing now', penW:'Draw wall', penX:'Mark open', undo:'Undo', check:'Check', hint:'Hint', clear:'Clear',
+  go:'Start the first case', goCont:'Continue playing', nPlay:'Play', nCases:'Cases', nGuide:'Guide', casesH:'Cases', casesSub:'Six burned houses, one killer in each.', stNew:'New', stProg:'In progress', stDone:'Solved', playing:'Playing now', penW:'Draw wall', penX:'Mark open', undo:'Undo', redo:'Redo', check:'Check', hint:'Hint', clear:'Clear',
   win_h:'Case closed', next:'Next case', stay:'Close', st_h:'Statements', htp:'How to play',
   r1:'Every room is a rectangle, and together the rooms cover the whole house.', r2:'Every room holds exactly one piece of furniture.',
   r3:'Every statement is true. The victim counts as a person in a room.', r4:'When the plan is complete, the killer is the only other person in the victim’s room.',
@@ -299,11 +301,11 @@ const T = {
   s2h:'Zeichne die Zimmer neu', s2p:'Jedes Zimmer ist ein Rechteck mit genau einem Möbelstück. Nutze, was die Verdächtigen sagen, etwa Adas <q>Ich war allein.</q>',
   s3h:'Nenne den Täter', s3p:'Die einzige andere Person im Zimmer des Opfers war es. Hier ist das Ben.',
   m1a:'Beispiel: der Boden ohne Wände', m2a:'Beispiel: drei neu gezeichnete Zimmer', m3a:'Beispiel: das Zimmer des Opfers, nur mit Ben',
-  go:'Ersten Fall starten', goCont:'Weiterspielen', nPlay:'Spielen', nCases:'Fälle', nGuide:'Anleitung', casesH:'Fälle', casesSub:'Sechs abgebrannte Häuser, in jedem ein Täter.', stNew:'Neu', stProg:'Begonnen', stDone:'Gelöst', playing:'Aktueller Fall', penW:'Wand ziehen', penX:'Offen markieren', undo:'Zurück', check:'Prüfen', hint:'Tipp', clear:'Leeren',
+  go:'Ersten Fall starten', goCont:'Weiterspielen', nPlay:'Spielen', nCases:'Fälle', nGuide:'Anleitung', casesH:'Fälle', casesSub:'Sechs abgebrannte Häuser, in jedem ein Täter.', stNew:'Neu', stProg:'Begonnen', stDone:'Gelöst', playing:'Aktueller Fall', penW:'Wand ziehen', penX:'Offen markieren', undo:'Zurück', redo:'Vor', check:'Prüfen', hint:'Tipp', clear:'Leeren',
   win_h:'Fall gelöst', next:'Nächster Fall', stay:'Schließen', st_h:'Aussagen', htp:'So wird gespielt',
   r1:'Jedes Zimmer ist ein Rechteck, und zusammen füllen die Zimmer das ganze Haus.', r2:'Jedes Zimmer enthält genau ein Möbelstück.',
   r3:'Jede Aussage ist wahr. Das Opfer zählt als Person im Zimmer.', r4:'Ist der Plan fertig, ist die einzige andere Person im Zimmer des Opfers der Täter.',
-  note:'Wische entlang der gepunkteten Linien, um Wände zu ziehen, oder tippe auf eine Linie, um eine einzelne Wand zu setzen oder zu entfernen. Mit „Offen markieren“ kennzeichnest du Linien, an denen sicher keine Wand ist. Tippe auf eine Aussage, um sie abzuhaken, und auf etwas im Plan, um zu sehen, was es ist. Eine <span class="burnt"></span> braune Linie ist eine Wand, die den Brand überstanden hat.',
+  note:'Wische entlang der gepunkteten Linien, um Wände zu ziehen, oder tippe auf eine Linie, um eine einzelne Wand zu setzen oder zu entfernen. Mit „Offen markieren“ kennzeichnest du Linien, an denen sicher keine Wand ist. Aussagen haken sich selbst ab, sobald ein fertiges Zimmer sie erfüllt; du kannst sie auch antippen. Tippe auf etwas im Plan, um zu sehen, was es ist. Eine <span class="burnt"></span> braune Linie ist eine Wand, die den Brand überstanden hat.',
   foot:'Sechs Fälle · Im Browser gespeichert',
   solvedMark:'gelöst',
   meta:(i,n,d,g,s)=>`Fall ${i} von ${n} · ${DIFF_DE[d]||d} · ${g}×${g} · ${s} Verdächtige`,
@@ -340,7 +342,7 @@ function applyStatic(){
 }
 
 let S = {cur:0, c:{}};
-let C, N, E1, EN, edges, undo = [], pen = 1, hot = -1, info = '', solved = false;
+let C, N, E1, EN, edges, undo = [], redo = [], pen = 1, hot = -1, info = '', solved = false;
 
 const $ = id => document.getElementById(id);
 const board = $('board');
@@ -359,7 +361,7 @@ function load(i){
   edges = st.e;
   C.fixed = new Set(C.walls.map(([a,b]) => edgeKey(a,b)));
   C.fixed.forEach(k => edges[k] = 1);
-  undo = []; hot = -1; info = ''; solved = st.solved;
+  undo = []; redo = []; hot = -1; info = ''; solved = st.solved;
   $('win').hidden = true;
   texts(); save();
 }
@@ -409,6 +411,28 @@ function clueText(c){
   const f = T[L].clue[c.k]; if(!f) return '';
   return f({t: c.f!==undefined ? C.furn[c.f].t : null, q: c.q!==undefined ? nm(c.q) : '', n: c.n});
 }
+function holds(c, g, pi){
+  const inR = cell => g.cells.includes(cell);
+  const ppl = C.people.filter(p => inR(p.cell)).length;
+  switch(c.k){
+    case 'inF': return inR(C.furn[c.f].c);
+    case 'notF': return !inR(C.furn[c.f].c);
+    case 'alone': return ppl===1;
+    case 'with': return inR(C.people[c.q].cell);
+    case 'notWith': return !inR(C.people[c.q].cell);
+    case 'count': return ppl===c.n;
+    case 'area': return g.cells.length===c.n;
+    case 'square': return g.r1-g.r0===g.c1-g.c0;
+    case 'narrow': return g.r0===g.r1 || g.c0===g.c1;
+  }
+  return false;
+}
+function markAuto(){
+  if(!C || !$('clues')) return;
+  const R = regions(), at = cell => R.find(g => g.cells.includes(cell));
+  $('clues').querySelectorAll('li[data-p]').forEach(li => { const p = C.people[+li.dataset.p], g = at(p.cell); li.classList.toggle('auto', !!(g && g.ok && p.clue && holds(p.clue, g))); });
+  $('clues').querySelectorAll('li[data-n]').forEach(li => { const n = C.notes[+li.dataset.n], g = at(C.furn[n.f].c); li.classList.toggle('auto', !!(g && g.ok && g.cells.length===n.n)); });
+}
 function renderClues(){
   const st = cs(S.cur);
   const items = C.people.map((p,i) => ({p,i})).filter(x => !x.p.v).sort((a,b) => a.p.name.localeCompare(b.p.name));
@@ -417,6 +441,7 @@ function renderClues(){
   const v = C.people.find(p => p.v);
   h += `<li class="vic"><span class="disc vic" aria-hidden="true">✕</span><span><b>${esc(vname())}</b><span class="say">${t('vicT')}</span></span></li>`;
   $('clues').innerHTML = h;
+  markAuto();
 }
 
 // regions from current walls
@@ -485,7 +510,8 @@ function render(flashKeys){
   board.innerHTML = s;
   const good = R.filter(g => g.ok).length;
   $('status').innerHTML = info || (solved ? T[L].solvedS(esc(killer.name), esc(vname(true))) : T[L].fit(good, C.furn.length) + (st.hints ? T[L].hintsUsed(st.hints) : ''));
-  $('undo').disabled = !undo.length;
+  $('undo').disabled = !undo.length; $('redo').disabled = !redo.length;
+  markAuto();
 }
 
 function winText(){
@@ -529,7 +555,7 @@ board.addEventListener('pointermove', ev => {
   const k = nearEdge(x, y, .3);
   if(k !== null && !C.fixed.has(k)) apply(k);
 });
-const end = () => { if(!stroke) return; if(stroke.changed){ undo.push(stroke.snap); if(undo.length>200) undo.shift(); save(); checkWin(); } stroke = null; };
+const end = () => { if(!stroke) return; if(stroke.changed){ undo.push(stroke.snap); redo = []; if(undo.length>200) undo.shift(); save(); checkWin(); } stroke = null; };
 board.addEventListener('pointerup', end); board.addEventListener('pointercancel', end);
 function apply(k){ if(edges[k]===stroke.target) return; edges[k] = stroke.target; stroke.changed = true; info = ''; render(); }
 
@@ -555,8 +581,10 @@ $('clues').addEventListener('keydown', ev => { if(ev.key==='Enter'||ev.key===' '
 $('cases').addEventListener('click', ev => { const b = ev.target.closest('button'); if(b) load(+b.dataset.i); });
 $('penW').onclick = () => setPen(1); $('penX').onclick = () => setPen(2);
 function setPen(p){ pen = p; $('penW').setAttribute('aria-pressed', p===1); $('penX').setAttribute('aria-pressed', p===2); }
-$('undo').onclick = () => { const u = undo.pop(); if(!u) return; for(let k=0;k<EN;k++) edges[k] = u[k]; solved = cs(S.cur).solved && isSolved(); info=''; render(); save(); };
-$('clear').onclick = () => { undo.push(edges.slice()); for(let k=0;k<EN;k++) if(!C.fixed.has(k)) edges[k] = 0; solved = false; cs(S.cur).solved = false; $('win').hidden = true; info = t('cleared'); renderCases(); render(); save(); };
+function restore(from, to){ const u = from.pop(); if(!u) return; to.push(edges.slice()); for(let k=0;k<EN;k++) edges[k] = u[k]; solved = cs(S.cur).solved && isSolved(); info=''; render(); save(); checkWin(); }
+$('undo').onclick = () => restore(undo, redo);
+$('redo').onclick = () => restore(redo, undo);
+$('clear').onclick = () => { undo.push(edges.slice()); redo = []; for(let k=0;k<EN;k++) if(!C.fixed.has(k)) edges[k] = 0; solved = false; cs(S.cur).solved = false; $('win').hidden = true; info = t('cleared'); renderCases(); render(); save(); };
 $('check').onclick = () => {
   const bad = new Set();
   for(let k=0;k<EN;k++){ const [a,b] = edgeCells(k); const wall = C.sol[a]!==C.sol[b]; if((edges[k]===1 && !wall) || (edges[k]===2 && wall)) bad.add(k); }
@@ -575,7 +603,7 @@ $('hint').onclick = () => {
     const ks = [];
     for(let k=0;k<EN;k++){ const [a,b] = edgeCells(k); const ina = C.sol[a]===j, inb = C.sol[b]===j; if(!ina && !inb) continue; ks.push(k); const want = (ina!==inb) ? 1 : 2; if((want===1) !== (edges[k]===1)) wrong = true; }
     if(!wrong) continue;
-    undo.push(edges.slice());
+    undo.push(edges.slice()); redo = [];
     const fl = new Set();
     for(const k of ks){ if(C.fixed.has(k)) continue; const [a,b] = edgeCells(k); const want = (C.sol[a]===j) !== (C.sol[b]===j) ? 1 : 2; if(edges[k]!==want){ edges[k] = want; fl.add(k); } }
     st.hints++;

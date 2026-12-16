@@ -28,8 +28,8 @@ English by default, with a German version (Deutsch). Switch with **EN / DE** in 
 - The bar at the bottom switches between **Play** (the current case), **Cases** (all six, with your progress) and **Guide** (the illustrated intro and the rules). A first visit opens the Guide.
 - Swipe along the dotted lines to draw walls, or tap a line to add or remove a single wall.
 - **Mark open** tags lines you know have no wall.
-- **Undo**, **Check** (flashes wrong marks), **Hint** (draws one room for you) and **Clear**.
-- Tap a statement to tick it off. Tap furniture or a person on the plan to see what or who it is.
+- **Undo**, **Redo**, **Check** (flashes wrong marks), **Hint** (draws one room for you) and **Clear**.
+- Statements tick themselves off once a finished room makes them true. You can also tap one to tick it off yourself. Tap furniture or a person on the plan to see what or who it is.
 - Rooms that fit the rules turn grey. A room with no furniture turns red.
 
 ## About the cases
