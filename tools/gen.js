@@ -31,7 +31,7 @@ function partition(R, N, K, maxA) {
 }
 
 // Furniture types the game can draw (see SYM in index.html). Add a symbol there before adding a type here.
-const FURN = ['piano', 'bed', 'bath', 'books', 'plant', 'stove', 'sofa', 'table', 'desk', 'chair'];
+const FURN = ['piano', 'bed', 'bath', 'books', 'stove', 'sofa', 'table', 'desk', 'chair'];
 
 function build(seed, cfg) {
   const R = rng(seed), N = cfg.n;

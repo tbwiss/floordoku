@@ -136,7 +136,7 @@ figcaption strong{color:var(--ink);font-weight:500}
   <p class="sub" data-t="i_sub">A murder-mystery logic puzzle in three steps.</p>
   <ol class="steps">
     <li><svg class="plan mini" id="m1" data-a="m1a" viewBox="-.1 -.1 3.2 3.2" role="img" aria-label="Example: the floor with no walls"></svg><div><b><span class="n">1</span><span data-t="s1h">The fire took the walls</span></b><p data-t="s1p">You can still see the furniture, where each suspect stood, and the victim’s outline.</p></div></li>
-    <li><svg class="plan mini" id="m2" data-a="m2a" viewBox="-.1 -.1 3.2 3.2" role="img" aria-label="Example: three rooms drawn back"></svg><div><b><span class="n">2</span><span data-t="s2h">Draw the rooms back</span></b><p data-h="s2p">Each room is a rectangle with exactly one piece of furniture. Use what suspects say, like Ada’s <q>I was alone.</q></p></div></li>
+    <li><svg class="plan mini" id="m2" data-a="m2a" viewBox="-.1 -.1 3.2 3.2" role="img" aria-label="Example: three rooms drawn back"></svg><div><b><span class="n">2</span><span data-t="s2h">Draw the rooms back</span></b><p data-h="s2p">Each room is a rectangle with exactly one piece of furniture. A room can also be empty, with nobody in it. Use what suspects say, like Ada’s <q>I was alone.</q></p></div></li>
     <li><svg class="plan mini" id="m3" data-a="m3a" viewBox="-.1 -.1 3.2 3.2" role="img" aria-label="Example: the victim’s room shared only with Ben"></svg><div><b><span class="n">3</span><span data-t="s3h">Name the killer</span></b><p data-t="s3p">The only other person in the victim’s room did it. Here, that’s Ben.</p></div></li>
   </ol>
   
@@ -147,7 +147,7 @@ figcaption strong{color:var(--ink);font-weight:500}
     <h2 id="htp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8.5 7.5h7"/></svg><span data-t="htp">How to play</span></h2>
     <ol class="rl">
       <li><span class="n" aria-hidden="true">1</span><span data-t="r1">Every room is a rectangle, and together the rooms cover the whole house.</span></li>
-      <li><span class="n" aria-hidden="true">2</span><span data-t="r2">Every room holds exactly one piece of furniture.</span></li>
+      <li><span class="n" aria-hidden="true">2</span><span data-t="r2">Every room holds exactly one piece of furniture. A room can be empty, with no people in it.</span></li>
       <li><span class="n" aria-hidden="true">3</span><span data-t="r3">Every statement is true. The victim counts as a person in a room.</span></li>
       <li><span class="n" aria-hidden="true">4</span><span data-t="r4">When the plan is complete, the killer is the only other person in the victim’s room.</span></li>
     </ol>
@@ -261,7 +261,6 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   <h1 id="ctitle"></h1>
   <p class="sub" id="cblurb"></p>
   <p class="twist" id="twist" hidden></p>
-  <div class="meta"><span class="av" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="15" height="15"/><path d="M10 2.5V11M10 11H17.5M2.5 13H7"/></svg></span><span id="cdiff"></span></div>
   <div class="bar" role="toolbar" aria-label="Drawing tools">
     <div class="pen" role="group" aria-label="Pen">
       <button id="penW" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5" stroke-width="3.2"/></svg><span data-t="penW">Draw wall</span></button>
@@ -348,17 +347,17 @@ const T = {
   doc:'Floordoku: room for murder', tag:'room for murder', toDark:'Switch to dark mode', toLight:'Switch to light mode',
   i_h:'How it works', pitch:'Rebuild the burned house. Find the killer.', hplay:'Play the practice case', hhow:'How it works', i_sub:'A murder-mystery logic puzzle in three steps.',
   s1h:'The fire took the walls', s1p:'You can still see the furniture, where each suspect stood, and the victim’s outline.',
-  s2h:'Draw the rooms back', s2p:'Each room is a rectangle with exactly one piece of furniture. Use what suspects say, like Ada’s <q>I was alone.</q>',
+  s2h:'Draw the rooms back', s2p:'Each room is a rectangle with exactly one piece of furniture. A room can also be empty, with nobody in it. Use what suspects say, like Ada’s <q>I was alone.</q>',
   s3h:'Name the killer', s3p:'The only other person in the victim’s room did it. Here, that’s Ben.',
   m1a:'Example: the floor with no walls', m2a:'Example: three rooms drawn back', m3a:'Example: the victim’s room shared only with Ben',
   go:'Start the first case', tutH:'Try it yourself', tutSub:'A practice case before the real ones.', tReset:'Start over', tGo:'Start case 1', tVic:'Mr Gray', tVicD:'Mr Gray', c1:'Swipe along a dotted line to draw a wall. Tap a wall to remove it.', c2:'Every room is a rectangle with exactly one piece of furniture. Let the statements below tell you where the walls go.', c3:'Good, a room is done. A statement ticks itself off once your plan makes it true. Keep going.', c4:'Every room fits the rules, but a statement isn’t true yet. Look at the ones without a tick.', cWin:(k,v)=>`<b>Case closed!</b> ${k} was the only one in the room with ${v}. You’re ready for the real cases.`, cHint:'Hint: one room is drawn in for you.', goCont:'Continue playing', nPlay:'Play', nCases:'Cases', nGuide:'Guide', casesH:'Cases', twist:'Rule twist:', packCount:(d,n)=>`${d} of ${n} solved`, stNew:'New', stProg:'In progress', stDone:'Solved', playing:'Playing now', penW:'Draw wall', penX:'Mark open', undo:'Undo', redo:'Redo', check:'Check', hint:'Hint', clear:'Clear',
   win_h:'Case closed', next:'Next case', stay:'Close', st_h:'Statements', htp:'How to play',
-  r1:'Every room is a rectangle, and together the rooms cover the whole house.', r2:'Every room holds exactly one piece of furniture.',
+  r1:'Every room is a rectangle, and together the rooms cover the whole house.', r2:'Every room holds exactly one piece of furniture. A room can be empty, with no people in it.',
   r3:'Every statement is true. The victim counts as a person in a room.', r4:'When the plan is complete, the killer is the only other person in the victim’s room.',
   note:'Swipe along the dotted lines to draw walls, or tap one line to add or remove a wall. Switch to “Mark open” to tag lines you know have no wall. Tap a statement to tick it off, and tap anything on the plan to see what it is. A <span class="burnt"></span> brown line is a wall that survived the fire.',
   foot:'Six cases · Saved in this browser',
   solvedMark:'solved',
-  meta:(i,n,d,g,s)=>`Case ${i} of ${n} · ${d} · ${g}×${g} · ${s} suspects`,
+  meta:(i,n,d,g,s)=>`Case ${i} of ${n} · ${d} · ${s} suspects`,
   prog:(a,b)=>`${a} of ${b} cases solved`,
   fit:(g,n)=>`${g} of ${n} rooms fit the rules`, hintsUsed:h=>` · ${h} ${pl(h,'hint','hints')} used`,
   solvedS:(k,v)=>`Solved. ${k} was alone with ${v}.`,
@@ -367,7 +366,9 @@ const T = {
   thats:t=>`That’s the ${icon(t)}<strong>${FN[t]}</strong>.`,
   vicTap:v=>`<strong>${v}</strong>, the victim.`,
   bad:n=>`<strong>${n}</strong> ${pl(n,'mark is','marks are')} wrong. ${pl(n,'It’s','They’re')} flashing.`, ok:'Nothing wrong so far.',
-  hintMsg:t=>`Hint: the ${icon(t)}<strong>${FN[t]}</strong> room is drawn in for you.`,
+  hRoom:t=>`Look at the ${icon(t)}<strong>${FN[t]}</strong> room.`, hRead:(s,o)=>` Read ${s}. ${o?'Together with the rooms around it, only':'Then only'} one shape fits.`, hGeo:o=>o?' The rooms around it leave only one shape for it.':' Only one shape fits between the walls and the other furniture.', hSay:(l,n)=>`what ${l} ${n>1?'say':'says'}`, hMany:k=>` ${k} shapes still fit. Try each one against the rooms around it.`,
+  hFire:'the fire report', hAnd:' and ', hWrong:t=>`A wall near the ${icon(t)}<strong>${FN[t]}</strong> room is in the wrong place.`, hCheck:' Tap Check to see which.',
+  hSize:(t,w,h,who)=>`The ${icon(t)}<strong>${FN[t]}</strong> room is ${w} ${pl(w,'square','squares')} wide and ${h} tall, ${who.length ? 'with '+who+' in it' : 'and nobody is in it'}.`,
   cleared:'Plan cleared. Undo brings it back.',
   fire:'Fire report', fireT:(t,n)=>`The ${icon(t)}${FN[t]} room was ${n} squares.`,
   vicT:'The victim. Found where the chalk outline is.',
@@ -381,17 +382,17 @@ const T = {
   doc:'Floordoku: Raum für Mord', tag:'Raum für Mord', toDark:'Zum dunklen Design wechseln', toLight:'Zum hellen Design wechseln',
   i_h:'So funktioniert es', pitch:'Bau das abgebrannte Haus wieder auf. Finde den Täter.', hplay:'Übungsfall spielen', hhow:'So funktioniert es', i_sub:'Ein Mord-Logikrätsel in drei Schritten.',
   s1h:'Das Feuer hat die Wände geholt', s1p:'Du siehst noch die Möbel, wo jede verdächtige Person stand, und den Umriss des Opfers.',
-  s2h:'Zeichne die Zimmer neu', s2p:'Jedes Zimmer ist ein Rechteck mit genau einem Möbelstück. Nutze, was die Verdächtigen sagen, etwa Adas <q>Ich war allein.</q>',
+  s2h:'Zeichne die Zimmer neu', s2p:'Jedes Zimmer ist ein Rechteck mit genau einem Möbelstück. Ein Zimmer kann auch leer sein, ohne eine Person darin. Nutze, was die Verdächtigen sagen, etwa Adas <q>Ich war allein.</q>',
   s3h:'Nenne den Täter', s3p:'Die einzige andere Person im Zimmer des Opfers war es. Hier ist das Ben.',
   m1a:'Beispiel: der Boden ohne Wände', m2a:'Beispiel: drei neu gezeichnete Zimmer', m3a:'Beispiel: das Zimmer des Opfers, nur mit Ben',
   go:'Ersten Fall starten', tutH:'Probier es selbst', tutSub:'Ein Übungsfall vor den echten.', tReset:'Neu beginnen', tGo:'Fall 1 starten', tVic:'Herr Grau', tVicD:'Herrn Grau', c1:'Wische entlang einer gepunkteten Linie, um eine Wand zu ziehen. Tippe auf eine Wand, um sie zu entfernen.', c2:'Jedes Zimmer ist ein Rechteck mit genau einem Möbelstück. Die Aussagen unten verraten dir, wo die Wände hingehören.', c3:'Gut, ein Zimmer steht. Eine Aussage hakt sich ab, sobald dein Plan sie erfüllt. Weiter so.', c4:'Alle Zimmer passen zu den Regeln, aber eine Aussage stimmt noch nicht. Schau dir die ohne Haken an.', cWin:(k,v)=>`<b>Fall gelöst!</b> Nur ${k} war mit ${v} im Zimmer. Du bist bereit für die echten Fälle.`, cHint:'Tipp: Ein Zimmer ist für dich eingezeichnet.', goCont:'Weiterspielen', nPlay:'Spielen', nCases:'Fälle', nGuide:'Anleitung', casesH:'Fälle', twist:'Besondere Regel:', packCount:(d,n)=>`${d} von ${n} gelöst`, stNew:'Neu', stProg:'Begonnen', stDone:'Gelöst', playing:'Aktueller Fall', penW:'Wand ziehen', penX:'Offen markieren', undo:'Zurück', redo:'Vor', check:'Prüfen', hint:'Tipp', clear:'Leeren',
   win_h:'Fall gelöst', next:'Nächster Fall', stay:'Schließen', st_h:'Aussagen', htp:'So wird gespielt',
-  r1:'Jedes Zimmer ist ein Rechteck, und zusammen füllen die Zimmer das ganze Haus.', r2:'Jedes Zimmer enthält genau ein Möbelstück.',
+  r1:'Jedes Zimmer ist ein Rechteck, und zusammen füllen die Zimmer das ganze Haus.', r2:'Jedes Zimmer enthält genau ein Möbelstück. Ein Zimmer kann leer sein, ohne Personen darin.',
   r3:'Jede Aussage ist wahr. Das Opfer zählt als Person im Zimmer.', r4:'Ist der Plan fertig, ist die einzige andere Person im Zimmer des Opfers der Täter.',
   note:'Wische entlang der gepunkteten Linien, um Wände zu ziehen, oder tippe auf eine Linie, um eine einzelne Wand zu setzen oder zu entfernen. Mit „Offen markieren“ kennzeichnest du Linien, an denen sicher keine Wand ist. Aussagen haken sich selbst ab, sobald ein fertiges Zimmer sie erfüllt; du kannst sie auch antippen. Tippe auf etwas im Plan, um zu sehen, was es ist. Eine <span class="burnt"></span> braune Linie ist eine Wand, die den Brand überstanden hat.',
   foot:'Sechs Fälle · Im Browser gespeichert',
   solvedMark:'gelöst',
-  meta:(i,n,d,g,s)=>`Fall ${i} von ${n} · ${DIFF_DE[d]||d} · ${g}×${g} · ${s} Verdächtige`,
+  meta:(i,n,d,g,s)=>`Fall ${i} von ${n} · ${DIFF_DE[d]||d} · ${s} Verdächtige`,
   prog:(a,b)=>`${a} von ${b} Fällen gelöst`,
   fit:(g,n)=>`${g} von ${n} Zimmern passen zu den Regeln`, hintsUsed:h=>` · ${h} ${pl(h,'Tipp','Tipps')} genutzt`,
   solvedS:(k,v)=>`Gelöst. ${k} war allein mit ${v}.`,
@@ -400,7 +401,9 @@ const T = {
   thats:t=>`Das ist ${FDE[t][0]} ${icon(t)}<strong>${FDE[t][2]}</strong>.`,
   vicTap:v=>`<strong>${v}</strong>, das Opfer.`,
   bad:n=>`<strong>${n}</strong> ${pl(n,'Markierung ist','Markierungen sind')} falsch. Sie ${pl(n,'blinkt','blinken')}.`, ok:'Bisher ist nichts falsch.',
-  hintMsg:t=>`Tipp: Das Zimmer mit ${FDE[t][1]} ${icon(t)}<strong>${FDE[t][2]}</strong> ist für dich eingezeichnet.`,
+  hRoom:t=>`Schau dir das Zimmer mit ${FDE[t][1]} ${icon(t)}<strong>${FDE[t][2]}</strong> an.`, hRead:(s,o)=>` Lies${s.startsWith('was ')?',':''} ${s}. ${o?'Zusammen mit den Zimmern drumherum passt dann nur':'Dann passt nur noch'} eine Form.`, hGeo:o=>o?' Die Zimmer drumherum lassen nur eine Form übrig.':' Zwischen den Wänden und den anderen Möbeln passt nur eine Form.', hSay:(l,n)=>`was ${l} ${n>1?'sagen':'sagt'}`, hMany:k=>` Es passen noch ${k} Formen. Prüfe jede gegen die Zimmer drumherum.`,
+  hFire:'den Brandbericht', hAnd:' und ', hWrong:t=>`Eine Wand beim Zimmer mit ${FDE[t][1]} ${icon(t)}<strong>${FDE[t][2]}</strong> steht falsch.`, hCheck:' Tippe auf Prüfen, um sie zu sehen.',
+  hSize:(t,w,h,who)=>`Das Zimmer mit ${FDE[t][1]} ${icon(t)}<strong>${FDE[t][2]}</strong> ist ${w} ${pl(w,'Feld','Felder')} breit und ${h} hoch, ${who.length ? 'darin '+(who.includes(' und ')?'sind ':'ist ')+who : 'und niemand ist darin'}.`,
   cleared:'Plan geleert. „Zurück“ holt ihn wieder.',
   fire:'Brandbericht', fireT:(t,n)=>`Das Zimmer mit ${FDE[t][1]} ${icon(t)}${FDE[t][2]} hatte ${n} Felder.`,
   vicT:'Das Opfer. Liegt dort, wo der Kreideumriss ist.',
@@ -460,7 +463,7 @@ function texts(){
   const i = S.cur;
   $('ctitle').textContent = ctitle(i);
   const pk = D.filter(d => d.pack === C.pack);
-  $('cdiff').textContent = T[L].meta(pk.indexOf(D[i])+1, pk.length, C.diff, N, C.people.length-1);
+  if($('cdiff')) $('cdiff').textContent = T[L].meta(pk.indexOf(D[i])+1, pk.length, C.diff, N, C.people.length-1);
   const tw = C.pack.rules && C.pack.rules.note; $('twist').hidden = !tw; $('twist').innerHTML = tw ? `<b>${t('twist')}</b> ${esc(tr(tw))}` : '';
   $('cblurb').textContent = cblurb(i);
   progress();
@@ -695,25 +698,82 @@ $('check').onclick = () => {
   render(bad);
   if(bad.size) setTimeout(() => { info=''; render(); }, 2600);
 };
+// Text hints: find the room that is easiest to pin down next and say why, without touching the board.
+function listJoin(a){ return a.length < 2 ? (a[0]||'') : a.slice(0,-1).join(', ') + t('hAnd') + a[a.length-1]; }
+function hintFor(P){
+  const {n, furn, people, notes, sol, edges, fixed, cells, holds, pname} = P, NE = 2*n*(n-1);
+  const isWall = k => { const [a,b] = cells(k); return sol[a]!==sol[b]; };
+  const ek = (a,b) => { for(let k=0;k<NE;k++){ const [x,y]=cells(k); if((x===a&&y===b)||(x===b&&y===a)) return k; } return -1; };
+  // 1. a wrong mark first
+  for(let k=0;k<NE;k++){ if(fixed.has(k)) continue; if((edges[k]===1 && !isWall(k)) || (edges[k]===2 && isWall(k))){ const [a] = cells(k); return {kind:'wrong', j: sol[a]}; } }
+  // 2. candidate rectangles per room, with the statement that rules each one out
+  const furnAt = new Map(furn.map((f,j) => [f.c, j]));
+  const cand = furn.map(() => []), why = furn.map(() => new Map()), local = [];
+  furn.forEach((f,j) => {
+    const fr = Math.floor(f.c/n), fc = f.c%n;
+    for(let r0=0;r0<=fr;r0++) for(let r1=fr;r1<n;r1++) for(let c0=0;c0<=fc;c0++) for(let c1=fc;c1<n;c1++){
+      const cs = []; for(let r=r0;r<=r1;r++) for(let c=c0;c<=c1;c++) cs.push(r*n+c);
+      const inR = new Set(cs);
+      if(cs.some(c => furnAt.has(c) && furnAt.get(c)!==j)) continue;
+      let geo = false;
+      for(let k=0;k<NE && !geo;k++){ const [a,b] = cells(k); const ia = inR.has(a), ib = inR.has(b);
+        if(ia && ib && (fixed.has(k) || edges[k]===1)) geo = true;           // a known wall inside
+        if(ia !== ib && edges[k]===2) geo = true; }                          // an open line on its edge
+      if(geo) continue;
+      const g = {cells: cs, r0, r1, c0, c1};
+      let reason = null;
+      for(let x=0;x<notes.length && reason===null;x++){ const nt = notes[x]; if(nt.f===j && cs.length!==nt.n) reason = 'n'+x; }
+      for(let p=0;p<people.length && reason===null;p++){ const c = people[p].clue; if(!c) continue;
+        if(inR.has(people[p].cell)){ if(!holds(c, g)) reason = 'p'+p; }
+        else if((c.k==='inF' && c.f===j) || (c.k==='with' && inR.has(people[c.q].cell))) reason = 'p'+p; }
+      if(reason!==null){ why[j].set(reason, (why[j].get(reason)||0)+1); continue; }
+      cand[j].push(g);
+    }
+    local[j] = cand[j].length;
+  });
+  // 3. let the rooms push on each other
+  const others = furn.map(() => false);
+  for(let changed=true; changed;){ changed = false;
+    const cover = Array.from({length:n*n}, () => new Set());
+    cand.forEach((L,j) => L.forEach(g => g.cells.forEach(c => cover[c].add(j))));
+    cand.forEach((L,j) => { if(!L.length) return; const must = L[0].cells.filter(c => L.every(g => g.cells.includes(c)));
+      cand.forEach((M,i) => { if(i===j) return; const keep = M.filter(g => !g.cells.some(c => must.includes(c))); if(keep.length < M.length){ cand[i] = keep; others[i] = true; changed = true; } }); });
+    for(let c=0;c<n*n;c++) if(cover[c].size===1){ const j = [...cover[c]][0]; const keep = cand[j].filter(g => g.cells.includes(c)); if(keep.length < cand[j].length){ cand[j] = keep; others[j] = true; changed = true; } }
+  }
+  // 4. pick an unfinished room, easiest first
+  const done = j => { for(let k=0;k<NE;k++){ const [a,b] = cells(k); if((sol[a]===j) !== (sol[b]===j) && edges[k]!==1) return false; } return true; };
+  const open = furn.map((f,j) => j).filter(j => !done(j));
+  if(!open.length) return null;
+  const score = j => (cand[j].length===1 ? 0 : 1000 + cand[j].length*10) + (others[j] ? 5 : 0) + local[j]*0.01;
+  const j = open.sort((a,b) => score(a) - score(b))[0];
+  const top = [...why[j].entries()].sort((a,b) => b[1]-a[1]).slice(0,3).map(([r]) => r);
+  const says = top.filter(r => r[0]==='p').map(r => esc(pname(+r.slice(1)))), src = [];
+  if(says.length) src.push(T[L].hSay(listJoin(says), says.length)); if(top.some(r => r[0]==='n')) src.push(t('hFire'));
+  const sc = []; for(let i=0;i<n*n;i++) if(sol[i]===j) sc.push(i);
+  const rs = sc.map(c => Math.floor(c/n)), cl = sc.map(c => c%n);
+  const who = people.map((p,i) => i).filter(i => sc.includes(people[i].cell)).map(i => esc(pname(i)));
+  return {kind:'room', j, count: cand[j].length, src, others: others[j] && local[j] > 1,
+          w: Math.max(...cl)-Math.min(...cl)+1, h: Math.max(...rs)-Math.min(...rs)+1, who};
+}
+function hintText(H, furn, last, inGame){
+  if(!H) return '';
+  const tp = furn[H.j].t;
+  if(H.kind==='wrong') return T[L].hWrong(tp) + (inGame ? t('hCheck') : '');
+  if(last) return T[L].hSize(tp, H.w, H.h, listJoin(H.who));
+  if(H.count!==1) return T[L].hRoom(tp) + T[L].hMany(H.count);
+  return T[L].hRoom(tp) + (H.src.length ? T[L].hRead(listJoin(H.src), H.others) : T[L].hGeo(H.others));
+}
+let lastHint = '';
 $('hint').onclick = () => {
   if(solved) return;
-  const R = regions(), st = cs(S.cur);
-  // pick a solution room whose walls aren't all right yet
-  const rooms = C.furn.map((f,j) => j);
-  for(const j of rooms){
-    const cells = []; for(let i=0;i<N*N;i++) if(C.sol[i]===j) cells.push(i);
-    let wrong = false;
-    const ks = [];
-    for(let k=0;k<EN;k++){ const [a,b] = edgeCells(k); const ina = C.sol[a]===j, inb = C.sol[b]===j; if(!ina && !inb) continue; ks.push(k); const want = (ina!==inb) ? 1 : 2; if((want===1) !== (edges[k]===1)) wrong = true; }
-    if(!wrong) continue;
-    undo.push(edges.slice()); redo = [];
-    const fl = new Set();
-    for(const k of ks){ if(C.fixed.has(k)) continue; const [a,b] = edgeCells(k); const want = (C.sol[a]===j) !== (C.sol[b]===j) ? 1 : 2; if(edges[k]!==want){ edges[k] = want; fl.add(k); } }
-    st.hints++;
-    info = T[L].hintMsg(C.furn[j].t);
-    render(fl); save(); checkWin();
-    return;
-  }
+  const st = cs(S.cur);
+  const H = hintFor({n:N, furn:C.furn, people:C.people, notes:C.notes||[], sol:C.sol, edges, fixed:C.fixed, cells:edgeCells, holds:(c,g)=>holds(c,g), pname:i => C.people[i].v ? vname() : C.people[i].name});
+  if(!H) return;
+  const key = S.cur + ':' + H.kind + H.j + ':' + edges.join('');
+  const again = key === lastHint; lastHint = key;
+  st.hints++;
+  info = hintText(H, C.furn, again && H.kind==='room', true);
+  render(); save();
 };
 $('next').onclick = () => { load(Math.min(S.cur+1, D.length-1)); window.scrollTo({top:0, behavior:'smooth'}); };
 $('stay').onclick = () => { $('win').hidden = true; };
@@ -722,7 +782,7 @@ document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang
 
 function miniPlan(stage){
   const n=3, room=[0,1,1,0,1,1,0,2,2], walls=[[0,1],[3,4],[6,7],[4,7],[5,8]];
-  const furn=[{t:'bed',c:0},{t:'piano',c:2},{t:'plant',c:8}], ppl=[{l:'A',c:6},{l:'B',c:4,k:1},{l:'C',c:7}];
+  const furn=[{t:'bed',c:0},{t:'piano',c:2},{t:'sofa',c:8}], ppl=[{l:'A',c:6},{l:'B',c:4,k:1},{l:'C',c:7}];
   const seg=([a,b]) => b===a+1 ? [a%n+1, Math.floor(a/n), a%n+1, Math.floor(a/n)+1] : [a%n, Math.floor(a/n)+1, a%n+1, Math.floor(a/n)+1];
   const isWall=(a,b)=>walls.some(w=>w[0]===a&&w[1]===b);
   let s='';
@@ -775,7 +835,7 @@ function tRender(){
   $('tclues').innerHTML = TU.people.map((p,i)=>({p,i})).filter(x=>!x.p.v).sort((a,b)=>a.p.name.localeCompare(b.p.name)).map(({p}) => { const g = at(p.cell); const ok = g && g.ok && tHolds(p.clue, g); const c = p.clue; const txt = T[L].clue[c.k]({t: c.f!==undefined ? TU.furn[c.f].t : null, q: c.q!==undefined ? esc(TU.people[c.q].name) : '', n: c.n}); return `<li class="${ok?'auto':''}"><span class="disc">${esc(p.name[0])}</span><span><b>${esc(p.name)}</b><q class="say">${txt}</q></span></li>`; }).join('') + (TU.notes||[]).map(nt => { const g = at(TU.furn[nt.f].c); const ok = g && g.ok && g.cells.length===nt.n; return `<li class="${ok?'auto':''}"><span class="disc note">!</span><span><b>${t('fire')}</b><span class="say">${T[L].fireT(TU.furn[nt.f].t, nt.n)}</span></span></li>`; }).join('');
   const coach = $('coach');
   coach.classList.toggle('win', win);
-  coach.innerHTML = win ? T[L].cWin(esc(kil.name), esc(tName(vic,true))) : tHinted ? t('cHint') : !te.some(v=>v===1) ? t('c1') : R.every(g=>g.ok) ? t('c4') : R.some(g=>g.ok) ? t('c3') : t('c2');
+  coach.innerHTML = win ? T[L].cWin(esc(kil.name), esc(tName(vic,true))) : tHinted ? tHintMsg : !te.some(v=>v===1) ? t('c1') : R.every(g=>g.ok) ? t('c4') : R.some(g=>g.ok) ? t('c3') : t('c2');
   $('tgo').hidden = !win; $('go').hidden = win;
   S.tut = {id:'p3', e: te.slice(), win}; save();
 }
@@ -788,10 +848,14 @@ $('tboard').addEventListener('pointerdown', ev => { if(tSolved()) return; const 
 $('tboard').addEventListener('pointermove', ev => { if(tStroke===null) return; const [x,y]=tPoint(ev); const k=tNear(x,y,.3); if(k!==null && te[k]!==tStroke){ te[k]=tStroke; tRender(); } });
 const tEnd = () => { tStroke = null; }; $('tboard').addEventListener('pointerup', tEnd); $('tboard').addEventListener('pointercancel', tEnd);
 $('treset').onclick = () => { te = new Array(tEN).fill(0); tHinted=false; tRender(); };
-$('thint').onclick = () => { if(tSolved()) return; for(let j=0;j<TU.furn.length;j++){ let wrong=false; const ks=[]; for(let k=0;k<tEN;k++){ const [a,b]=tCells(k); const ia=TU.sol[a]===j, ib=TU.sol[b]===j; if(!ia&&!ib) continue; ks.push(k); if(((ia!==ib)?1:0)!==(te[k]===1?1:0)) wrong=true; } if(!wrong) continue; ks.forEach(k=>{ const [a,b]=tCells(k); te[k]=((TU.sol[a]===j)!==(TU.sol[b]===j))?1:0; }); tHinted=true; tRender(); return; } };
+let tLast = '', tHintMsg = '';
+$('thint').onclick = () => { if(tSolved()) return;
+  const H = hintFor({n:tn, furn:TU.furn, people:TU.people, notes:TU.notes||[], sol:TU.sol, edges:te, fixed:new Set(), cells:tCells, holds:tHolds, pname:i => tName(TU.people[i])});
+  if(!H) return; const key = H.kind + H.j + ':' + te.join(''); const again = key===tLast; tLast = key;
+  tHintMsg = hintText(H, TU.furn, again && H.kind==='room', false); tHinted = true; tRender(); };
 $('tgo').onclick = () => { load(0); show('play'); };
 
-$('dmfurn').innerHTML = [['bed',0],['piano',2],['plant',8]].map(([t,c]) => `<g transform="translate(${c%3} ${Math.floor(c/3)})" class="gfu fu">${SYM[t]}</g>`).join('');
+$('dmfurn').innerHTML = [['bed',0],['piano',2],['sofa',8]].map(([t,c]) => `<g transform="translate(${c%3} ${Math.floor(c/3)})" class="gfu fu">${SYM[t]}</g>`).join('');
 const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 $('hplay').onclick = () => document.querySelector('.tut').scrollIntoView({behavior: smooth(), block:'start'});
 $('hhow').onclick = () => $('ititle').scrollIntoView({behavior: smooth(), block:'start'});

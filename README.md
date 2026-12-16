@@ -24,7 +24,7 @@ The English tags are in the `<head>` of `index.html`, the German ones in `de/ind
 ## Rules
 
 1. Every room is a rectangle, and together the rooms cover the whole house.
-2. Every room holds exactly one piece of furniture.
+2. Every room holds exactly one piece of furniture. A room can be empty, with no people in it.
 3. Every statement is true. The victim counts as a person in a room.
 4. When the plan is complete, the killer is the only other person in the victim's room.
 
@@ -33,7 +33,7 @@ The English tags are in the `<head>` of `index.html`, the German ones in `de/ind
 - The bar at the bottom switches between **Play** (the current case), **Cases** (all seven, with your progress) and **Guide** (the illustrated intro, the rules, and then a practice case to try the controls). A first visit opens the Guide.
 - Swipe along the dotted lines to draw walls, or tap a line to add or remove a single wall.
 - **Mark open** tags lines you know have no wall.
-- **Undo**, **Redo**, **Check** (flashes wrong marks), **Hint** (draws one room for you) and **Clear**.
+- **Undo**, **Redo**, **Check** (flashes wrong marks), **Hint** (tells you which room to look at next and which statements pin it down; tap again for its size) and **Clear**.
 - Statements tick themselves off once a finished room makes them true. You can also tap one to tick it off yourself. Tap furniture or a person on the plan to see what or who it is.
 - Rooms that fit the rules turn grey. A room with no furniture turns red.
 
