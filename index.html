@@ -196,6 +196,7 @@ figcaption strong{color:var(--ink);font-weight:500}
 .hpitch{font-family:var(--serif);font-size:21px;line-height:1.4;margin:18px 0 0}
 .hcta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:22px}
 .hcta .go{margin:0}
+@media(max-width:699px){.hhow{display:none}}
 .hhow{min-height:46px;padding:0 4px;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .dm-g{fill:var(--tint)}.dm-r{fill:var(--redt)}.dm-kr{opacity:1}.dm-f{opacity:0}
 .dm-fc{fill:var(--ink);opacity:.22}
@@ -260,7 +261,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   <h1 id="ctitle"></h1>
   <p class="sub" id="cblurb"></p>
   <p class="twist" id="twist" hidden></p>
-  <div class="meta"><span class="av" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="15" height="15"/><path d="M10 2.5V11M10 11H17.5M2.5 13H7"/></svg></span><span><b id="progress"></b><span id="cdiff"></span></span></div>
+  <div class="meta"><span class="av" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="15" height="15"/><path d="M10 2.5V11M10 11H17.5M2.5 13H7"/></svg></span><span id="cdiff"></span></div>
   <div class="bar" role="toolbar" aria-label="Drawing tools">
     <div class="pen" role="group" aria-label="Pen">
       <button id="penW" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5" stroke-width="3.2"/></svg><span data-t="penW">Draw wall</span></button>
@@ -287,9 +288,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .sec{font-family:var(--sans);font-size:24px;font-weight:700;letter-spacing:-.015em;margin:48px 0 8px}
 .clues{list-style:none;margin:0;padding:0}
 .clues li{display:flex;gap:14px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--rule);cursor:pointer}
-.clues li.done .say,.clues li.auto .say{color:var(--ink2);text-decoration:line-through;text-decoration-thickness:1px}
-.clues li.auto .disc{background:var(--tint);color:var(--ink2)}
-.clues li.auto b::after{content:'✓';margin-left:6px;color:var(--ink2);font-weight:600}
+.clues li.auto b::after,.clues li.done b::after{content:'✓';margin-left:6px;color:var(--ink2);font-weight:600}
 .clues li.hot .disc{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 .clues li.vic{cursor:default}
 .disc{flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:600;margin-top:2px}
@@ -456,7 +455,7 @@ function load(i){
   $('win').hidden = true;
   texts(); save();
 }
-function progress(){ $('progress').textContent = T[L].prog(Object.values(S.c).filter(x=>x.solved).length, D.length); }
+function progress(){ if(!$('progress')) return; $('progress').textContent = T[L].prog(Object.values(S.c).filter(x=>x.solved).length, D.length); }
 function texts(){
   const i = S.cur;
   $('ctitle').textContent = ctitle(i);
