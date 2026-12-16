@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Floordoku: room for murder</title>
-<meta name="claude:search" content="Floordoku is a phone-friendly logic puzzle game that opens with a three-step illustrated explainer, where a house has burned down and you redraw its walls on a floor-plan grid. Using suspects' statements, you split the floor into rectangular rooms with one piece of furniture each, and the person alone with the victim is revealed as the killer. Set in a clean, white, serif reading-column style; a murder-mystery deduction puzzle akin to Shikaku.">
+<meta name="claude:search" content="Floordoku is a phone-friendly logic puzzle game, in English or German, that opens with a three-step illustrated explainer, where a house has burned down and you redraw its walls on a floor-plan grid. Using suspects' statements, you split the floor into rectangular rooms with one piece of furniture each, and the person alone with the victim is revealed as the killer. Set in a clean, white, serif reading-column style; a murder-mystery deduction puzzle akin to Shikaku.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -27,14 +27,14 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outli
 .brand{font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-.02em;white-space:nowrap}
 .brand i{font-weight:400;font-size:17px;color:var(--ink2);letter-spacing:0;margin-left:8px}
 @media(max-width:420px){.brand{font-size:21px}.brand i{font-size:15px;margin-left:6px}}
-#progress{font-size:14px;color:var(--ink2)}
+.lang{display:flex;gap:2px}.lang button{min-height:44px;min-width:40px;padding:0 6px;font-size:14px;font-weight:500;color:var(--ink2)}.lang button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .cases{display:flex;gap:28px;overflow-x:auto;border-bottom:1px solid var(--rule);margin-top:24px;scrollbar-width:none}
 .cases::-webkit-scrollbar{display:none}
 .cases button{flex:none;min-height:44px;padding:0 0 12px;font-size:14px;color:var(--ink2);white-space:nowrap;border-bottom:1px solid transparent;margin-bottom:-1px}
 .cases button[aria-current=true]{color:var(--ink);border-bottom-color:var(--ink)}
 .cases b{font-weight:500}
 </style>
-<header class="top"><div class="col"><span class="brand">Floordoku<i>room for murder</i></span><span id="progress"></span></div></header>
+<header class="top"><div class="col"><span class="brand">Floordoku<i data-t="tag">room for murder</i></span><div class="lang" role="group" aria-label="Language / Sprache"><button data-l="en" aria-pressed="true" lang="en" title="English">EN</button><button data-l="de" aria-pressed="false" lang="de" title="Deutsch">DE</button></div></div></header>
 <div class="col"><nav class="cases" id="cases" aria-label="Cases"></nav></div>
 
 <style>
@@ -51,10 +51,11 @@ article h1{font-family:var(--sans);font-weight:700;font-size:clamp(30px,6vw,42px
 .pen button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 14px;border-radius:21px;font-size:14px;font-weight:500;color:var(--ink2);white-space:nowrap}
 .pen button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.acts button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 6px;border:1px solid var(--line);border-radius:24px;background:var(--bg);font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:background .15s,border-color .15s}
+.acts button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:0 4px;border:1px solid var(--line);border-radius:24px;background:var(--bg);font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:background .15s,border-color .15s}
 .acts button:hover:not(:disabled){background:var(--tint);border-color:var(--ink2)}
 .acts button:active:not(:disabled){transform:translateY(1px)}
 .acts button:disabled{opacity:.4;cursor:default;box-shadow:none}
+@media(max-width:400px){.acts button{flex-direction:column;gap:2px;min-height:56px;border-radius:16px;font-size:13px}.pen button{padding:0 8px;gap:5px}}
 figure{margin:0}
 #board{display:block;width:100%;max-width:560px;margin:0 auto;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
 figcaption{min-height:48px;margin-top:14px;text-align:center;font-size:14px;color:var(--ink2)}
@@ -103,29 +104,29 @@ figcaption strong{color:var(--ink);font-weight:500}
 @keyframes draw{to{stroke-dashoffset:0}}
 </style>
 <section class="intro" id="intro" aria-labelledby="ititle">
-  <h2 id="ititle">Rebuild the burned house. Find the killer.</h2>
-  <p class="sub">A murder-mystery logic puzzle in three steps.</p>
+  <h2 id="ititle" data-t="i_h">Rebuild the burned house. Find the killer.</h2>
+  <p class="sub" data-t="i_sub">A murder-mystery logic puzzle in three steps.</p>
   <ol class="steps">
-    <li><svg class="plan mini" id="m1" viewBox="-.1 -.1 3.2 3.2" role="img" aria-label="Example: the floor with no walls"></svg><div><b><span class="n">1</span>The fire took the walls</b><p>You can still see the furniture, where each suspect stood, and the victim’s outline.</p></div></li>
-    <li><svg class="plan mini" id="m2" viewBox="-.1 -.1 3.2 3.2" role="img" aria-label="Example: three rooms drawn back"></svg><div><b><span class="n">2</span>Draw the rooms back</b><p>Each room is a rectangle with exactly one piece of furniture. Use what suspects say, like Ada’s <q>I was alone.</q></p></div></li>
-    <li><svg class="plan mini" id="m3" viewBox="-.1 -.1 3.2 3.2" role="img" aria-label="Example: the victim’s room shared only with Ben"></svg><div><b><span class="n">3</span>Name the killer</b><p>The only other person in the victim’s room did it. Here, that’s Ben.</p></div></li>
+    <li><svg class="plan mini" id="m1" data-a="m1a" viewBox="-.1 -.1 3.2 3.2" role="img" aria-label="Example: the floor with no walls"></svg><div><b><span class="n">1</span><span data-t="s1h">The fire took the walls</span></b><p data-t="s1p">You can still see the furniture, where each suspect stood, and the victim’s outline.</p></div></li>
+    <li><svg class="plan mini" id="m2" data-a="m2a" viewBox="-.1 -.1 3.2 3.2" role="img" aria-label="Example: three rooms drawn back"></svg><div><b><span class="n">2</span><span data-t="s2h">Draw the rooms back</span></b><p data-h="s2p">Each room is a rectangle with exactly one piece of furniture. Use what suspects say, like Ada’s <q>I was alone.</q></p></div></li>
+    <li><svg class="plan mini" id="m3" data-a="m3a" viewBox="-.1 -.1 3.2 3.2" role="img" aria-label="Example: the victim’s room shared only with Ben"></svg><div><b><span class="n">3</span><span data-t="s3h">Name the killer</span></b><p data-t="s3p">The only other person in the victim’s room did it. Here, that’s Ben.</p></div></li>
   </ol>
-  <button class="go" id="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Start the first case</button>
+  <button class="go" id="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span data-t="go">Start the first case</span></button>
 </section>
 <article aria-labelledby="ctitle">
   <h1 id="ctitle"></h1>
   <p class="sub" id="cblurb"></p>
-  <div class="meta"><span class="av" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="15" height="15"/><path d="M10 2.5V11M10 11H17.5M2.5 13H7"/></svg></span><span><b>Floor plan lost in the fire</b><span id="cdiff"></span></span></div>
+  <div class="meta"><span class="av" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="15" height="15"/><path d="M10 2.5V11M10 11H17.5M2.5 13H7"/></svg></span><span><b id="progress"></b><span id="cdiff"></span></span></div>
   <div class="bar" role="toolbar" aria-label="Drawing tools">
     <div class="pen" role="group" aria-label="Pen">
-      <button id="penW" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5" stroke-width="3.2"/></svg>Draw wall</button>
-      <button id="penX" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5" stroke-dasharray="1.5 3.5"/></svg>Mark open</button>
+      <button id="penW" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5" stroke-width="3.2"/></svg><span data-t="penW">Draw wall</span></button>
+      <button id="penX" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5" stroke-dasharray="1.5 3.5"/></svg><span data-t="penX">Mark open</span></button>
     </div>
     <div class="acts">
-      <button id="undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Undo</button>
-      <button id="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Check</button>
-      <button id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.6V16h6v-.1c0-.6.3-1.2.8-1.6A6.5 6.5 0 0 0 12 2.5z"/></svg>Hint</button>
-      <button id="clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17M9 6.5V4h6v2.5M6 6.5l1 13.5h10l1-13.5"/></svg>Clear</button>
+      <button id="undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span data-t="undo">Undo</span></button>
+      <button id="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-t="check">Check</span></button>
+      <button id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.6V16h6v-.1c0-.6.3-1.2.8-1.6A6.5 6.5 0 0 0 12 2.5z"/></svg><span data-t="hint">Hint</span></button>
+      <button id="clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17M9 6.5V4h6v2.5M6 6.5l1 13.5h10l1-13.5"/></svg><span data-t="clear">Clear</span></button>
     </div>
   </div>
   <figure>
@@ -133,9 +134,9 @@ figcaption strong{color:var(--ink);font-weight:500}
     <figcaption id="status" aria-live="polite"></figcaption>
   </figure>
   <div class="win" id="win" hidden>
-    <h2>Case closed</h2>
+    <h2 data-t="win_h">Case closed</h2>
     <p id="wintext"></p>
-    <button id="next">Next case</button><button id="stay">Close</button>
+    <button id="next" data-t="next">Next case</button><button id="stay" data-t="stay">Close</button>
   </div>
 
 <style>
@@ -151,6 +152,7 @@ figcaption strong{color:var(--ink);font-weight:500}
 .clues b{display:block;font-size:14px;font-weight:500}
 .say{display:block;font-family:var(--serif);font-size:20px;line-height:1.5;margin-top:2px}
 q.say{quotes:'“' '”'}
+:lang(de) q.say,:lang(de) .steps q{quotes:'„' '“'}
 .rules{font-family:var(--serif);font-size:20px;line-height:1.6}
 .rules ol{padding-left:24px;margin:8px 0 0}
 .rules li{margin:0 0 10px;padding-left:4px}
@@ -159,30 +161,124 @@ q.say{quotes:'“' '”'}
 .burnt{display:inline-block;width:28px;height:5px;border-radius:3px;background:var(--burnt);vertical-align:middle}
 footer{border-top:1px solid var(--rule);padding:24px 0 40px;font-size:14px;color:var(--ink2)}
 </style>
-  <h2 class="sec">Statements</h2>
+  <h2 class="sec" data-t="st_h">Statements</h2>
   <ul class="clues" id="clues"></ul>
 
-  <h2 class="sec">How to play</h2>
+  <h2 class="sec" data-t="htp">How to play</h2>
   <div class="rules">
     <ol>
-      <li>Every room is a rectangle, and together the rooms cover the whole house.</li>
-      <li>Every room holds exactly one piece of furniture.</li>
-      <li>Every statement is true. The victim counts as a person in a room.</li>
-      <li>When the plan is complete, the killer is the only other person in the victim’s room.</li>
+      <li data-t="r1">Every room is a rectangle, and together the rooms cover the whole house.</li>
+      <li data-t="r2">Every room holds exactly one piece of furniture.</li>
+      <li data-t="r3">Every statement is true. The victim counts as a person in a room.</li>
+      <li data-t="r4">When the plan is complete, the killer is the only other person in the victim’s room.</li>
     </ol>
-    <p class="note">Swipe along the dotted lines to draw walls, or tap one line to add or remove a wall. Switch to “Mark open” to tag lines you know have no wall. Tap a statement to tick it off, and tap anything on the plan to see what it is. A <span class="burnt"></span> brown line is a wall that survived the fire.</p>
+    <p class="note" data-h="note">Swipe along the dotted lines to draw walls, or tap one line to add or remove a wall. Switch to “Mark open” to tag lines you know have no wall. Tap a statement to tick it off, and tap anything on the plan to see what it is. A <span class="burnt"></span> brown line is a wall that survived the fire.</p>
   </div>
 </article>
 </main>
-<footer><div class="col">Floordoku: room for murder. Six cases, each with exactly one correct floor plan. Progress is saved in this browser.</div></footer>
+<footer><div class="col" data-t="foot">Floordoku: room for murder. Six cases, each with exactly one correct floor plan. Progress is saved in this browser.</div></footer>
 
 <script>
 {
 const D = [{"title":"The gatehouse","diff":"Easy","blurb":"Old Mr Albright was found dead in his gatehouse. Before dawn, a fire took every wall.","n":5,"furn":[{"t":"bed","c":0},{"t":"books","c":3},{"t":"desk","c":13},{"t":"plant","c":16},{"t":"stove","c":24}],"people":[{"name":"Nora","cell":11,"v":0,"k":0,"clue":{"k":"inF","f":0}},{"name":"Mr Albright","cell":15,"v":1,"k":0,"clue":null},{"name":"Ida","cell":22,"v":0,"k":1,"clue":{"k":"notF","f":4}},{"name":"Felix","cell":19,"v":0,"k":0,"clue":{"k":"square"}},{"name":"Bram","cell":2,"v":0,"k":0,"clue":{"k":"narrow"}}],"notes":[],"walls":[],"sol":[0,0,1,1,1,0,0,2,2,2,0,0,2,2,2,3,3,3,4,4,3,3,3,4,4]},{"title":"The ferryman’s house","diff":"Easy","blurb":"Captain Holm never made the morning crossing. His house by the pier burned to the floorboards.","n":5,"furn":[{"t":"piano","c":10},{"t":"table","c":6},{"t":"stove","c":7},{"t":"desk","c":14},{"t":"plant","c":22}],"people":[{"name":"Mira","cell":13,"v":0,"k":0,"clue":{"k":"alone"}},{"name":"Jonas","cell":5,"v":0,"k":1,"clue":{"k":"notWith","q":4}},{"name":"Captain Holm","cell":0,"v":1,"k":0,"clue":null},{"name":"Otto","cell":4,"v":0,"k":0,"clue":{"k":"notF","f":2}},{"name":"Ada","cell":21,"v":0,"k":0,"clue":{"k":"area","n":6}},{"name":"Lise","cell":17,"v":0,"k":0,"clue":{"k":"count","n":2}}],"notes":[],"walls":[],"sol":[0,1,2,2,3,0,1,2,2,3,0,1,2,2,3,0,4,4,4,3,0,4,4,4,3]},{"title":"Larkspur Farm","diff":"Medium","blurb":"The widow was found in her farmhouse after the harvest supper. Only the floor plan survived the blaze.","n":6,"furn":[{"t":"table","c":0},{"t":"stove","c":19},{"t":"plant","c":10},{"t":"books","c":23},{"t":"bath","c":31},{"t":"piano","c":35}],"people":[{"name":"Hugo","cell":5,"v":0,"k":0,"clue":{"k":"area","n":4}},{"name":"Widow Thorne","cell":15,"v":1,"k":0,"clue":null},{"name":"Elsa","cell":1,"v":0,"k":0,"clue":{"k":"area","n":8}},{"name":"Pia","cell":3,"v":0,"k":1,"clue":{"k":"notWith","q":2}},{"name":"Wren","cell":34,"v":0,"k":0,"clue":{"k":"inF","f":4}},{"name":"Tomas","cell":30,"v":0,"k":0,"clue":{"k":"notF","f":4}}],"notes":[],"walls":[],"sol":[0,1,1,2,2,3,0,1,1,2,2,3,0,1,1,2,2,3,0,1,1,2,2,3,0,4,4,4,4,5,0,4,4,4,4,5]},{"title":"The rectory","diff":"Medium","blurb":"The reverend had six visitors that evening. By midnight the rectory was ash.","n":6,"furn":[{"t":"desk","c":2},{"t":"table","c":3},{"t":"piano","c":34},{"t":"chair","c":11},{"t":"bath","c":25},{"t":"bed","c":27},{"t":"sofa","c":32}],"people":[{"name":"Anton","cell":29,"v":0,"k":0,"clue":{"k":"notWith","q":5}},{"name":"Sol","cell":30,"v":0,"k":0,"clue":{"k":"inF","f":6}},{"name":"Milo","cell":15,"v":0,"k":0,"clue":{"k":"narrow"}},{"name":"Greta","cell":21,"v":0,"k":0,"clue":{"k":"notF","f":5}},{"name":"Reverend Pike","cell":10,"v":1,"k":0,"clue":null},{"name":"Clara","cell":16,"v":0,"k":1,"clue":{"k":"notF","f":3}},{"name":"Vera","cell":6,"v":0,"k":0,"clue":{"k":"square"}}],"notes":[],"walls":[[32,33]],"sol":[0,0,0,1,2,3,0,0,0,1,2,3,0,0,0,1,2,3,4,4,4,1,2,3,4,4,4,5,2,3,6,6,6,5,2,3]},{"title":"The lakeside villa","diff":"Hard","blurb":"Madame Roux hosted a quiet weekend by the lake. The quiet ended with smoke over the water.","n":7,"furn":[{"t":"bath","c":3},{"t":"piano","c":26},{"t":"plant","c":27},{"t":"stove","c":14},{"t":"books","c":38},{"t":"table","c":18},{"t":"desk","c":47},{"t":"bed","c":43}],"people":[{"name":"Dmitri","cell":34,"v":0,"k":0,"clue":{"k":"square"}},{"name":"Lena","cell":42,"v":0,"k":0,"clue":{"k":"notF","f":6}},{"name":"Kofi","cell":12,"v":0,"k":1,"clue":{"k":"narrow"}},{"name":"Yara","cell":21,"v":0,"k":0,"clue":{"k":"area","n":8}},{"name":"Edgar","cell":17,"v":0,"k":0,"clue":{"k":"alone"}},{"name":"Madame Roux","cell":5,"v":1,"k":0,"clue":null},{"name":"Inès","cell":45,"v":0,"k":0,"clue":{"k":"inF","f":7}}],"notes":[{"k":"area","f":5,"n":2}],"walls":[],"sol":[0,0,0,0,0,1,2,0,0,0,0,0,1,2,3,3,4,4,5,1,2,3,3,4,4,5,1,2,3,3,4,4,6,6,6,3,3,4,4,6,6,6,7,7,7,7,6,6,6]},{"title":"Blackmoor Hall","diff":"Hard","blurb":"Seven guests, one dead host and a great hall that burned until morning.","n":7,"furn":[{"t":"piano","c":7},{"t":"bath","c":2},{"t":"desk","c":26},{"t":"chair","c":37},{"t":"stove","c":24},{"t":"books","c":36},{"t":"plant","c":38},{"t":"sofa","c":43},{"t":"bed","c":48}],"people":[{"name":"Agnes","cell":1,"v":0,"k":1,"clue":{"k":"area","n":10}},{"name":"Basil","cell":41,"v":0,"k":0,"clue":{"k":"narrow"}},{"name":"Esme","cell":39,"v":0,"k":0,"clue":{"k":"notWith","q":5}},{"name":"Sir Osric Vane","cell":22,"v":1,"k":0,"clue":null},{"name":"Cora","cell":44,"v":0,"k":0,"clue":{"k":"area","n":4}},{"name":"Rufus","cell":46,"v":0,"k":0,"clue":{"k":"area","n":4}},{"name":"Dorian","cell":18,"v":0,"k":0,"clue":{"k":"square"}},{"name":"Tilde","cell":31,"v":0,"k":0,"clue":{"k":"alone"}}],"notes":[],"walls":[],"sol":[0,0,1,1,1,2,2,0,0,1,1,1,2,2,0,0,1,1,1,2,2,0,0,3,4,4,2,2,0,0,3,4,4,2,2,5,5,3,6,6,6,6,7,7,3,8,8,8,8]}];
-const FN = {piano:'piano',bed:'bed',bath:'bathtub',books:'bookcase',plant:'potted plant',stove:'stove',sofa:'sofa',table:'dining table',desk:'desk',chair:'armchair'};
 const SYM = {"piano": "<path class=\"a\" d=\"M.18 .26H.82V.42C.82 .53 .71 .56 .67 .65C.62 .77 .6 .88 .44 .88H.25C.21 .88 .18 .85 .18 .81Z\"/><path class=\"d\" d=\"M.24 .32H.76V.41C.76 .49 .67 .52 .62 .62C.58 .72 .56 .82 .44 .82H.27C.25 .82 .24 .81 .24 .79Z\"/><path d=\"M.28 .36L.58 .76\" stroke-width=\".018\"/><rect class=\"b\" x=\".18\" y=\".14\" width=\".64\" height=\".12\" rx=\".015\"/><path d=\"M.27 .14V.26M.36 .14V.26M.45 .14V.26M.54 .14V.26M.63 .14V.26M.72 .14V.26\"/><rect class=\"c\" x=\"0.25\" y=\".14\" width=\".04\" height=\".07\"/><rect class=\"c\" x=\"0.34\" y=\".14\" width=\".04\" height=\".07\"/><rect class=\"c\" x=\"0.52\" y=\".14\" width=\".04\" height=\".07\"/><rect class=\"c\" x=\"0.61\" y=\".14\" width=\".04\" height=\".07\"/><rect class=\"c\" x=\"0.7\" y=\".14\" width=\".04\" height=\".07\"/>", "bed": "<rect class=\"a\" x=\".24\" y=\".12\" width=\".52\" height=\".76\" rx=\".05\"/><rect class=\"b\" x=\".31\" y=\".18\" width=\".38\" height=\".13\" rx=\".045\"/><path class=\"d\" d=\"M.24 .4H.76V.83Q.76 .88 .71 .88H.29Q.24 .88 .24 .83Z\"/><path class=\"b\" d=\"M.58 .4L.76 .55V.4Z\"/>", "bath": "<rect class=\"a\" x=\".2\" y=\".12\" width=\".6\" height=\".76\" rx=\".1\"/><rect class=\"b\" x=\".27\" y=\".2\" width=\".46\" height=\".61\" rx=\".2\"/><circle class=\"c\" cx=\".5\" cy=\".29\" r=\".028\"/><rect class=\"d\" x=\".44\" y=\".1\" width=\".12\" height=\".06\" rx=\".02\"/>", "books": "<rect class=\"a\" x=\".1\" y=\".34\" width=\".8\" height=\".32\" rx=\".025\"/><rect class=\"d\" x=\"0.15\" y=\".39\" width=\"0.07\" height=\".22\" stroke=\"none\"/><rect class=\"c\" x=\"0.23\" y=\".39\" width=\"0.05\" height=\".22\" stroke=\"none\"/><rect class=\"d\" x=\"0.29\" y=\".39\" width=\"0.08\" height=\".22\" stroke=\"none\"/><rect class=\"b\" x=\"0.38\" y=\".39\" width=\"0.06\" height=\".22\" stroke=\"none\"/><rect class=\"d\" x=\"0.45\" y=\".39\" width=\"0.07\" height=\".22\" stroke=\"none\"/><rect class=\"c\" x=\"0.53\" y=\".39\" width=\"0.05\" height=\".22\" stroke=\"none\"/><rect class=\"d\" x=\"0.59\" y=\".39\" width=\"0.08\" height=\".22\" stroke=\"none\"/><rect class=\"b\" x=\"0.68\" y=\".39\" width=\"0.06\" height=\".22\" stroke=\"none\"/><rect class=\"d\" x=\"0.75\" y=\".39\" width=\"0.09\" height=\".22\" stroke=\"none\"/><rect x=\".1\" y=\".34\" width=\".8\" height=\".32\" rx=\".025\"/>", "plant": "<circle class=\"a\" cx=\".5\" cy=\".5\" r=\".25\"/><path class=\"l\" d=\"M.5 .5C.4 .42 .41 .28 .5 .19C.59 .28 .6 .42 .5 .5Z\" transform=\"rotate(30 .5 .5)\"/><path class=\"l\" d=\"M.5 .5C.4 .42 .41 .28 .5 .19C.59 .28 .6 .42 .5 .5Z\" transform=\"rotate(90 .5 .5)\"/><path class=\"l\" d=\"M.5 .5C.4 .42 .41 .28 .5 .19C.59 .28 .6 .42 .5 .5Z\" transform=\"rotate(150 .5 .5)\"/><path class=\"l\" d=\"M.5 .5C.4 .42 .41 .28 .5 .19C.59 .28 .6 .42 .5 .5Z\" transform=\"rotate(210 .5 .5)\"/><path class=\"l\" d=\"M.5 .5C.4 .42 .41 .28 .5 .19C.59 .28 .6 .42 .5 .5Z\" transform=\"rotate(270 .5 .5)\"/><path class=\"l\" d=\"M.5 .5C.4 .42 .41 .28 .5 .19C.59 .28 .6 .42 .5 .5Z\" transform=\"rotate(330 .5 .5)\"/><path class=\"l2\" d=\"M.5 .5C.36 .4 .38 .2 .5 .09C.62 .2 .64 .4 .5 .5Z\" transform=\"rotate(0 .5 .5)\"/><path d=\"M.5 .47V.16\" stroke-width=\".015\" transform=\"rotate(0 .5 .5)\"/><path class=\"l2\" d=\"M.5 .5C.36 .4 .38 .2 .5 .09C.62 .2 .64 .4 .5 .5Z\" transform=\"rotate(60 .5 .5)\"/><path d=\"M.5 .47V.16\" stroke-width=\".015\" transform=\"rotate(60 .5 .5)\"/><path class=\"l2\" d=\"M.5 .5C.36 .4 .38 .2 .5 .09C.62 .2 .64 .4 .5 .5Z\" transform=\"rotate(120 .5 .5)\"/><path d=\"M.5 .47V.16\" stroke-width=\".015\" transform=\"rotate(120 .5 .5)\"/><path class=\"l2\" d=\"M.5 .5C.36 .4 .38 .2 .5 .09C.62 .2 .64 .4 .5 .5Z\" transform=\"rotate(180 .5 .5)\"/><path d=\"M.5 .47V.16\" stroke-width=\".015\" transform=\"rotate(180 .5 .5)\"/><path class=\"l2\" d=\"M.5 .5C.36 .4 .38 .2 .5 .09C.62 .2 .64 .4 .5 .5Z\" transform=\"rotate(240 .5 .5)\"/><path d=\"M.5 .47V.16\" stroke-width=\".015\" transform=\"rotate(240 .5 .5)\"/><path class=\"l2\" d=\"M.5 .5C.36 .4 .38 .2 .5 .09C.62 .2 .64 .4 .5 .5Z\" transform=\"rotate(300 .5 .5)\"/><path d=\"M.5 .47V.16\" stroke-width=\".015\" transform=\"rotate(300 .5 .5)\"/>", "stove": "<rect class=\"a\" x=\".16\" y=\".14\" width=\".68\" height=\".72\" rx=\".05\"/><circle class=\"b\" cx=\".35\" cy=\".34\" r=\".11\"/><circle cx=\".35\" cy=\".34\" r=\".05\"/><circle class=\"b\" cx=\".65\" cy=\".34\" r=\".08\"/><circle cx=\".65\" cy=\".34\" r=\".035\"/><circle class=\"b\" cx=\".35\" cy=\".61\" r=\".08\"/><circle cx=\".35\" cy=\".61\" r=\".035\"/><circle class=\"b\" cx=\".65\" cy=\".61\" r=\".11\"/><circle cx=\".65\" cy=\".61\" r=\".05\"/><circle class=\"c\" cx=\"0.3\" cy=\".8\" r=\".022\"/><circle class=\"c\" cx=\"0.43\" cy=\".8\" r=\".022\"/><circle class=\"c\" cx=\"0.57\" cy=\".8\" r=\".022\"/><circle class=\"c\" cx=\"0.7\" cy=\".8\" r=\".022\"/>", "sofa": "<rect class=\"a\" x=\".1\" y=\".24\" width=\".8\" height=\".52\" rx=\".06\"/><rect class=\"d\" x=\".1\" y=\".24\" width=\".8\" height=\".13\" rx=\".06\"/><rect class=\"d\" x=\".1\" y=\".24\" width=\".12\" height=\".52\" rx=\".06\"/><rect class=\"d\" x=\".78\" y=\".24\" width=\".12\" height=\".52\" rx=\".06\"/><rect class=\"b\" x=\".23\" y=\".38\" width=\".265\" height=\".36\" rx=\".04\"/><rect class=\"b\" x=\".505\" y=\".38\" width=\".265\" height=\".36\" rx=\".04\"/>", "table": "<g transform=\"rotate(0 .5 .5)\"><rect class=\"a\" x=\".39\" y=\".08\" width=\".22\" height=\".15\" rx=\".045\"/><path d=\"M.42 .095H.58\" stroke-width=\".05\"/></g><g transform=\"rotate(90 .5 .5)\"><rect class=\"a\" x=\".39\" y=\".08\" width=\".22\" height=\".15\" rx=\".045\"/><path d=\"M.42 .095H.58\" stroke-width=\".05\"/></g><g transform=\"rotate(180 .5 .5)\"><rect class=\"a\" x=\".39\" y=\".08\" width=\".22\" height=\".15\" rx=\".045\"/><path d=\"M.42 .095H.58\" stroke-width=\".05\"/></g><g transform=\"rotate(270 .5 .5)\"><rect class=\"a\" x=\".39\" y=\".08\" width=\".22\" height=\".15\" rx=\".045\"/><path d=\"M.42 .095H.58\" stroke-width=\".05\"/></g><circle class=\"d\" cx=\".5\" cy=\".5\" r=\".22\"/><circle class=\"b\" cx=\".5\" cy=\".5\" r=\".15\"/><circle class=\"c\" cx=\".5\" cy=\".5\" r=\".035\"/>", "desk": "<rect class=\"a\" x=\".1\" y=\".16\" width=\".8\" height=\".36\" rx=\".03\"/><rect class=\"b\" x=\".38\" y=\".22\" width=\".26\" height=\".19\" rx=\".02\"/><path d=\"M.38 .34H.64\"/><circle class=\"d\" cx=\".2\" cy=\".28\" r=\".06\"/><circle class=\"c\" cx=\".2\" cy=\".28\" r=\".02\"/><rect class=\"b\" x=\".71\" y=\".23\" width=\".12\" height=\".16\" rx=\".01\" transform=\"rotate(8 .77 .31)\"/><circle class=\"d\" cx=\".5\" cy=\".7\" r=\".13\"/><path d=\"M.38 .79Q.5 .9 .62 .79\" stroke-width=\".05\"/>", "chair": "<rect class=\"d\" x=\".18\" y=\".16\" width=\".64\" height=\".7\" rx=\".13\"/><rect class=\"b\" x=\".31\" y=\".33\" width=\".38\" height=\".45\" rx=\".08\"/><path d=\"M.36 .24H.64\" stroke-width=\".05\"/>"};
 const icon = t => `<svg class="ic fu" viewBox="0 0 1 1" aria-hidden="true">${SYM[t]}</svg>`;
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const FN = {piano:'piano',bed:'bed',bath:'bathtub',books:'bookcase',plant:'potted plant',stove:'stove',sofa:'sofa',table:'dining table',desk:'desk',chair:'armchair'};
+const FDE = {piano:['der','dem','Flügel'],bed:['das','dem','Bett'],bath:['die','der','Badewanne'],books:['das','dem','Bücherregal'],plant:['die','der','Topfpflanze'],stove:['der','dem','Herd'],sofa:['das','dem','Sofa'],table:['der','dem','Esstisch'],desk:['der','dem','Schreibtisch'],chair:['der','dem','Sessel']};
+const CDE = [
+  {title:'Das Pförtnerhaus', v:'Herr Albright', vd:'Herrn Albright', blurb:'Der alte Herr Albright wurde tot in seinem Pförtnerhaus gefunden. Vor dem Morgengrauen nahm ein Feuer jede Wand.'},
+  {title:'Das Haus des Fährmanns', v:'Kapitän Holm', vd:'Kapitän Holm', blurb:'Kapitän Holm kam nie zur Morgenfähre. Sein Haus am Steg brannte bis auf die Dielen nieder.'},
+  {title:'Hof Rittersporn', v:'Witwe Thorne', vd:'Witwe Thorne', blurb:'Die Witwe wurde nach dem Erntedankessen in ihrem Bauernhaus gefunden. Nur der Grundriss überstand die Flammen.'},
+  {title:'Das Pfarrhaus', v:'Pfarrer Pike', vd:'Pfarrer Pike', blurb:'Der Pfarrer hatte an diesem Abend sechs Besucher. Um Mitternacht war das Pfarrhaus nur noch Asche.'},
+  {title:'Die Villa am See', v:'Madame Roux', vd:'Madame Roux', blurb:'Madame Roux lud zu einem ruhigen Wochenende am See. Die Ruhe endete mit Rauch über dem Wasser.'},
+  {title:'Blackmoor Hall', v:'Sir Osric Vane', vd:'Sir Osric Vane', blurb:'Sieben Gäste, ein toter Gastgeber und eine große Halle, die bis zum Morgen brannte.'}
+];
+const DIFF_DE = {Easy:'Leicht', Medium:'Mittel', Hard:'Schwer'};
+const ZU = {2:'zu zweit',3:'zu dritt',4:'zu viert',5:'zu fünft',6:'zu sechst'};
+const pl = (n, one, many) => n===1 ? one : many;
+const cap = h => h.charAt(0).toUpperCase() + h.slice(1);
+let L = 'en';
+const T = {
+ en:{
+  doc:'Floordoku: room for murder', tag:'room for murder',
+  i_h:'Rebuild the burned house. Find the killer.', i_sub:'A murder-mystery logic puzzle in three steps.',
+  s1h:'The fire took the walls', s1p:'You can still see the furniture, where each suspect stood, and the victim’s outline.',
+  s2h:'Draw the rooms back', s2p:'Each room is a rectangle with exactly one piece of furniture. Use what suspects say, like Ada’s <q>I was alone.</q>',
+  s3h:'Name the killer', s3p:'The only other person in the victim’s room did it. Here, that’s Ben.',
+  m1a:'Example: the floor with no walls', m2a:'Example: three rooms drawn back', m3a:'Example: the victim’s room shared only with Ben',
+  go:'Start the first case', penW:'Draw wall', penX:'Mark open', undo:'Undo', check:'Check', hint:'Hint', clear:'Clear',
+  win_h:'Case closed', next:'Next case', stay:'Close', st_h:'Statements', htp:'How to play',
+  r1:'Every room is a rectangle, and together the rooms cover the whole house.', r2:'Every room holds exactly one piece of furniture.',
+  r3:'Every statement is true. The victim counts as a person in a room.', r4:'When the plan is complete, the killer is the only other person in the victim’s room.',
+  note:'Swipe along the dotted lines to draw walls, or tap one line to add or remove a wall. Switch to “Mark open” to tag lines you know have no wall. Tap a statement to tick it off, and tap anything on the plan to see what it is. A <span class="burnt"></span> brown line is a wall that survived the fire.',
+  foot:'Floordoku: room for murder. Six cases, each with exactly one correct floor plan. Progress is saved in this browser.',
+  solvedMark:'solved',
+  meta:(i,n,d,g,s)=>`Case ${i} of ${n} · ${d} · ${g}×${g} · ${s} suspects`,
+  prog:(a,b)=>`${a} of ${b} cases solved`,
+  fit:(g,n)=>`${g} of ${n} rooms fit the rules`, hintsUsed:h=>` · ${h} ${pl(h,'hint','hints')} used`,
+  solvedS:(k,v)=>`Solved. ${k} was alone with ${v}.`,
+  win:(k,t,v)=>`${k} was the only one in the ${icon(t)}${FN[t]} room with ${v}.`,
+  winH:h=>h?` Solved with ${h} ${pl(h,'hint','hints')}.`:' No hints needed.',
+  thats:t=>`That’s the ${icon(t)}<strong>${FN[t]}</strong>.`,
+  vicTap:v=>`<strong>${v}</strong>, the victim.`,
+  bad:n=>`<strong>${n}</strong> ${pl(n,'mark is','marks are')} wrong. ${pl(n,'It’s','They’re')} flashing.`, ok:'Nothing wrong so far.',
+  hintMsg:t=>`Hint: the ${icon(t)}<strong>${FN[t]}</strong> room is drawn in for you.`,
+  cleared:'Plan cleared. Undo brings it back.',
+  fire:'Fire report', fireT:(t,n)=>`The ${icon(t)}${FN[t]} room was ${n} squares.`,
+  vicT:'The victim. Found where the chalk outline is.',
+  clue:{
+   inF:c=>`I was in the room with the ${icon(c.t)}${FN[c.t]}.`, notF:c=>`The ${icon(c.t)}${FN[c.t]} wasn’t in my room.`,
+   alone:()=>'I was alone in my room.', with:c=>`${c.q} was in the same room as me.`, notWith:c=>`I wasn’t in the same room as ${c.q}.`,
+   count:c=>`There were ${c.n} of us in my room, me included.`, area:c=>`My room was ${c.n} squares.`,
+   square:()=>'My room was perfectly square.', narrow:()=>'My room was a corridor, just one square wide.'}
+ },
+ de:{
+  doc:'Floordoku: Raum für Mord', tag:'Raum für Mord',
+  i_h:'Bau das abgebrannte Haus wieder auf. Finde den Täter.', i_sub:'Ein Mord-Logikrätsel in drei Schritten.',
+  s1h:'Das Feuer hat die Wände geholt', s1p:'Du siehst noch die Möbel, wo jede verdächtige Person stand, und den Umriss des Opfers.',
+  s2h:'Zeichne die Zimmer neu', s2p:'Jedes Zimmer ist ein Rechteck mit genau einem Möbelstück. Nutze, was die Verdächtigen sagen, etwa Adas <q>Ich war allein.</q>',
+  s3h:'Nenne den Täter', s3p:'Die einzige andere Person im Zimmer des Opfers war es. Hier ist das Ben.',
+  m1a:'Beispiel: der Boden ohne Wände', m2a:'Beispiel: drei neu gezeichnete Zimmer', m3a:'Beispiel: das Zimmer des Opfers, nur mit Ben',
+  go:'Ersten Fall starten', penW:'Wand ziehen', penX:'Offen markieren', undo:'Zurück', check:'Prüfen', hint:'Tipp', clear:'Leeren',
+  win_h:'Fall gelöst', next:'Nächster Fall', stay:'Schließen', st_h:'Aussagen', htp:'So wird gespielt',
+  r1:'Jedes Zimmer ist ein Rechteck, und zusammen füllen die Zimmer das ganze Haus.', r2:'Jedes Zimmer enthält genau ein Möbelstück.',
+  r3:'Jede Aussage ist wahr. Das Opfer zählt als Person im Zimmer.', r4:'Ist der Plan fertig, ist die einzige andere Person im Zimmer des Opfers der Täter.',
+  note:'Wische entlang der gepunkteten Linien, um Wände zu ziehen, oder tippe auf eine Linie, um eine einzelne Wand zu setzen oder zu entfernen. Mit „Offen markieren“ kennzeichnest du Linien, an denen sicher keine Wand ist. Tippe auf eine Aussage, um sie abzuhaken, und auf etwas im Plan, um zu sehen, was es ist. Eine <span class="burnt"></span> braune Linie ist eine Wand, die den Brand überstanden hat.',
+  foot:'Floordoku: Raum für Mord. Sechs Fälle, jeder mit genau einem richtigen Grundriss. Dein Fortschritt wird in diesem Browser gespeichert.',
+  solvedMark:'gelöst',
+  meta:(i,n,d,g,s)=>`Fall ${i} von ${n} · ${DIFF_DE[d]||d} · ${g}×${g} · ${s} Verdächtige`,
+  prog:(a,b)=>`${a} von ${b} Fällen gelöst`,
+  fit:(g,n)=>`${g} von ${n} Zimmern passen zu den Regeln`, hintsUsed:h=>` · ${h} ${pl(h,'Tipp','Tipps')} genutzt`,
+  solvedS:(k,v)=>`Gelöst. ${k} war allein mit ${v}.`,
+  win:(k,t,v)=>`Nur ${k} war mit ${v} im Zimmer mit ${FDE[t][1]} ${icon(t)}${FDE[t][2]}.`,
+  winH:h=>h?` Gelöst mit ${h} ${pl(h,'Tipp','Tipps')}.`:' Ganz ohne Tipps gelöst.',
+  thats:t=>`Das ist ${FDE[t][0]} ${icon(t)}<strong>${FDE[t][2]}</strong>.`,
+  vicTap:v=>`<strong>${v}</strong>, das Opfer.`,
+  bad:n=>`<strong>${n}</strong> ${pl(n,'Markierung ist','Markierungen sind')} falsch. Sie ${pl(n,'blinkt','blinken')}.`, ok:'Bisher ist nichts falsch.',
+  hintMsg:t=>`Tipp: Das Zimmer mit ${FDE[t][1]} ${icon(t)}<strong>${FDE[t][2]}</strong> ist für dich eingezeichnet.`,
+  cleared:'Plan geleert. „Zurück“ holt ihn wieder.',
+  fire:'Brandbericht', fireT:(t,n)=>`Das Zimmer mit ${FDE[t][1]} ${icon(t)}${FDE[t][2]} hatte ${n} Felder.`,
+  vicT:'Das Opfer. Liegt dort, wo der Kreideumriss ist.',
+  clue:{
+   inF:c=>`Ich war im Zimmer mit ${FDE[c.t][1]} ${icon(c.t)}${FDE[c.t][2]}.`, notF:c=>`${cap(FDE[c.t][0])} ${icon(c.t)}${FDE[c.t][2]} war nicht in meinem Zimmer.`,
+   alone:()=>'Ich war allein in meinem Zimmer.', with:c=>`${c.q} war im selben Zimmer wie ich.`, notWith:c=>`Ich war nicht im selben Zimmer wie ${c.q}.`,
+   count:c=>`Wir waren ${ZU[c.n]||c.n} in meinem Zimmer.`, area:c=>`Mein Zimmer hatte ${c.n} Felder.`,
+   square:()=>'Mein Zimmer war genau quadratisch.', narrow:()=>'Mein Zimmer war ein Flur, nur ein Feld breit.'}
+ }
+};
+const t = k => T[L][k];
+const ctitle = i => L==='de' ? CDE[i].title : D[i].title;
+const cblurb = i => L==='de' ? CDE[i].blurb : D[i].blurb;
+const vname = (dat) => { const v = C.people.find(p => p.v); return L==='de' ? (dat ? CDE[S.cur].vd : CDE[S.cur].v) : v.name; };
+function applyStatic(){
+  document.documentElement.lang = L;
+  document.title = t('doc');
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+  document.querySelectorAll('[data-h]').forEach(el => el.innerHTML = t(el.dataset.h));
+  document.querySelectorAll('[data-a]').forEach(el => el.setAttribute('aria-label', t(el.dataset.a)));
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l===L));
+}
 
 let S = {cur:0, c:{}};
 let C, N, E1, EN, edges, undo = [], pen = 1, hot = -1, info = '', solved = false;
@@ -205,43 +301,39 @@ function load(i){
   C.fixed = new Set(C.walls.map(([a,b]) => edgeKey(a,b)));
   C.fixed.forEach(k => edges[k] = 1);
   undo = []; hot = -1; info = ''; solved = st.solved;
-  $('ctitle').textContent = C.title;
-  $('cdiff').textContent = `Case ${i+1} of ${D.length} · ${C.diff} · ${N}×${N} · ${C.people.length-1} suspects`;
-  $('progress').textContent = `${Object.values(S.c).filter(x=>x.solved).length}/${D.length} solved`;
-  $('cblurb').textContent = C.blurb;
   $('intro').hidden = i !== 0;
   $('win').hidden = true;
-  renderCases(); renderClues(); render(); save();
+  texts(); save();
 }
+function progress(){ $('progress').textContent = T[L].prog(Object.values(S.c).filter(x=>x.solved).length, D.length); }
+function texts(){
+  const i = S.cur;
+  $('ctitle').textContent = ctitle(i);
+  $('cdiff').textContent = T[L].meta(i+1, D.length, C.diff, N, C.people.length-1);
+  $('cblurb').textContent = cblurb(i);
+  progress();
+  if(!$('win').hidden) winText();
+  renderCases(); renderClues(); render();
+}
+function setLang(l){ if(l!==L){ L = l; S.lang = l; applyStatic(); info = ''; texts(); save(); } }
 
 function renderCases(){
-  $('cases').innerHTML = D.map((c,i) => `<button data-i="${i}" aria-current="${i===S.cur}">${esc(c.title)}${S.c[i]&&S.c[i].solved?' <b aria-label="solved">✓</b>':''}</button>`).join('');
+  $('cases').innerHTML = D.map((c,i) => `<button data-i="${i}" aria-current="${i===S.cur}">${esc(ctitle(i))}${S.c[i]&&S.c[i].solved?` <b aria-label="${t('solvedMark')}">✓</b>`:''}</button>`).join('');
   const cur = $('cases').querySelector('[aria-current=true]'); if(cur){ const nv=$('cases'); nv.scrollLeft = cur.offsetLeft - nv.offsetLeft - 64; }
 }
 
 function nm(q){ return esc(C.people[q].name); }
 function clueText(c){
-  const F = f => `${icon(C.furn[f].t)}${FN[C.furn[f].t]}`;
-  switch(c.k){
-    case 'inF': return `I was in the room with the ${F(c.f)}.`;
-    case 'notF': return `The ${F(c.f)} wasn’t in my room.`;
-    case 'alone': return 'I was alone in my room.';
-    case 'with': return `${nm(c.q)} was in the same room as me.`;
-    case 'notWith': return `I wasn’t in the same room as ${nm(c.q)}.`;
-    case 'count': return `There were ${c.n} of us in my room, me included.`;
-    case 'area': return `My room was ${c.n} squares.`;
-    case 'square': return 'My room was perfectly square.';
-    case 'narrow': return 'My room was a corridor, just one square wide.';
-  }
-  return '';
+  const f = T[L].clue[c.k]; if(!f) return '';
+  return f({t: c.f!==undefined ? C.furn[c.f].t : null, q: c.q!==undefined ? nm(c.q) : '', n: c.n});
 }
 function renderClues(){
   const st = cs(S.cur);
   const items = C.people.map((p,i) => ({p,i})).filter(x => !x.p.v).sort((a,b) => a.p.name.localeCompare(b.p.name));
   let h = items.map(({p,i}) => `<li data-p="${i}" class="${st.done.includes('p'+i)?'done':''}${hot===i?' hot':''}" tabindex="0"><span class="disc">${esc(p.name[0])}</span><span><b>${esc(p.name)}</b><q class="say">${clueText(p.clue)}</q></span></li>`).join('');
-  h += C.notes.map((n,j) => `<li data-n="${j}" class="${st.done.includes('n'+j)?'done':''}" tabindex="0"><span class="disc note">!</span><span><b>Fire report</b><span class="say">The ${icon(C.furn[n.f].t)}${FN[C.furn[n.f].t]} room was ${n.n} squares.</span></span></li>`).join('');
+  h += C.notes.map((n,j) => `<li data-n="${j}" class="${st.done.includes('n'+j)?'done':''}" tabindex="0"><span class="disc note">!</span><span><b>${t('fire')}</b><span class="say">${T[L].fireT(C.furn[n.f].t, n.n)}</span></span></li>`).join('');
   const v = C.people.find(p => p.v);
-  h += `<li class="vic"><span class="disc vic" aria-hidden="true">✕</span><span><b>${esc(v.name)}</b><span class="say">The victim. Found where the chalk outline is.</span></span></li>`;
+  h += `<li class="vic"><span class="disc vic" aria-hidden="true">✕</span><span><b>${esc(vname())}</b><span class="say">${t('vicT')}</span></span></li>`;
   $('clues').innerHTML = h;
 }
 
@@ -310,16 +402,19 @@ function render(flashKeys){
   board.setAttribute('viewBox', `-.12 -.12 ${N+.24} ${N+.24}`);
   board.innerHTML = s;
   const good = R.filter(g => g.ok).length;
-  $('status').innerHTML = info || (solved ? `Solved. ${esc(killer.name)} was alone with ${esc(vic.name)}.` : `${good} of ${C.furn.length} rooms fit the rules${st.hints?` · ${st.hints} hint${st.hints>1?'s':''} used`:''}`);
+  $('status').innerHTML = info || (solved ? T[L].solvedS(esc(killer.name), esc(vname(true))) : T[L].fit(good, C.furn.length) + (st.hints ? T[L].hintsUsed(st.hints) : ''));
   $('undo').disabled = !undo.length;
 }
 
+function winText(){
+  const st = cs(S.cur), vic = C.people.find(p => p.v), k = C.people.find(p => p.k);
+  const room = C.furn[C.sol[vic.cell]];
+  $('wintext').innerHTML = T[L].win(esc(k.name), room.t, esc(vname(true))) + T[L].winH(st.hints);
+}
 function checkWin(){
   if(solved || !isSolved()) return;
-  solved = true; const st = cs(S.cur); st.solved = true; $('progress').textContent = `${Object.values(S.c).filter(x=>x.solved).length}/${D.length} solved`;
-  const vic = C.people.find(p => p.v), k = C.people.find(p => p.k);
-  const room = C.furn[C.sol[vic.cell]];
-  $('wintext').innerHTML = `${esc(k.name)} was the only one in the ${icon(room.t)}${FN[room.t]} room with ${esc(vic.name)}.${st.hints?` Solved with ${st.hints} hint${st.hints>1?'s':''}.`:' No hints needed.'}`;
+  solved = true; const st = cs(S.cur); st.solved = true; progress();
+  winText();
   $('next').hidden = S.cur === D.length-1;
   $('win').hidden = false;
   info = ''; renderCases(); render(); save();
@@ -360,8 +455,8 @@ function tapCell(x, y){
   if(x<0||y<0||x>=N||y>=N) return;
   const c = Math.floor(y)*N + Math.floor(x);
   const f = C.furn.find(q => q.c===c), pi = C.people.findIndex(q => q.cell===c);
-  if(f){ info = `That’s the ${icon(f.t)}<strong>${FN[f.t]}</strong>.`; hot = -1; }
-  else if(pi>=0){ const p = C.people[pi]; hot = p.v ? -1 : pi; info = p.v ? `<strong>${esc(p.name)}</strong>, the victim.` : `<strong>${esc(p.name)}</strong>: “${clueText(p.clue)}”`; }
+  if(f){ info = T[L].thats(f.t); hot = -1; }
+  else if(pi>=0){ const p = C.people[pi]; hot = p.v ? -1 : pi; info = p.v ? T[L].vicTap(esc(vname())) : `<strong>${esc(p.name)}</strong>: ${L==='de'?'„':'“'}${clueText(p.clue)}${L==='de'?'“':'”'}`; }
   else { info = ''; hot = -1; }
   render(); renderClues();
 }
@@ -379,11 +474,11 @@ $('cases').addEventListener('click', ev => { const b = ev.target.closest('button
 $('penW').onclick = () => setPen(1); $('penX').onclick = () => setPen(2);
 function setPen(p){ pen = p; $('penW').setAttribute('aria-pressed', p===1); $('penX').setAttribute('aria-pressed', p===2); }
 $('undo').onclick = () => { const u = undo.pop(); if(!u) return; for(let k=0;k<EN;k++) edges[k] = u[k]; solved = cs(S.cur).solved && isSolved(); info=''; render(); save(); };
-$('clear').onclick = () => { undo.push(edges.slice()); for(let k=0;k<EN;k++) if(!C.fixed.has(k)) edges[k] = 0; solved = false; cs(S.cur).solved = false; $('win').hidden = true; info = 'Plan cleared. Undo brings it back.'; renderCases(); render(); save(); };
+$('clear').onclick = () => { undo.push(edges.slice()); for(let k=0;k<EN;k++) if(!C.fixed.has(k)) edges[k] = 0; solved = false; cs(S.cur).solved = false; $('win').hidden = true; info = t('cleared'); renderCases(); render(); save(); };
 $('check').onclick = () => {
   const bad = new Set();
   for(let k=0;k<EN;k++){ const [a,b] = edgeCells(k); const wall = C.sol[a]!==C.sol[b]; if((edges[k]===1 && !wall) || (edges[k]===2 && wall)) bad.add(k); }
-  info = bad.size ? `<strong>${bad.size}</strong> mark${bad.size>1?'s are':' is'} wrong. They’re flashing.` : 'Nothing wrong so far.';
+  info = bad.size ? T[L].bad(bad.size) : t('ok');
   render(bad);
   if(bad.size) setTimeout(() => { info=''; render(); }, 2600);
 };
@@ -402,13 +497,14 @@ $('hint').onclick = () => {
     const fl = new Set();
     for(const k of ks){ if(C.fixed.has(k)) continue; const [a,b] = edgeCells(k); const want = (C.sol[a]===j) !== (C.sol[b]===j) ? 1 : 2; if(edges[k]!==want){ edges[k] = want; fl.add(k); } }
     st.hints++;
-    info = `Hint: the ${icon(C.furn[j].t)}<strong>${FN[C.furn[j].t]}</strong> room is drawn in for you.`;
+    info = T[L].hintMsg(C.furn[j].t);
     render(fl); save(); checkWin();
     return;
   }
 };
 $('next').onclick = () => { load(Math.min(S.cur+1, D.length-1)); window.scrollTo({top:0, behavior:'smooth'}); };
 $('stay').onclick = () => { $('win').hidden = true; };
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
 
 
 function miniPlan(stage){
@@ -435,6 +531,9 @@ function start(data){
   try{ const ls = JSON.parse(localStorage.getItem('burnt-floorplan') || 'null'); if(ls && ls.c) S = ls; }catch(e){}
   if(data && data.c) S = data;
   if(!(S.cur>=0 && S.cur<D.length)) S.cur = 0;
+  const h = location.hash.slice(1).toLowerCase();
+  L = (h==='de' || h==='en') ? h : (S.lang==='de' ? 'de' : 'en'); S.lang = L;
+  applyStatic();
     load(S.cur);
 }
 window.claude?.hot?.snapshot?.(() => S);

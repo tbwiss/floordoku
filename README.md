@@ -8,6 +8,10 @@ A house has burned down overnight. The fire took every wall, but a photo shows w
 
 **Play:** https://tbwiss.github.io/floordoku/ (needs GitHub Pages turned on for this repo), or open `index.html` in any browser.
 
+## Languages
+
+English by default, with a German version (Deutsch). Switch with **EN / DE** in the header; the choice is remembered. Link straight to German with `#de` at the end of the address, e.g. `https://tbwiss.github.io/floordoku/#de`.
+
 ## Rules
 
 1. Every room is a rectangle, and together the rooms cover the whole house.
