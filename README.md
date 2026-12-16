@@ -12,6 +12,10 @@ A house has burned down overnight. The fire took every wall, but a photo shows w
 
 English by default, with a German version (Deutsch). Switch with **EN / DE** in the header; the choice is remembered. Link straight to German with `#de` at the end of the address, e.g. `https://tbwiss.github.io/floordoku/#de`.
 
+## Link previews
+
+`index.html` has Open Graph and Twitter tags, so a shared link shows a title, a short description and the preview image `og-image.png` (1200×630, under 300 KB for WhatsApp). The tags point to `https://tbwiss.github.io/floordoku/`; if the address changes, update `og:url`, `og:image` and `twitter:image` in the `<head>`.
+
 ## Rules
 
 1. Every room is a rectangle, and together the rooms cover the whole house.
