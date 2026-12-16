@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burnt Floorplan</title>
+<meta name="claude:search" content="A phone-friendly logic puzzle game where a house has burned down and you redraw its walls on a blueprint grid. Using suspects' statements, you split the floor into rectangular rooms with one piece of furniture each, then the person alone with the victim is revealed as the killer. A murder-mystery deduction puzzle in the spirit of region-division puzzles like Shikaku.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:light-dark(#1f4fa0,#12306a);--panel:light-dark(#2a5cb3,#1a3d80);--line:light-dark(#4b7ad0,#2f559c);--ink:#f5f8ff;--soft:light-dark(#d3e1fb,#b5c8ee);--ember:#ff7a45;--char:#160e0b;--hand:'Architects Daughter',ui-rounded,'Comic Sans MS',cursive}
+:root[data-theme=light]{--bg:#1f4fa0;--panel:#2a5cb3;--line:#4b7ad0;--soft:#d3e1fb}:root[data-theme=dark]{--bg:#12306a;--panel:#1a3d80;--line:#2f559c;--soft:#b5c8ee}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;background-attachment:fixed}
+h1,h2{font-family:var(--hand);font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:18px 0 6px}
+header h1{font-size:clamp(34px,7vw,50px)}
+header p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.cases{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.cases button{flex:none;min-height:44px;padding:6px 14px;border-radius:22px;border:1.5px solid var(--soft);background:transparent;font-family:var(--hand);font-size:16px;white-space:nowrap}
+.cases button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cases b{font-weight:400;color:var(--ember)}
+</style>
+<header class="wrap">
+  <h1>Burnt Floorplan</h1>
+  <p>The fire took the walls. Draw them back, and the killer is whoever was alone with the victim.</p>
+  <nav class="cases" id="cases" aria-label="Cases"></nav>
+</header>
+
+<style>
+main{display:grid;gap:20px 32px;padding-bottom:40px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+.case h2{font-size:clamp(28px,5vw,36px);margin-top:6px}
+.case p{margin:6px 0 12px;color:var(--soft)}
+.tag{font-family:var(--hand);color:var(--ember);font-size:16px}
+.boardbox{position:relative;max-width:560px}
+#board{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--panel);border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#status{min-height:48px;margin:10px 0 4px;font-size:15px;color:var(--soft)}
+#status strong{color:var(--ink);font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:560px}
+.pen{flex:1 1 auto;display:flex;border:1.5px solid var(--ink);border-radius:22px;overflow:hidden}
+.pen button{flex:1;min-height:44px;min-width:56px;padding:0 14px;border:0;background:transparent;font-weight:600}
+.pen button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tools>button{flex:1 1 auto;min-height:44px;padding:0 12px;border-radius:22px;border:1.5px solid var(--soft);background:transparent;font-weight:500}
+.tools>button:disabled{opacity:.4;cursor:default}
+.win{max-width:560px;margin-top:12px;background:var(--ink);color:#10224a;border-radius:10px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.win[hidden]{display:none}
+.win h3{font-family:var(--hand);font-weight:400;font-size:28px;margin:0 0 4px;color:#c2410c}
+.case .win p{margin:0 0 12px;color:#10224a}
+.win .ic{color:#1f4fa0}
+.win button{min-height:44px;padding:0 18px;border-radius:22px;border:0;background:#1f4fa0;color:#fff;font-weight:600}
+.win button+button{background:transparent;color:#1f4fa0;border:1.5px solid #1f4fa0;margin-left:6px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.flash{animation:pulse .5s ease 3}
+</style>
+<main class="wrap">
+  <section class="case" aria-labelledby="ctitle">
+    <span class="tag" id="cdiff"></span>
+    <h2 id="ctitle"></h2>
+    <p id="cblurb"></p>
+    <div class="boardbox">
+      <svg id="board" role="img" aria-label="Floor plan grid"></svg>
+    </div>
+    <div class="win" id="win" hidden>
+      <h3>Case closed</h3>
+      <p id="wintext"></p>
+      <button id="next">Next case</button><button id="stay">Close</button>
+    </div>
+    <div id="status" aria-live="polite"></div>
+    <div class="tools">
+      <div class="pen" role="group" aria-label="Pen">
+        <button id="penW" aria-pressed="true">Wall</button>
+        <button id="penX" aria-pressed="false" aria-label="No wall">×</button>
+      </div>
+      <button id="undo">Undo</button>
+      <button id="check">Check</button>
+      <button id="hint">Hint</button>
+      <button id="clear">Clear</button>
+    </div>
+  </section>
+
+<style>
+.side h2{font-size:28px;margin:6px 0 10px}
+.clues{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.clues li{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border-radius:10px;padding:12px 14px;cursor:pointer;min-height:44px}
+.clues li.done{opacity:.45}
+.clues li.done q{text-decoration:line-through}
+.clues li.hot{box-shadow:0 0 0 2px var(--ember)}
+.disc{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--hand);font-size:19px}
+.disc.note{background:var(--char);color:var(--ember);font-size:15px}
+.clues b{display:block;font-weight:600}
+.clues q{quotes:'“' '”'}
+.ic{width:1.35em;height:1.35em;vertical-align:-.3em;margin-right:2px;color:var(--ink)}
+.rules{margin-top:22px;background:var(--panel);border-radius:10px;padding:4px 16px 14px}
+.rules summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-family:var(--hand);font-size:20px}
+.rules ol{margin:0;padding-left:22px}
+.rules li{margin:4px 0}
+.rules p{margin:10px 0 0;color:var(--soft);font-size:15px}
+.legend-wall{display:inline-block;width:28px;height:6px;border-radius:3px;background:var(--char);box-shadow:0 0 0 1px var(--ember);vertical-align:middle}
+</style>
+  <section class="side">
+    <h2>Statements</h2>
+    <ul class="clues" id="clues"></ul>
+    <details class="rules" id="rules" open>
+      <summary>How to play</summary>
+      <ol>
+        <li>Every room is a rectangle, and together the rooms cover the whole house.</li>
+        <li>Every room holds exactly one piece of furniture.</li>
+        <li>Every statement is true. The victim counts as a person in a room.</li>
+        <li>When the plan is complete, the killer is the only other person in the victim’s room.</li>
+      </ol>
+      <p>Swipe along the dotted lines to draw walls, or tap a line to add or remove one. Use × to mark lines that are surely open. Tap a statement to tick it off, and tap anything on the plan to see what it is. <span class="legend-wall"></span> marks a wall that survived the fire.</p>
+    </details>
+  </section>
+</main>
+
+<script>
+{
+const D = [{"title":"The gatehouse","diff":"Easy","blurb":"Old Mr Albright was found dead in his gatehouse. Before dawn, a fire took every wall.","n":5,"furn":[{"t":"bed","c":0},{"t":"books","c":3},{"t":"desk","c":13},{"t":"plant","c":16},{"t":"stove","c":24}],"people":[{"name":"Nora","cell":11,"v":0,"k":0,"clue":{"k":"inF","f":0}},{"name":"Mr Albright","cell":15,"v":1,"k":0,"clue":null},{"name":"Ida","cell":22,"v":0,"k":1,"clue":{"k":"notF","f":4}},{"name":"Felix","cell":19,"v":0,"k":0,"clue":{"k":"square"}},{"name":"Bram","cell":2,"v":0,"k":0,"clue":{"k":"narrow"}}],"notes":[],"walls":[],"sol":[0,0,1,1,1,0,0,2,2,2,0,0,2,2,2,3,3,3,4,4,3,3,3,4,4]},{"title":"The ferryman’s house","diff":"Easy","blurb":"Captain Holm never made the morning crossing. His house by the pier burned to the floorboards.","n":5,"furn":[{"t":"piano","c":10},{"t":"table","c":6},{"t":"stove","c":7},{"t":"desk","c":14},{"t":"plant","c":22}],"people":[{"name":"Mira","cell":13,"v":0,"k":0,"clue":{"k":"alone"}},{"name":"Jonas","cell":5,"v":0,"k":1,"clue":{"k":"notWith","q":4}},{"name":"Captain Holm","cell":0,"v":1,"k":0,"clue":null},{"name":"Otto","cell":4,"v":0,"k":0,"clue":{"k":"notF","f":2}},{"name":"Ada","cell":21,"v":0,"k":0,"clue":{"k":"area","n":6}},{"name":"Lise","cell":17,"v":0,"k":0,"clue":{"k":"count","n":2}}],"notes":[],"walls":[],"sol":[0,1,2,2,3,0,1,2,2,3,0,1,2,2,3,0,4,4,4,3,0,4,4,4,3]},{"title":"Larkspur Farm","diff":"Medium","blurb":"The widow was found in her farmhouse after the harvest supper. Only the floor plan survived the blaze.","n":6,"furn":[{"t":"table","c":0},{"t":"stove","c":19},{"t":"plant","c":10},{"t":"books","c":23},{"t":"bath","c":31},{"t":"piano","c":35}],"people":[{"name":"Hugo","cell":5,"v":0,"k":0,"clue":{"k":"area","n":4}},{"name":"Widow Thorne","cell":15,"v":1,"k":0,"clue":null},{"name":"Elsa","cell":1,"v":0,"k":0,"clue":{"k":"area","n":8}},{"name":"Pia","cell":3,"v":0,"k":1,"clue":{"k":"notWith","q":2}},{"name":"Wren","cell":34,"v":0,"k":0,"clue":{"k":"inF","f":4}},{"name":"Tomas","cell":30,"v":0,"k":0,"clue":{"k":"notF","f":4}}],"notes":[],"walls":[],"sol":[0,1,1,2,2,3,0,1,1,2,2,3,0,1,1,2,2,3,0,1,1,2,2,3,0,4,4,4,4,5,0,4,4,4,4,5]},{"title":"The rectory","diff":"Medium","blurb":"The reverend had six visitors that evening. By midnight the rectory was ash.","n":6,"furn":[{"t":"desk","c":2},{"t":"table","c":3},{"t":"piano","c":34},{"t":"chair","c":11},{"t":"bath","c":25},{"t":"bed","c":27},{"t":"sofa","c":32}],"people":[{"name":"Anton","cell":29,"v":0,"k":0,"clue":{"k":"notWith","q":5}},{"name":"Sol","cell":30,"v":0,"k":0,"clue":{"k":"inF","f":6}},{"name":"Milo","cell":15,"v":0,"k":0,"clue":{"k":"narrow"}},{"name":"Greta","cell":21,"v":0,"k":0,"clue":{"k":"notF","f":5}},{"name":"Reverend Pike","cell":10,"v":1,"k":0,"clue":null},{"name":"Clara","cell":16,"v":0,"k":1,"clue":{"k":"notF","f":3}},{"name":"Vera","cell":6,"v":0,"k":0,"clue":{"k":"square"}}],"notes":[],"walls":[[32,33]],"sol":[0,0,0,1,2,3,0,0,0,1,2,3,0,0,0,1,2,3,4,4,4,1,2,3,4,4,4,5,2,3,6,6,6,5,2,3]},{"title":"The lakeside villa","diff":"Hard","blurb":"Madame Roux hosted a quiet weekend by the lake. The quiet ended with smoke over the water.","n":7,"furn":[{"t":"bath","c":3},{"t":"piano","c":26},{"t":"plant","c":27},{"t":"stove","c":14},{"t":"books","c":38},{"t":"table","c":18},{"t":"desk","c":47},{"t":"bed","c":43}],"people":[{"name":"Dmitri","cell":34,"v":0,"k":0,"clue":{"k":"square"}},{"name":"Lena","cell":42,"v":0,"k":0,"clue":{"k":"notF","f":6}},{"name":"Kofi","cell":12,"v":0,"k":1,"clue":{"k":"narrow"}},{"name":"Yara","cell":21,"v":0,"k":0,"clue":{"k":"area","n":8}},{"name":"Edgar","cell":17,"v":0,"k":0,"clue":{"k":"alone"}},{"name":"Madame Roux","cell":5,"v":1,"k":0,"clue":null},{"name":"Inès","cell":45,"v":0,"k":0,"clue":{"k":"inF","f":7}}],"notes":[{"k":"area","f":5,"n":2}],"walls":[],"sol":[0,0,0,0,0,1,2,0,0,0,0,0,1,2,3,3,4,4,5,1,2,3,3,4,4,5,1,2,3,3,4,4,6,6,6,3,3,4,4,6,6,6,7,7,7,7,6,6,6]},{"title":"Blackmoor Hall","diff":"Hard","blurb":"Seven guests, one dead host and a great hall that burned until morning.","n":7,"furn":[{"t":"piano","c":7},{"t":"bath","c":2},{"t":"desk","c":26},{"t":"chair","c":37},{"t":"stove","c":24},{"t":"books","c":36},{"t":"plant","c":38},{"t":"sofa","c":43},{"t":"bed","c":48}],"people":[{"name":"Agnes","cell":1,"v":0,"k":1,"clue":{"k":"area","n":10}},{"name":"Basil","cell":41,"v":0,"k":0,"clue":{"k":"narrow"}},{"name":"Esme","cell":39,"v":0,"k":0,"clue":{"k":"notWith","q":5}},{"name":"Sir Osric Vane","cell":22,"v":1,"k":0,"clue":null},{"name":"Cora","cell":44,"v":0,"k":0,"clue":{"k":"area","n":4}},{"name":"Rufus","cell":46,"v":0,"k":0,"clue":{"k":"area","n":4}},{"name":"Dorian","cell":18,"v":0,"k":0,"clue":{"k":"square"}},{"name":"Tilde","cell":31,"v":0,"k":0,"clue":{"k":"alone"}}],"notes":[],"walls":[],"sol":[0,0,1,1,1,2,2,0,0,1,1,1,2,2,0,0,1,1,1,2,2,0,0,3,4,4,2,2,0,0,3,4,4,2,2,5,5,3,6,6,6,6,7,7,3,8,8,8,8]}];
+const FN = {piano:'piano',bed:'bed',bath:'bathtub',books:'bookcase',plant:'potted plant',stove:'stove',sofa:'sofa',table:'dining table',desk:'desk',chair:'armchair'};
+const SYM = {
+  piano:'<path d="M.22 .18H.78V.5C.78 .74 .64 .84 .5 .84C.36 .84 .3 .72 .22 .6Z" fill="currentColor" fill-opacity=".14"/><path d="M.22 .3H.78M.3 .18V.3M.38 .18V.3M.46 .18V.3M.54 .18V.3M.62 .18V.3M.7 .18V.3"/>',
+  bed:'<rect x=".24" y=".13" width=".52" height=".74" rx=".05" fill="currentColor" fill-opacity=".14"/><rect x=".31" y=".19" width=".38" height=".14" rx=".05"/><path d="M.24 .43H.76M.24 .43L.44 .56"/>',
+  bath:'<rect x=".2" y=".14" width=".6" height=".72" rx=".08"/><rect x=".28" y=".22" width=".44" height=".56" rx=".2" fill="currentColor" fill-opacity=".14"/><circle cx=".5" cy=".32" r=".035" fill="currentColor"/>',
+  books:'<rect x=".13" y=".36" width=".74" height=".28" fill="currentColor" fill-opacity=".14"/><path d="M.26 .36V.64M.37 .36V.64M.5 .36V.64M.6 .36V.64M.74 .36V.64"/>',
+  plant:'<g fill="currentColor" fill-opacity=".14"><ellipse cx=".5" cy=".27" rx=".07" ry=".14"/><ellipse cx=".5" cy=".27" rx=".07" ry=".14" transform="rotate(60 .5 .5)"/><ellipse cx=".5" cy=".27" rx=".07" ry=".14" transform="rotate(120 .5 .5)"/><ellipse cx=".5" cy=".27" rx=".07" ry=".14" transform="rotate(180 .5 .5)"/><ellipse cx=".5" cy=".27" rx=".07" ry=".14" transform="rotate(240 .5 .5)"/><ellipse cx=".5" cy=".27" rx=".07" ry=".14" transform="rotate(300 .5 .5)"/></g><circle cx=".5" cy=".5" r=".11"/>',
+  stove:'<rect x=".18" y=".18" width=".64" height=".64" rx=".05" fill="currentColor" fill-opacity=".14"/><circle cx=".36" cy=".36" r=".09"/><circle cx=".64" cy=".36" r=".09"/><circle cx=".36" cy=".64" r=".09"/><circle cx=".64" cy=".64" r=".09"/>',
+  sofa:'<path d="M.13 .28H.87V.76H.73V.45H.27V.76H.13Z" fill="currentColor" fill-opacity=".14"/><rect x=".27" y=".45" width=".46" height=".31"/><path d="M.5 .45V.76"/>',
+  table:'<circle cx=".5" cy=".5" r=".2" fill="currentColor" fill-opacity=".14"/><rect x=".43" y=".13" width=".14" height=".1"/><rect x=".43" y=".77" width=".14" height=".1"/><rect x=".13" y=".43" width=".1" height=".14"/><rect x=".77" y=".43" width=".1" height=".14"/>',
+  desk:'<rect x=".13" y=".22" width=".74" height=".32" rx=".03" fill="currentColor" fill-opacity=".14"/><circle cx=".27" cy=".34" r=".05"/><rect x=".52" y=".29" width=".2" height=".16"/><circle cx=".5" cy=".73" r=".11"/>',
+  chair:'<path d="M.2 .24H.8V.8H.67V.42H.33V.8H.2Z" fill="currentColor" fill-opacity=".14"/><rect x=".33" y=".42" width=".34" height=".38" rx=".06"/>'
+};
+const icon = t => `<svg class="ic" viewBox="0 0 1 1" fill="none" stroke="currentColor" stroke-width=".06" stroke-linejoin="round" aria-hidden="true">${SYM[t]}</svg>`;
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+let S = {cur:0, c:{}};
+let C, N, E1, EN, edges, undo = [], pen = 1, hot = -1, info = '', solved = false;
+
+const $ = id => document.getElementById(id);
+const board = $('board');
+
+function cs(i){ return S.c[i] || (S.c[i] = {e:null, done:[], hints:0, solved:false}); }
+function save(){ try{ localStorage.setItem('burnt-floorplan', JSON.stringify(S)); }catch(e){} }
+
+// edges: vertical segments (between left/right cells) idx r*(N-1)+c ; horizontal (between up/down) E1 + r*N + c
+function edgeCells(k){ if(k<E1){ const r=Math.floor(k/(N-1)), c=k%(N-1); return [r*N+c, r*N+c+1]; } const j=k-E1, r=Math.floor(j/N), c=j%N; return [r*N+c, (r+1)*N+c]; }
+function edgeKey(a,b){ if(a>b)[a,b]=[b,a]; return b===a+1 && Math.floor(a/N)===Math.floor(b/N) ? Math.floor(a/N)*(N-1)+a%N : E1+a; }
+
+function load(i){
+  S.cur = i; C = D[i]; N = C.n; E1 = N*(N-1); EN = 2*E1;
+  const st = cs(i);
+  if(!st.e || st.e.length !== EN){ st.e = new Array(EN).fill(0); }
+  edges = st.e;
+  C.fixed = new Set(C.walls.map(([a,b]) => edgeKey(a,b)));
+  C.fixed.forEach(k => edges[k] = 1);
+  undo = []; hot = -1; info = ''; solved = st.solved;
+  $('ctitle').textContent = C.title;
+  $('cdiff').textContent = `Case ${i+1} of ${D.length} · ${C.diff} · ${N}×${N}`;
+  $('cblurb').textContent = C.blurb;
+  $('win').hidden = true;
+  renderCases(); renderClues(); render(); save();
+}
+
+function renderCases(){
+  $('cases').innerHTML = D.map((c,i) => `<button data-i="${i}" aria-current="${i===S.cur}">${i+1} · ${esc(c.title)}${S.c[i]&&S.c[i].solved?' <b>✓</b>':''}</button>`).join('');
+  const cur = $('cases').querySelector('[aria-current=true]'); if(cur) cur.scrollIntoView({block:'nearest', inline:'nearest'});
+}
+
+function nm(q){ return esc(C.people[q].name); }
+function clueText(c){
+  const F = f => `${icon(C.furn[f].t)}${FN[C.furn[f].t]}`;
+  switch(c.k){
+    case 'inF': return `I was in the room with the ${F(c.f)}.`;
+    case 'notF': return `The ${F(c.f)} wasn’t in my room.`;
+    case 'alone': return 'I was alone in my room.';
+    case 'with': return `${nm(c.q)} was in the same room as me.`;
+    case 'notWith': return `I wasn’t in the same room as ${nm(c.q)}.`;
+    case 'count': return `There were ${c.n} of us in my room, me included.`;
+    case 'area': return `My room was ${c.n} squares.`;
+    case 'square': return 'My room was perfectly square.';
+    case 'narrow': return 'My room was a corridor, just one square wide.';
+  }
+  return '';
+}
+function renderClues(){
+  const st = cs(S.cur);
+  const items = C.people.map((p,i) => ({p,i})).filter(x => !x.p.v).sort((a,b) => a.p.name.localeCompare(b.p.name));
+  let h = items.map(({p,i}) => `<li data-p="${i}" class="${st.done.includes('p'+i)?'done':''}${hot===i?' hot':''}" tabindex="0"><span class="disc">${esc(p.name[0])}</span><span><b>${esc(p.name)}</b><q>${clueText(p.clue)}</q></span></li>`).join('');
+  h += C.notes.map((n,j) => `<li data-n="${j}" class="${st.done.includes('n'+j)?'done':''}" tabindex="0"><span class="disc note">!</span><span><b>Fire report</b>The ${icon(C.furn[n.f].t)}${FN[C.furn[n.f].t]} room was ${n.n} squares.</span></li>`).join('');
+  const v = C.people.find(p => p.v);
+  h += `<li class="done" style="cursor:default;opacity:.8"><span class="disc" style="background:transparent;border:2px dashed var(--ember);color:var(--ember)">✕</span><span><b>${esc(v.name)}</b>The victim. Says nothing now.</span></li>`;
+  $('clues').innerHTML = h;
+}
+
+// regions from current walls
+function regions(){
+  const par = Array.from({length:N*N}, (_,i) => i);
+  const f = x => par[x]===x ? x : (par[x] = f(par[x]));
+  for(let k=0;k<EN;k++) if(edges[k]!==1){ const [a,b] = edgeCells(k); par[f(a)] = f(b); }
+  const g = new Map();
+  for(let i=0;i<N*N;i++){ const r=f(i); if(!g.has(r)) g.set(r, []); g.get(r).push(i); }
+  return [...g.values()].map(cells => {
+    const rs = cells.map(c => Math.floor(c/N)), cl = cells.map(c => c%N);
+    const r0=Math.min(...rs), r1=Math.max(...rs), c0=Math.min(...cl), c1=Math.max(...cl);
+    const rect = (r1-r0+1)*(c1-c0+1) === cells.length;
+    const fs = C.furn.filter(x => cells.includes(x.c)).length;
+    return {cells, rect, fs, ok: rect && fs===1, r0, r1, c0, c1};
+  });
+}
+
+function isSolved(){
+  for(let k=0;k<EN;k++){ const [a,b] = edgeCells(k); const wall = C.sol[a]!==C.sol[b]; if(wall !== (edges[k]===1)) return false; }
+  return true;
+}
+
+function render(flashKeys){
+  const R = regions(), st = cs(S.cur);
+  const vic = C.people.find(p => p.v), killer = C.people.find(p => p.k);
+  let s = '';
+  // room tints
+  for(const g of R){
+    let fill = '';
+    if(solved && g.cells.includes(vic.cell)) fill = 'rgba(255,122,69,.38)';
+    else if(g.ok) fill = 'rgba(255,255,255,.13)';
+    else if(g.fs===0) fill = 'rgba(255,122,69,.22)';
+    if(fill) s += g.cells.map(c => `<rect x="${c%N}" y="${Math.floor(c/N)}" width="1.01" height="1.01" fill="${fill}"/>`).join('');
+  }
+  // grid & marks
+  let dots = '', xs = '', walls = '', fixed = '';
+  for(let k=0;k<EN;k++){
+    let x1,y1,x2,y2;
+    if(k<E1){ const r=Math.floor(k/(N-1)), c=k%(N-1); x1=x2=c+1; y1=r; y2=r+1; }
+    else { const j=k-E1, r=Math.floor(j/N), c=j%N; y1=y2=r+1; x1=c; x2=c+1; }
+    const cls = flashKeys && flashKeys.has(k) ? ' class="flash"' : '';
+    if(C.fixed.has(k)) fixed += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+    else if(edges[k]===1) walls += `<line${cls} x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${cls?' stroke="#ff7a45"':''}/>`;
+    else {
+      dots += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+      if(edges[k]===2){ const mx=(x1+x2)/2, my=(y1+y2)/2, d=.07; xs += `<path d="M${mx-d} ${my-d}L${mx+d} ${my+d}M${mx+d} ${my-d}L${mx-d} ${my+d}"/>`; }
+    }
+  }
+  s += `<g stroke="#f5f8ff" stroke-opacity=".4" stroke-width=".022" stroke-dasharray=".05 .07">${dots}</g>`;
+  s += `<g stroke="#f5f8ff" stroke-width=".035" stroke-linecap="round">${xs}</g>`;
+  s += `<g stroke="#160e0b" stroke-width=".16" stroke-linecap="round">${fixed}</g><g stroke="#ff7a45" stroke-width=".035" stroke-dasharray=".04 .09" stroke-linecap="round">${fixed}</g>`;
+  s += `<g stroke="#f5f8ff" stroke-width=".1" stroke-linecap="round">${walls}</g>`;
+  s += `<rect x="0" y="0" width="${N}" height="${N}" fill="none" stroke="#f5f8ff" stroke-width=".13"/>`;
+  // furniture
+  s += C.furn.map(f => `<g transform="translate(${f.c%N} ${Math.floor(f.c/N)})" fill="none" stroke="#f5f8ff" stroke-width=".045" stroke-linejoin="round">${SYM[f.t]}</g>`).join('');
+  // people
+  s += C.people.map((p,i) => {
+    const x = p.cell%N + .5, y = Math.floor(p.cell/N) + .5;
+    if(p.v) return `<g transform="translate(${p.cell%N} ${Math.floor(p.cell/N)})" fill="none" stroke="#ff7a45" stroke-width=".05" stroke-linecap="round"><circle cx=".5" cy=".24" r=".1"/><path d="M.5 .34V.6M.5 .42L.28 .54M.5 .42L.72 .33M.5 .6L.35 .85M.5 .6L.67 .83"/></g>`;
+    const isK = solved && p.k;
+    const ring = hot===i ? `<circle cx="${x}" cy="${y}" r=".42" fill="none" stroke="#ff7a45" stroke-width=".06"/>` : '';
+    return `${ring}<circle cx="${x}" cy="${y}" r=".3" fill="${isK?'#ff7a45':'#f5f8ff'}"/><text x="${x}" y="${y+.012}" text-anchor="middle" dominant-baseline="central" font-family="Architects Daughter, cursive" font-size=".38" fill="${isK?'#160e0b':'#1f4fa0'}">${esc(p.name[0])}</text>`;
+  }).join('');
+  board.setAttribute('viewBox', `-.12 -.12 ${N+.24} ${N+.24}`);
+  board.innerHTML = s;
+  const good = R.filter(g => g.ok).length;
+  $('status').innerHTML = info || (solved ? `<strong>Solved.</strong> ${esc(killer.name)} was alone with ${esc(vic.name)}.` : `Rooms that fit the rules: <strong>${good} of ${C.furn.length}</strong>${st.hints?` · hints used: ${st.hints}`:''}`);
+  $('undo').disabled = !undo.length;
+}
+
+function checkWin(){
+  if(solved || !isSolved()) return;
+  solved = true; const st = cs(S.cur); st.solved = true;
+  const vic = C.people.find(p => p.v), k = C.people.find(p => p.k);
+  const room = C.furn[C.sol[vic.cell]];
+  $('wintext').innerHTML = `${esc(k.name)} was the only one in the ${icon(room.t)}${FN[room.t]} room with ${esc(vic.name)}.${st.hints?` Solved with ${st.hints} hint${st.hints>1?'s':''}.`:' No hints needed.'}`;
+  $('next').hidden = S.cur === D.length-1;
+  $('win').hidden = false;
+  info = ''; renderCases(); render(); save();
+}
+
+// pointer → edge
+function toCell(ev){ const p = board.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; const m = board.getScreenCTM().inverse(); const q = p.matrixTransform(m); return [q.x, q.y]; }
+function nearEdge(x, y, th){
+  let best = null, bd = th;
+  const xi = Math.round(x), yi = Math.round(y);
+  const fy = y - Math.floor(y), fx = x - Math.floor(x);
+  if(xi>0 && xi<N && y>=0 && y<N && fy>.12 && fy<.88){ const d = Math.abs(x-xi); if(d<bd){ bd=d; best = Math.floor(y)*(N-1) + xi-1; } }
+  if(yi>0 && yi<N && x>=0 && x<N && fx>.12 && fx<.88){ const d = Math.abs(y-yi); if(d<bd){ bd=d; best = E1 + (yi-1)*N + Math.floor(x); } }
+  return best;
+}
+let stroke = null;
+board.addEventListener('pointerdown', ev => {
+    const [x,y] = toCell(ev);
+  const k = nearEdge(x, y, .34);
+  if(k === null || C.fixed.has(k)){ tapCell(x,y); return; }
+  ev.preventDefault();
+  board.setPointerCapture(ev.pointerId);
+  const target = pen===1 ? (edges[k]===1 ? 0 : 1) : (edges[k]===2 ? 0 : 2);
+  stroke = {target, snap: edges.slice(), changed:false};
+  apply(k);
+});
+board.addEventListener('pointermove', ev => {
+  if(!stroke) return;
+  const [x,y] = toCell(ev);
+  const k = nearEdge(x, y, .3);
+  if(k !== null && !C.fixed.has(k)) apply(k);
+});
+const end = () => { if(!stroke) return; if(stroke.changed){ undo.push(stroke.snap); if(undo.length>200) undo.shift(); save(); checkWin(); } stroke = null; };
+board.addEventListener('pointerup', end); board.addEventListener('pointercancel', end);
+function apply(k){ if(edges[k]===stroke.target) return; edges[k] = stroke.target; stroke.changed = true; info = ''; render(); }
+
+function tapCell(x, y){
+  if(x<0||y<0||x>=N||y>=N) return;
+  const c = Math.floor(y)*N + Math.floor(x);
+  const f = C.furn.find(q => q.c===c), pi = C.people.findIndex(q => q.cell===c);
+  if(f){ info = `That’s the ${icon(f.t)}<strong>${FN[f.t]}</strong>.`; hot = -1; }
+  else if(pi>=0){ const p = C.people[pi]; hot = p.v ? -1 : pi; info = p.v ? `<strong>${esc(p.name)}</strong>, the victim.` : `<strong>${esc(p.name)}</strong>: “${clueText(p.clue)}”`; }
+  else { info = ''; hot = -1; }
+  render(); renderClues();
+}
+
+$('clues').addEventListener('click', ev => {
+  const li = ev.target.closest('li'); if(!li) return;
+  const id = li.dataset.p !== undefined ? 'p'+li.dataset.p : li.dataset.n !== undefined ? 'n'+li.dataset.n : null; if(!id) return;
+  const st = cs(S.cur); const i = st.done.indexOf(id);
+  if(i>=0) st.done.splice(i,1); else st.done.push(id);
+  hot = li.dataset.p !== undefined ? +li.dataset.p : -1; info = '';
+  renderClues(); render(); save();
+});
+$('clues').addEventListener('keydown', ev => { if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); ev.target.click(); } });
+$('cases').addEventListener('click', ev => { const b = ev.target.closest('button'); if(b) load(+b.dataset.i); });
+$('penW').onclick = () => setPen(1); $('penX').onclick = () => setPen(2);
+function setPen(p){ pen = p; $('penW').setAttribute('aria-pressed', p===1); $('penX').setAttribute('aria-pressed', p===2); }
+$('undo').onclick = () => { const u = undo.pop(); if(!u) return; for(let k=0;k<EN;k++) edges[k] = u[k]; solved = cs(S.cur).solved && isSolved(); info=''; render(); save(); };
+$('clear').onclick = () => { undo.push(edges.slice()); for(let k=0;k<EN;k++) if(!C.fixed.has(k)) edges[k] = 0; solved = false; cs(S.cur).solved = false; $('win').hidden = true; info = 'Plan cleared. Undo brings it back.'; renderCases(); render(); save(); };
+$('check').onclick = () => {
+  const bad = new Set();
+  for(let k=0;k<EN;k++){ const [a,b] = edgeCells(k); const wall = C.sol[a]!==C.sol[b]; if((edges[k]===1 && !wall) || (edges[k]===2 && wall)) bad.add(k); }
+  info = bad.size ? `<strong>${bad.size}</strong> mark${bad.size>1?'s are':' is'} wrong. They’re flashing.` : 'Nothing wrong so far.';
+  render(bad);
+  if(bad.size) setTimeout(() => { info=''; render(); }, 2600);
+};
+$('hint').onclick = () => {
+  if(solved) return;
+  const R = regions(), st = cs(S.cur);
+  // pick a solution room whose walls aren't all right yet
+  const rooms = C.furn.map((f,j) => j);
+  for(const j of rooms){
+    const cells = []; for(let i=0;i<N*N;i++) if(C.sol[i]===j) cells.push(i);
+    let wrong = false;
+    const ks = [];
+    for(let k=0;k<EN;k++){ const [a,b] = edgeCells(k); const ina = C.sol[a]===j, inb = C.sol[b]===j; if(!ina && !inb) continue; ks.push(k); const want = (ina!==inb) ? 1 : 2; if((want===1) !== (edges[k]===1)) wrong = true; }
+    if(!wrong) continue;
+    undo.push(edges.slice());
+    const fl = new Set();
+    for(const k of ks){ if(C.fixed.has(k)) continue; const [a,b] = edgeCells(k); const want = (C.sol[a]===j) !== (C.sol[b]===j) ? 1 : 2; if(edges[k]!==want){ edges[k] = want; fl.add(k); } }
+    st.hints++;
+    info = `Hint: the ${icon(C.furn[j].t)}<strong>${FN[C.furn[j].t]}</strong> room is drawn in for you.`;
+    render(fl); save(); checkWin();
+    return;
+  }
+};
+$('next').onclick = () => { load(Math.min(S.cur+1, D.length-1)); window.scrollTo({top:0, behavior:'smooth'}); };
+$('stay').onclick = () => { $('win').hidden = true; };
+
+function start(data){
+  try{ const ls = JSON.parse(localStorage.getItem('burnt-floorplan') || 'null'); if(ls && ls.c) S = ls; }catch(e){}
+  if(data && data.c) S = data;
+  if(!(S.cur>=0 && S.cur<D.length)) S.cur = 0;
+  if(Object.keys(S.c).length) $('rules').open = false;
+  load(S.cur);
+}
+window.claude?.hot?.snapshot?.(() => S);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
