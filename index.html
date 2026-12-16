@@ -58,7 +58,6 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outli
 .cases b{font-weight:500}
 </style>
 <header class="top"><div class="col"><span class="brand">Floordoku<i data-t="tag">room for murder</i></span><div class="tops"><div class="lang" role="group" aria-label="Language / Sprache"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><button data-l="en" aria-pressed="true" lang="en" title="English">EN</button><button data-l="de" aria-pressed="false" lang="de" title="Deutsch">DE</button></div><span class="sep" aria-hidden="true"></span><button id="theme" class="thm" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button></div></div></header>
-<div class="col"><nav class="cases" id="cases" aria-label="Cases"></nav></div>
 
 <style>
 article{padding:32px 0 40px}
@@ -108,8 +107,38 @@ figcaption strong{color:var(--ink);font-weight:500}
 .win button+button{background:none;color:var(--ink);border:1px solid var(--ink);margin-left:8px}
 </style>
 <main class="col">
+<section class="view" id="v-guide" hidden aria-label="Guide">
+<section class="intro" id="intro" aria-labelledby="ititle">
+  <h2 id="ititle" data-t="i_h">Rebuild the burned house. Find the killer.</h2>
+  <p class="sub" data-t="i_sub">A murder-mystery logic puzzle in three steps.</p>
+  <ol class="steps">
+    <li><svg class="plan mini" id="m1" data-a="m1a" viewBox="-.1 -.1 3.2 3.2" role="img" aria-label="Example: the floor with no walls"></svg><div><b><span class="n">1</span><span data-t="s1h">The fire took the walls</span></b><p data-t="s1p">You can still see the furniture, where each suspect stood, and the victim’s outline.</p></div></li>
+    <li><svg class="plan mini" id="m2" data-a="m2a" viewBox="-.1 -.1 3.2 3.2" role="img" aria-label="Example: three rooms drawn back"></svg><div><b><span class="n">2</span><span data-t="s2h">Draw the rooms back</span></b><p data-h="s2p">Each room is a rectangle with exactly one piece of furniture. Use what suspects say, like Ada’s <q>I was alone.</q></p></div></li>
+    <li><svg class="plan mini" id="m3" data-a="m3a" viewBox="-.1 -.1 3.2 3.2" role="img" aria-label="Example: the victim’s room shared only with Ben"></svg><div><b><span class="n">3</span><span data-t="s3h">Name the killer</span></b><p data-t="s3p">The only other person in the victim’s room did it. Here, that’s Ben.</p></div></li>
+  </ol>
+  
+</section>
+  <section class="howto" aria-labelledby="htp">
+    <h2 id="htp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8.5 7.5h7"/></svg><span data-t="htp">How to play</span></h2>
+    <ol class="rl">
+      <li><span class="n" aria-hidden="true">1</span><span data-t="r1">Every room is a rectangle, and together the rooms cover the whole house.</span></li>
+      <li><span class="n" aria-hidden="true">2</span><span data-t="r2">Every room holds exactly one piece of furniture.</span></li>
+      <li><span class="n" aria-hidden="true">3</span><span data-t="r3">Every statement is true. The victim counts as a person in a room.</span></li>
+      <li><span class="n" aria-hidden="true">4</span><span data-t="r4">When the plan is complete, the killer is the only other person in the victim’s room.</span></li>
+    </ol>
+    <p class="note" data-h="note">Swipe along the dotted lines to draw walls, or tap one line to add or remove a wall. Switch to “Mark open” to tag lines you know have no wall. Tap a statement to tick it off, and tap anything on the plan to see what it is. A <span class="burnt"></span> brown line is a wall that survived the fire.</p>
+  </section>
+  <button class="go" id="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span id="golbl">Start the first case</span></button>
+</section>
+<section class="view" id="v-cases" hidden aria-labelledby="clh">
+  <h1 class="vh" id="clh" data-t="casesH">Cases</h1>
+  <p class="sub" id="clsub"></p>
+  <ul class="clist" id="clist"></ul>
+</section>
+<div class="view" id="v-play">
+<nav class="cases" id="cases" aria-label="Cases"></nav>
 <style>
-.intro{padding:36px 0 8px;border-bottom:1px solid var(--rule)}
+.intro{padding:32px 0 0}
 .intro h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,6.5vw,44px);line-height:1.1;letter-spacing:-.015em;margin:0}
 .intro .sub{margin-top:12px}
 .steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:22px}
@@ -122,20 +151,28 @@ figcaption strong{color:var(--ink);font-weight:500}
 @media(min-width:640px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.steps li{grid-template-columns:1fr;align-items:start}.mini{width:100%;height:auto;max-width:190px}}
 .go{display:inline-flex;align-items:center;gap:8px;min-height:46px;margin:28px 0 28px;padding:0 22px;border-radius:24px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:500}
 .go svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.intro[hidden]{display:none}
+.view[hidden]{display:none}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,150px));justify-content:center;background:var(--bg);border-top:1px solid var(--rule);padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px))}
+.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;font-size:13px;font-weight:500;color:var(--ink2);border-radius:12px}
+.tabbar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current=page]{color:var(--ink)}
+.tabbar button[aria-current=page] svg{stroke-width:2.1}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.vh{font-family:var(--sans);font-weight:700;font-size:clamp(30px,6vw,42px);line-height:1.15;letter-spacing:-.02em;margin:32px 0 0}
+.clist{list-style:none;margin:24px 0 32px;padding:0;border-top:1px solid var(--rule)}
+.clist button{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;padding:18px 0;border-bottom:1px solid var(--rule)}
+.clist .cn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--tint);font-size:14px;font-weight:600}
+.clist .ok .cn{background:var(--ink);color:var(--bg)}
+.clist b{display:block;font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.25}
+.clist small{display:block;font-size:14px;color:var(--ink2);margin-top:2px}
+.clist .st{font-size:13px;font-weight:500;color:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:3px 10px;white-space:nowrap}
+.clist .ok .st{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.clist .cur .cn{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+
 .plan .draw line{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .5s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 </style>
-<section class="intro" id="intro" aria-labelledby="ititle">
-  <h2 id="ititle" data-t="i_h">Rebuild the burned house. Find the killer.</h2>
-  <p class="sub" data-t="i_sub">A murder-mystery logic puzzle in three steps.</p>
-  <ol class="steps">
-    <li><svg class="plan mini" id="m1" data-a="m1a" viewBox="-.1 -.1 3.2 3.2" role="img" aria-label="Example: the floor with no walls"></svg><div><b><span class="n">1</span><span data-t="s1h">The fire took the walls</span></b><p data-t="s1p">You can still see the furniture, where each suspect stood, and the victim’s outline.</p></div></li>
-    <li><svg class="plan mini" id="m2" data-a="m2a" viewBox="-.1 -.1 3.2 3.2" role="img" aria-label="Example: three rooms drawn back"></svg><div><b><span class="n">2</span><span data-t="s2h">Draw the rooms back</span></b><p data-h="s2p">Each room is a rectangle with exactly one piece of furniture. Use what suspects say, like Ada’s <q>I was alone.</q></p></div></li>
-    <li><svg class="plan mini" id="m3" data-a="m3a" viewBox="-.1 -.1 3.2 3.2" role="img" aria-label="Example: the victim’s room shared only with Ben"></svg><div><b><span class="n">3</span><span data-t="s3h">Name the killer</span></b><p data-t="s3p">The only other person in the victim’s room did it. Here, that’s Ben.</p></div></li>
-  </ol>
-  <button class="go" id="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span data-t="go">Start the first case</span></button>
-</section>
+
 <article aria-labelledby="ctitle">
   <h1 id="ctitle"></h1>
   <p class="sub" id="cblurb"></p>
@@ -184,25 +221,21 @@ q.say{quotes:'“' '”'}
 .rl .n{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 12px/1 var(--sans);margin-top:3px}
 .howto .note{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;line-height:1.55;color:var(--ink2)}
 .burnt{display:inline-block;width:28px;height:5px;border-radius:3px;background:var(--burnt);vertical-align:middle}
-footer{margin-top:16px}footer .col{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;border-top:1px solid var(--rule);padding-top:20px;padding-bottom:max(36px,env(safe-area-inset-bottom,0px));font-size:13px;color:var(--ink2)}
-.fmark{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:700;font-size:16px;color:var(--ink)}.fmark svg{width:20px;height:20px}
 </style>
   <h2 class="sec" data-t="st_h">Statements</h2>
   <ul class="clues" id="clues"></ul>
 
-  <section class="howto" aria-labelledby="htp">
-    <h2 id="htp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8.5 7.5h7"/></svg><span data-t="htp">How to play</span></h2>
-    <ol class="rl">
-      <li><span class="n" aria-hidden="true">1</span><span data-t="r1">Every room is a rectangle, and together the rooms cover the whole house.</span></li>
-      <li><span class="n" aria-hidden="true">2</span><span data-t="r2">Every room holds exactly one piece of furniture.</span></li>
-      <li><span class="n" aria-hidden="true">3</span><span data-t="r3">Every statement is true. The victim counts as a person in a room.</span></li>
-      <li><span class="n" aria-hidden="true">4</span><span data-t="r4">When the plan is complete, the killer is the only other person in the victim’s room.</span></li>
-    </ol>
-    <p class="note" data-h="note">Swipe along the dotted lines to draw walls, or tap one line to add or remove a wall. Switch to “Mark open” to tag lines you know have no wall. Tap a statement to tick it off, and tap anything on the plan to see what it is. A <span class="burnt"></span> brown line is a wall that survived the fire.</p>
-  </section>
+
 </article>
+</div>
 </main>
-<footer><div class="col"><span class="fmark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.2" y="1.2" width="29.6" height="29.6" rx="6" fill="#fff"/><rect x="17" y="6" width="9" height="12" fill="#f4c7c3"/><path d="M12 26H6V6H26V26H19M16 6V11M16 14.5V18H26M6 20.5H9.5" fill="none" stroke="#1f1f1f" stroke-width="2.6"/><circle cx="21.5" cy="12" r="3" fill="#e0443e"/><rect x="1.2" y="1.2" width="29.6" height="29.6" rx="6" fill="none" stroke="#1f1f1f" stroke-width="1.6" stroke-opacity=".25"/></svg>Floordoku</span><span data-t="foot">Six cases · Saved in this browser</span></div></footer>
+
+<nav class="tabbar" id="tabbar" aria-label="Sections">
+  <button data-v="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M12 3.5V13M12 13H20.5M3.5 15H8"/></svg><span data-t="nPlay">Play</span></button>
+  <button data-v="cases"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="13" rx="2"/><path d="M6.5 4.5h11"/><path d="M8.5 12h7"/></svg><span data-t="nCases">Cases</span></button>
+  <button data-v="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8.5 7.5h7"/></svg><span data-t="nGuide">Guide</span></button>
+</nav>
+
 
 <script>
 {
@@ -233,7 +266,7 @@ const T = {
   s2h:'Draw the rooms back', s2p:'Each room is a rectangle with exactly one piece of furniture. Use what suspects say, like Ada’s <q>I was alone.</q>',
   s3h:'Name the killer', s3p:'The only other person in the victim’s room did it. Here, that’s Ben.',
   m1a:'Example: the floor with no walls', m2a:'Example: three rooms drawn back', m3a:'Example: the victim’s room shared only with Ben',
-  go:'Start the first case', penW:'Draw wall', penX:'Mark open', undo:'Undo', check:'Check', hint:'Hint', clear:'Clear',
+  go:'Start the first case', goCont:'Continue playing', nPlay:'Play', nCases:'Cases', nGuide:'Guide', casesH:'Cases', casesSub:'Six burned houses, one killer in each.', stNew:'New', stProg:'In progress', stDone:'Solved', playing:'Playing now', penW:'Draw wall', penX:'Mark open', undo:'Undo', check:'Check', hint:'Hint', clear:'Clear',
   win_h:'Case closed', next:'Next case', stay:'Close', st_h:'Statements', htp:'How to play',
   r1:'Every room is a rectangle, and together the rooms cover the whole house.', r2:'Every room holds exactly one piece of furniture.',
   r3:'Every statement is true. The victim counts as a person in a room.', r4:'When the plan is complete, the killer is the only other person in the victim’s room.',
@@ -266,7 +299,7 @@ const T = {
   s2h:'Zeichne die Zimmer neu', s2p:'Jedes Zimmer ist ein Rechteck mit genau einem Möbelstück. Nutze, was die Verdächtigen sagen, etwa Adas <q>Ich war allein.</q>',
   s3h:'Nenne den Täter', s3p:'Die einzige andere Person im Zimmer des Opfers war es. Hier ist das Ben.',
   m1a:'Beispiel: der Boden ohne Wände', m2a:'Beispiel: drei neu gezeichnete Zimmer', m3a:'Beispiel: das Zimmer des Opfers, nur mit Ben',
-  go:'Ersten Fall starten', penW:'Wand ziehen', penX:'Offen markieren', undo:'Zurück', check:'Prüfen', hint:'Tipp', clear:'Leeren',
+  go:'Ersten Fall starten', goCont:'Weiterspielen', nPlay:'Spielen', nCases:'Fälle', nGuide:'Anleitung', casesH:'Fälle', casesSub:'Sechs abgebrannte Häuser, in jedem ein Täter.', stNew:'Neu', stProg:'Begonnen', stDone:'Gelöst', playing:'Aktueller Fall', penW:'Wand ziehen', penX:'Offen markieren', undo:'Zurück', check:'Prüfen', hint:'Tipp', clear:'Leeren',
   win_h:'Fall gelöst', next:'Nächster Fall', stay:'Schließen', st_h:'Aussagen', htp:'So wird gespielt',
   r1:'Jedes Zimmer ist ein Rechteck, und zusammen füllen die Zimmer das ganze Haus.', r2:'Jedes Zimmer enthält genau ein Möbelstück.',
   r3:'Jede Aussage ist wahr. Das Opfer zählt als Person im Zimmer.', r4:'Ist der Plan fertig, ist die einzige andere Person im Zimmer des Opfers der Täter.',
@@ -327,7 +360,6 @@ function load(i){
   C.fixed = new Set(C.walls.map(([a,b]) => edgeKey(a,b)));
   C.fixed.forEach(k => edges[k] = 1);
   undo = []; hot = -1; info = ''; solved = st.solved;
-  $('intro').hidden = i !== 0;
   $('win').hidden = true;
   texts(); save();
 }
@@ -347,7 +379,24 @@ function themeUI(){ const dk = isDark(); document.documentElement.classList.togg
 function setTheme(th){ if(th) document.documentElement.dataset.theme = th; S.theme = th; themeUI(); save(); }
 mq.addEventListener('change', themeUI);
 new MutationObserver(themeUI).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
-function setLang(l){ if(l!==L){ L = l; S.lang = l; applyStatic(); themeUI(); info = ''; texts(); save(); } }
+function caseState(i){ const st = S.c[i]; if(!st) return 'stNew'; if(st.solved) return 'stDone'; const fx = new Set(D[i].walls.map(([a,b]) => { const n=D[i].n; return (b===a+1 && Math.floor(a/n)===Math.floor(b/n)) ? Math.floor(a/n)*(n-1)+a%n : n*(n-1)+a; })); return (st.e && st.e.some((v,k) => v && !fx.has(k))) || (st.done && st.done.length) ? 'stProg' : 'stNew'; }
+function renderCaseList(){
+  $('clsub').textContent = t('casesSub') + ' ' + T[L].prog(Object.values(S.c).filter(x=>x.solved).length, D.length) + '.';
+  $('clist').innerHTML = D.map((c,i) => { const k = caseState(i); return `<li><button data-i="${i}" class="${k==='stDone'?'ok':''}${i===S.cur?' cur':''}" ${i===S.cur?`aria-label="${esc(ctitle(i))}, ${t('playing')}"`:''}><span class="cn">${k==='stDone'?'✓':i+1}</span><span><b>${esc(ctitle(i))}</b><small>${T[L].meta(i+1, D.length, c.diff, c.n, c.people.length-1).split(' · ').slice(1).join(' · ')}</small></span><span class="st">${t(k)}</span></button></li>`; }).join('');
+}
+function goLabel(){ const any = Object.values(S.c).some(x => x.solved || (x.e && x.e.some(v=>v))); $('golbl').textContent = t(any ? 'goCont' : 'go'); }
+function show(v){
+  S.view = v;
+  ['play','cases','guide'].forEach(x => $('v-'+x).hidden = x!==v);
+  document.querySelectorAll('#tabbar button').forEach(b => b.dataset.v===v ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
+  if(v==='cases') renderCaseList();
+  if(v==='guide') goLabel();
+  if(v==='play') renderCases();
+  window.scrollTo(0,0); save();
+}
+$('tabbar').addEventListener('click', ev => { const b = ev.target.closest('button'); if(b) show(b.dataset.v); });
+$('clist').addEventListener('click', ev => { const b = ev.target.closest('button'); if(!b) return; const i = +b.dataset.i; if(i!==S.cur) load(i); show('play'); });
+function setLang(l){ if(l!==L){ L = l; S.lang = l; applyStatic(); themeUI(); info = ''; texts(); if(S.view==='cases') renderCaseList(); if(S.view==='guide') goLabel(); save(); } }
 $('theme').onclick = () => setTheme(isDark() ? 'light' : 'dark');
 
 function renderCases(){
@@ -558,7 +607,7 @@ function miniPlan(stage){
   return s;
 }
 [1,2,3].forEach(k => $('m'+k).innerHTML = miniPlan(k));
-$('go').onclick = () => { $('ctitle').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); };
+$('go').onclick = () => show('play');
 
 function start(data){
   try{ const ls = JSON.parse(localStorage.getItem('burnt-floorplan') || 'null'); if(ls && ls.c) S = ls; }catch(e){}
@@ -568,7 +617,10 @@ function start(data){
   L = (h==='de' || h==='en') ? h : (S.lang==='de' ? 'de' : 'en'); S.lang = L;
   if(S.theme==='dark' || S.theme==='light') document.documentElement.dataset.theme = S.theme;
   applyStatic(); themeUI();
-    load(S.cur);
+    const first = !S.seen && !Object.values(S.c).some(x => x.solved || (x.e && x.e.some(v=>v)));
+  S.seen = true;
+  load(S.cur);
+  show(first ? 'guide' : 'play');
 }
 window.claude?.hot?.snapshot?.(() => S);
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});

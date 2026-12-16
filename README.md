@@ -25,6 +25,7 @@ English by default, with a German version (Deutsch). Switch with **EN / DE** in 
 
 ## Controls
 
+- The bar at the bottom switches between **Play** (the current case), **Cases** (all six, with your progress) and **Guide** (the illustrated intro and the rules). A first visit opens the Guide.
 - Swipe along the dotted lines to draw walls, or tap a line to add or remove a single wall.
 - **Mark open** tags lines you know have no wall.
 - **Undo**, **Check** (flashes wrong marks), **Hint** (draws one room for you) and **Clear**.
