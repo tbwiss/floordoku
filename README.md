@@ -1,1 +1,35 @@
+# Burnt Floorplan
+
 ### Experiment with Burnt Floorplan game
+
+A murder-mystery logic puzzle for the phone, inspired by Murdoku.
+
+A house has burned down overnight. The fire took every wall, but a photo shows where everyone was standing. Use the suspects' statements to draw the walls back in. Once the plan is complete, the killer is the only other person in the victim's room.
+
+**Play:** https://tbwiss.github.io/burnt-floorplan/ (needs GitHub Pages turned on for this repo), or open `index.html` in any browser.
+
+## Rules
+
+1. Every room is a rectangle, and together the rooms cover the whole house.
+2. Every room holds exactly one piece of furniture.
+3. Every statement is true. The victim counts as a person in a room.
+4. When the plan is complete, the killer is the only other person in the victim's room.
+
+## Controls
+
+- Swipe along the dotted lines to draw walls, or tap a line to add or remove a single wall.
+- **Mark open** tags lines you know have no wall.
+- **Undo**, **Check** (flashes wrong marks), **Hint** (draws one room for you) and **Clear**.
+- Tap a statement to tick it off. Tap furniture or a person on the plan to see what or who it is.
+- Rooms that fit the rules turn grey. A room with no furniture turns red.
+
+## About the cases
+
+There are six cases, from Easy (5×5) to Hard (7×7). Each one was made by a generator and checked by a solver: every case has exactly one correct floor plan and can be solved by reasoning alone, without guessing.
+
+## Tech
+
+- One self-contained `index.html` (HTML, CSS and JavaScript, no build step).
+- Fonts come from Google Fonts: Source Serif 4 and Inter.
+- Progress is saved in the browser's `localStorage`.
+- On a phone, use "Add to Home Screen" for an app-like icon.
