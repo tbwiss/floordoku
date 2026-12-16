@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Burnt Floorplan</title>
-<meta name="claude:search" content="A phone-friendly logic puzzle game where a house has burned down and you redraw its walls on a floor-plan grid. Using suspects' statements, you split the floor into rectangular rooms with one piece of furniture each, and the person alone with the victim is revealed as the killer. Set in a clean, white, serif reading-column style; a murder-mystery deduction puzzle akin to Shikaku.">
+<meta name="claude:search" content="A phone-friendly logic puzzle game that opens with a three-step illustrated explainer, where a house has burned down and you redraw its walls on a floor-plan grid. Using suspects' statements, you split the floor into rectangular rooms with one piece of furniture each, and the person alone with the victim is revealed as the killer. Set in a clean, white, serif reading-column style; a murder-mystery deduction puzzle akin to Shikaku.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -58,20 +58,20 @@ figure{margin:0}
 figcaption{min-height:48px;margin-top:14px;text-align:center;font-size:14px;color:var(--ink2)}
 figcaption strong{color:var(--ink);font-weight:500}
 .ic{width:1.4em;height:1.4em;vertical-align:-.32em;margin-right:4px;stroke-width:.045}
-#board .gd{stroke:var(--grid);stroke-width:.02;stroke-dasharray:.04 .07}
-#board .gx{stroke:var(--ink2);stroke-width:.035;stroke-linecap:round}
-#board .gw{stroke:var(--ink);stroke-width:.085;stroke-linecap:round}
-#board .gw .bad{stroke:var(--red)}
-#board .gf{stroke:var(--burnt);stroke-width:.12;stroke-linecap:round}
-#board .gf2{stroke:var(--bg);stroke-width:.03;stroke-dasharray:.03 .1;stroke-linecap:round}
-#board .go{fill:none;stroke:var(--ink);stroke-width:.11}
-#board .gfu{stroke-width:.026}
+.plan .gd{stroke:var(--grid);stroke-width:.02;stroke-dasharray:.04 .07}
+.plan .gx{stroke:var(--ink2);stroke-width:.035;stroke-linecap:round}
+.plan .gw{stroke:var(--ink);stroke-width:.085;stroke-linecap:round}
+.plan .gw .bad{stroke:var(--red)}
+.plan .gf{stroke:var(--burnt);stroke-width:.12;stroke-linecap:round}
+.plan .gf2{stroke:var(--bg);stroke-width:.03;stroke-dasharray:.03 .1;stroke-linecap:round}
+.plan .go{fill:none;stroke:var(--ink);stroke-width:.11}
+.plan .gfu{stroke-width:.026}
 .fu{fill:none;stroke:var(--icon);stroke-linejoin:round;stroke-linecap:round}.fu .a{fill:var(--f1)}.fu .d{fill:var(--f2)}.fu .b{fill:var(--bg)}.fu .c{fill:var(--icon);stroke:none}.fu .l{fill:var(--leaf)}.fu .l2{fill:var(--leaf2)}
-#board .gv{fill:var(--redt);stroke:var(--red);stroke-width:.03;stroke-linejoin:round}
-#board .tk{fill:var(--tint)}#board .tb{fill:var(--redt)}#board .tv{fill:var(--redt)}
-#board .pd{fill:var(--ink)}#board .pk{fill:var(--red)}
-#board .td,#board .tk2{fill:var(--bg);font-family:var(--sans);font-weight:600}
-#board .ring{fill:none;stroke:var(--ink);stroke-width:.04;stroke-dasharray:.08 .06}
+.plan .gv{fill:var(--redt);stroke:var(--red);stroke-width:.03;stroke-linejoin:round}
+.plan .tk{fill:var(--tint)}.plan .tb{fill:var(--redt)}.plan .tv{fill:var(--redt)}
+.plan .pd{fill:var(--ink)}.plan .pk{fill:var(--red)}
+.plan .td,.plan .tk2{fill:var(--bg);font-family:var(--sans);font-weight:600}
+.plan .ring{fill:none;stroke:var(--ink);stroke-width:.04;stroke-dasharray:.08 .06}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
 .flash{animation:pulse .5s ease 3}
 .win{margin:28px 0 0;border-left:3px solid var(--ink);padding:4px 0 4px 20px}
@@ -82,6 +82,34 @@ figcaption strong{color:var(--ink);font-weight:500}
 .win button+button{background:none;color:var(--ink);border:1px solid var(--ink);margin-left:8px}
 </style>
 <main class="col">
+<style>
+.intro{padding:36px 0 8px;border-bottom:1px solid var(--rule)}
+.intro h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,6.5vw,44px);line-height:1.1;letter-spacing:-.015em;margin:0}
+.intro .sub{margin-top:12px}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:22px}
+.steps li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:18px;align-items:center;align-content:start}
+.mini{width:118px;height:118px;display:block}
+.steps b{display:block;font-size:17px;font-weight:600;margin-bottom:2px}
+.steps .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;margin-right:8px;vertical-align:2px}
+.steps p{margin:0;font-family:var(--serif);font-size:17px;line-height:1.5;color:var(--ink)}
+.steps q{font-style:italic}
+@media(min-width:640px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.steps li{grid-template-columns:1fr;align-items:start}.mini{width:100%;height:auto;max-width:190px}}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:46px;margin:28px 0 28px;padding:0 22px;border-radius:24px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:500}
+.go svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.intro[hidden]{display:none}
+.plan .draw line{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+<section class="intro" id="intro" aria-labelledby="ititle">
+  <h2 id="ititle">Rebuild the burned house. Find the killer.</h2>
+  <p class="sub">A murder-mystery logic puzzle in three steps.</p>
+  <ol class="steps">
+    <li><svg class="plan mini" id="m1" viewBox="-.1 -.1 3.2 3.2" role="img" aria-label="Example: the floor with no walls"></svg><div><b><span class="n">1</span>The fire took the walls</b><p>You can still see the furniture, where each suspect stood, and the victim’s outline.</p></div></li>
+    <li><svg class="plan mini" id="m2" viewBox="-.1 -.1 3.2 3.2" role="img" aria-label="Example: three rooms drawn back"></svg><div><b><span class="n">2</span>Draw the rooms back</b><p>Each room is a rectangle with exactly one piece of furniture. Use what suspects say, like Ada’s <q>I was alone.</q></p></div></li>
+    <li><svg class="plan mini" id="m3" viewBox="-.1 -.1 3.2 3.2" role="img" aria-label="Example: the victim’s room shared only with Ben"></svg><div><b><span class="n">3</span>Name the killer</b><p>The only other person in the victim’s room did it. Here, that’s Ben.</p></div></li>
+  </ol>
+  <button class="go" id="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Start the first case</button>
+</section>
 <article aria-labelledby="ctitle">
   <h1 id="ctitle"></h1>
   <p class="sub" id="cblurb"></p>
@@ -99,7 +127,7 @@ figcaption strong{color:var(--ink);font-weight:500}
     </div>
   </div>
   <figure>
-    <svg id="board" role="img" aria-label="Floor plan grid"></svg>
+    <svg id="board" class="plan" role="img" aria-label="Floor plan grid"></svg>
     <figcaption id="status" aria-live="polite"></figcaption>
   </figure>
   <div class="win" id="win" hidden>
@@ -179,6 +207,7 @@ function load(i){
   $('cdiff').textContent = `Case ${i+1} of ${D.length} · ${C.diff} · ${N}×${N} · ${C.people.length-1} suspects`;
   $('progress').textContent = `${Object.values(S.c).filter(x=>x.solved).length} of ${D.length} solved`;
   $('cblurb').textContent = C.blurb;
+  $('intro').hidden = i !== 0;
   $('win').hidden = true;
   renderCases(); renderClues(); render(); save();
 }
@@ -378,6 +407,27 @@ $('hint').onclick = () => {
 };
 $('next').onclick = () => { load(Math.min(S.cur+1, D.length-1)); window.scrollTo({top:0, behavior:'smooth'}); };
 $('stay').onclick = () => { $('win').hidden = true; };
+
+
+function miniPlan(stage){
+  const n=3, room=[0,1,1,0,1,1,0,2,2], walls=[[0,1],[3,4],[6,7],[4,7],[5,8]];
+  const furn=[{t:'bed',c:0},{t:'piano',c:2},{t:'plant',c:8}], ppl=[{l:'A',c:6},{l:'B',c:4,k:1},{l:'C',c:7}];
+  const seg=([a,b]) => b===a+1 ? [a%n+1, Math.floor(a/n), a%n+1, Math.floor(a/n)+1] : [a%n, Math.floor(a/n)+1, a%n+1, Math.floor(a/n)+1];
+  const isWall=(a,b)=>walls.some(w=>w[0]===a&&w[1]===b);
+  let s='';
+  if(stage>1) for(let i=0;i<9;i++) s+=`<rect x="${i%n}" y="${Math.floor(i/n)}" width="1.01" height="1.01" class="${stage===3&&room[i]===1?'tv':'tk'}"/>`;
+  let dots='';
+  for(let i=0;i<9;i++){ const r=Math.floor(i/n),c=i%n; for(const j of [c<n-1?i+1:-1, r<n-1?i+n:-1]) if(j>=0 && !(stage>1 && isWall(i,j))){ const [x1,y1,x2,y2]=seg([i,j]); dots+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; } }
+  s+=`<g class="gd">${dots}</g>`;
+  if(stage>1) s+=`<g class="gw${stage===2?' draw':''}">`+walls.map((w,k)=>{const [x1,y1,x2,y2]=seg(w);return `<line pathLength="1" style="animation-delay:${.3+k*.35}s" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;}).join('')+'</g>';
+  s+=`<rect x="0" y="0" width="3" height="3" class="go"/>`;
+  s+=furn.map(f=>`<g transform="translate(${f.c%n} ${Math.floor(f.c/n)})" class="gfu fu">${SYM[f.t]}</g>`).join('');
+  s+=`<g transform="translate(2 1)" class="gv"><circle cx=".5" cy=".2" r=".085"/><path d="M.44 .31L.27 .42L.3 .47L.44 .39L.42 .6L.31 .85L.37 .88L.5 .65L.63 .88L.69 .85L.58 .6L.56 .39L.7 .47L.73 .42L.56 .31Z"/></g>`;
+  s+=ppl.map(p=>{const x=p.c%n+.5,y=Math.floor(p.c/n)+.5,k=stage===3&&p.k;return `<circle cx="${x}" cy="${y}" r=".3" class="${k?'pk':'pd'}"/><text x="${x}" y="${y+.012}" text-anchor="middle" dominant-baseline="central" font-size=".34" class="td">${p.l}</text>`;}).join('');
+  return s;
+}
+[1,2,3].forEach(k => $('m'+k).innerHTML = miniPlan(k));
+$('go').onclick = () => { $('ctitle').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); };
 
 function start(data){
   try{ const ls = JSON.parse(localStorage.getItem('burnt-floorplan') || 'null'); if(ls && ls.c) S = ls; }catch(e){}
