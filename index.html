@@ -290,6 +290,8 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .clues li.auto b::after,.clues li.done b::after{content:'✓';margin-left:6px;color:var(--ink2);font-weight:600}
 .clues li.hot .disc{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 .clues li.vic{cursor:default}
+.clues li.miss b::after{content:'✗ not true yet';margin-left:8px;color:var(--red);font-weight:500;font-size:13px}
+:lang(de) .clues li.miss b::after{content:'✗ stimmt noch nicht'}
 .disc{flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:600;margin-top:2px}
 .disc.note{background:var(--burnt)}
 .disc.vic{background:none;border:1.5px dashed var(--red);color:var(--red)}
@@ -359,7 +361,7 @@ const T = {
   solvedMark:'solved',
   meta:(i,n,d,g,s)=>`Case ${i} of ${n} · ${d} · ${s} suspects`,
   prog:(a,b)=>`${a} of ${b} cases solved`,
-  fit:(g,n)=>`${g} of ${n} rooms fit the rules`, hintsUsed:h=>` · ${h} ${pl(h,'hint','hints')} used`,
+  fit:(g,n)=>`${g} of ${n} rooms fit the rules`, allFit:(l,n)=>`Every room fits, but ${l} ${n>1?'aren’t':'isn’t'} true yet. Redraw until it all fits.`, fFire:'the fire report', hintsUsed:h=>` · ${h} ${pl(h,'hint','hints')} used`,
   solvedS:(k,v)=>`Solved. ${k} was alone with ${v}.`,
   win:(k,t,v)=>`${k} was the only one in the ${icon(t)}${FN[t]} room with ${v}.`,
   winH:h=>h?` Solved with ${h} ${pl(h,'hint','hints')}.`:' No hints needed.',
@@ -394,7 +396,7 @@ const T = {
   solvedMark:'gelöst',
   meta:(i,n,d,g,s)=>`Fall ${i} von ${n} · ${DIFF_DE[d]||d} · ${s} Verdächtige`,
   prog:(a,b)=>`${a} von ${b} Fällen gelöst`,
-  fit:(g,n)=>`${g} von ${n} Zimmern passen zu den Regeln`, hintsUsed:h=>` · ${h} ${pl(h,'Tipp','Tipps')} genutzt`,
+  fit:(g,n)=>`${g} von ${n} Zimmern passen zu den Regeln`, allFit:(l,n)=>`Alle Zimmer passen, aber ${l} ${n>1?'stimmen':'stimmt'} noch nicht. Zeichne um, bis alles passt.`, fFire:'der Brandbericht', hintsUsed:h=>` · ${h} ${pl(h,'Tipp','Tipps')} genutzt`,
   solvedS:(k,v)=>`Gelöst. ${k} war allein mit ${v}.`,
   win:(k,t,v)=>`Nur ${k} war mit ${v} im Zimmer mit ${FDE[t][1]} ${icon(t)}${FDE[t][2]}.`,
   winH:h=>h?` Gelöst mit ${h} ${pl(h,'Tipp','Tipps')}.`:' Ganz ohne Tipps gelöst.',
@@ -615,7 +617,16 @@ function render(flashKeys){
   board.innerHTML = s;
   board.classList.toggle('won', wonAnim); if(wonAnim){ wonAnim = false; setTimeout(() => board.classList.remove('won'), 1500); }
   const good = R.filter(g => g.ok).length;
-  $('status').innerHTML = info || (solved ? T[L].solvedS(esc(killer.name), esc(vname(true))) : T[L].fit(good, C.furn.length) + (st.hints ? T[L].hintsUsed(st.hints) : ''));
+  // every room fits but the plan is not the answer: say which statements are still false
+  const at = cell => R.find(g => g.cells.includes(cell)), miss = [];
+  if(!solved && good===C.furn.length && R.length===C.furn.length){
+    C.people.forEach((p,i) => { if(p.clue && !holds(p.clue, at(p.cell))) miss.push('p'+i); });
+    (C.notes||[]).forEach((nt,j) => { if(at(C.furn[nt.f].c).cells.length!==nt.n) miss.push('n'+j); });
+  }
+  if($('clues')) $('clues').querySelectorAll('li[data-p],li[data-n]').forEach(li => li.classList.toggle('miss', miss.includes(li.dataset.p!==undefined ? 'p'+li.dataset.p : 'n'+li.dataset.n)));
+  const mp = miss.filter(m=>m[0]==='p').map(m => nm(+m.slice(1))), mparts = (mp.length ? [T[L].hSay(listJoin(mp), mp.length) + (L==='de' ? ',' : '')] : []).concat(miss.some(m=>m[0]==='n') ? [t('fFire')] : []);
+  const missTxt = miss.length ? T[L].allFit(listJoin(mparts), mparts.length) : '';
+  $('status').innerHTML = info || (solved ? T[L].solvedS(esc(killer.name), esc(vname(true))) : missTxt || (T[L].fit(good, C.furn.length) + (st.hints ? T[L].hintsUsed(st.hints) : '')));
   $('undo').disabled = !undo.length; $('redo').disabled = !redo.length;
   markAuto();
 }
